@@ -94,7 +94,7 @@
       border-color: var(--accent-secondary);
     }
 
-    /* 循环动画区（图片晚点再替换这里） */
+    /* 黑胶与音波区 */
     .stage {
       display: flex;
       align-items: center;
@@ -132,16 +132,25 @@
     }
 
     .vinyl-label {
-      width: 30px;
-      height: 30px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent);
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       color: #1c1829;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .vinyl-label img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .station-info {
@@ -290,7 +299,7 @@
       gap: 4px;
     }
 
-    /* 她也能写的随手便签 */
+    /* 多条随手便签与历史记录 */
     .note-box {
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.035);
@@ -302,7 +311,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 9px;
       font-size: 12px;
       color: var(--text-sub);
     }
@@ -315,8 +325,20 @@
       text-decoration: underline;
     }
 
+    .clear-btn:disabled {
+      opacity: 0.35;
+      text-decoration: none;
+    }
+
+    .note-form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .note-input {
-      width: 100%;
+      flex: 1;
+      min-width: 0;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(20, 16, 34, 0.7);
@@ -329,6 +351,79 @@
 
     .note-input:focus {
       border-color: var(--accent);
+    }
+
+    .note-add-btn {
+      flex-shrink: 0;
+      border: none;
+      border-radius: 12px;
+      padding: 0 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #191528;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .note-add-btn:active {
+      transform: scale(0.96);
+    }
+
+    .note-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 190px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .note-empty {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.38);
+      padding: 10px 6px;
+    }
+
+    .note-item {
+      border-radius: 12px;
+      background: rgba(20, 16, 34, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 9px 11px;
+    }
+
+    .note-item-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-main);
+      word-break: break-word;
+      margin-bottom: 6px;
+    }
+
+    .note-item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .note-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note-mini-btn {
+      background: none;
+      border: none;
+      color: var(--accent-secondary);
+      font-size: 11px;
+      padding: 0;
+    }
+
+    .note-mini-btn.del {
+      color: var(--text-sub);
     }
 
     .hint-footer {
@@ -380,7 +475,9 @@
 
     <div class="stage" id="stage">
       <div class="vinyl" id="vinyl" title="点一下暂停/播放音乐，连点三下有彩蛋">
-        <div class="vinyl-label">ZX🍗</div>
+        <div class="vinyl-label">
+          <img src="avatar.png" alt="cover" />
+        </div>
       </div>
 
       <div class="station-info">
@@ -409,16 +506,20 @@
 
     <div class="note-box">
       <div class="note-top">
-        <span>📝 她的随手便签（仅保存在本机）</span>
-        <button class="clear-btn" id="clearNoteBtn" type="button">清空</button>
+        <span id="noteCountLabel">📝 随手小纸条（0 条 · 仅存本机）</span>
+        <button class="clear-btn" id="clearNoteBtn" type="button">全部清空</button>
       </div>
-      <input
-        class="note-input"
-        id="noteInput"
-        type="text"
-        maxlength="80"
-        placeholder="写下想唱的歌、待办或一句小心情..."
-      />
+      <div class="note-form">
+        <input
+          class="note-input"
+          id="noteInput"
+          type="text"
+          maxlength="120"
+          placeholder="写下想唱的歌、待办或一句小心情..."
+        />
+        <button class="note-add-btn" id="addNoteBtn" type="button">保存</button>
+      </div>
+      <div class="note-list" id="noteList"></div>
     </div>
 
     <div class="hint-footer">可添加到手机主屏幕 · 点黑胶可暂停/播放 · 连点三下有彩蛋</div>
@@ -430,6 +531,7 @@
       stationTitle: "专属叙叙的暖心小卡片",
       startDate: "2026-11-10",
       bgmVolume: 0.45,
+      maxNotes: 30,
       statuses: ["准备营业中", "深夜个播中", "休息时刻", "下播早点睡"],
       moods: [
         {
@@ -478,12 +580,15 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动、背景音乐与本地便签逻辑 ======
-    const NOTE_STORAGE_KEY = "midnight_radio_personal_note_v1";
+    // ====== 2. 互动、背景音乐与多条本地小纸条逻辑 ======
+    const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
+    const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
+
     let statusIndex = 0;
     let manualPaused = false;
     let vinylClicks = 0;
     let vinylTimer = null;
+    let notes = [];
 
     const widget = document.getElementById("widget");
     const bgm = document.getElementById("bgm");
@@ -498,9 +603,154 @@
     const chatText = document.getElementById("chatText");
     const songLinkBtn = document.getElementById("songLinkBtn");
     const noteInput = document.getElementById("noteInput");
+    const addNoteBtn = document.getElementById("addNoteBtn");
     const clearNoteBtn = document.getElementById("clearNoteBtn");
+    const noteListEl = document.getElementById("noteList");
+    const noteCountLabel = document.getElementById("noteCountLabel");
 
     bgm.volume = CONFIG.bgmVolume;
+
+    function formatNow() {
+      const d = new Date();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const min = String(d.getMinutes()).padStart(2, "0");
+      return `${mm}/${dd} ${hh}:${min}`;
+    }
+
+    function saveNotes() {
+      try {
+        localStorage.setItem(NOTE_LIST_KEY, JSON.stringify(notes));
+      } catch (_) {}
+    }
+
+    function loadNotes() {
+      let loaded = [];
+      try {
+        const raw = localStorage.getItem(NOTE_LIST_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            loaded = parsed.filter((n) => n && typeof n.text === "string" && n.text.trim());
+          }
+        }
+        if (loaded.length === 0) {
+          const legacy = localStorage.getItem(LEGACY_NOTE_KEY);
+          if (legacy && legacy.trim()) {
+            loaded = [{
+              id: `legacy_${Date.now()}`,
+              text: legacy.trim(),
+              time: formatNow()
+            }];
+            localStorage.setItem(NOTE_LIST_KEY, JSON.stringify(loaded));
+          }
+        }
+      } catch (_) {}
+      notes = loaded;
+    }
+
+    function copyText(text, btnEl) {
+      const done = () => {
+        if (!btnEl) return;
+        const orig = btnEl.textContent;
+        btnEl.textContent = "已复制";
+        setTimeout(() => { btnEl.textContent = orig; }, 1200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      } catch (_) {}
+    }
+
+    function renderNotes() {
+      noteCountLabel.textContent = `📝 随手小纸条（${notes.length} 条 · 仅存本机）`;
+      clearNoteBtn.disabled = notes.length === 0;
+      noteListEl.innerHTML = "";
+
+      if (notes.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "note-empty";
+        empty.textContent = "还没有小纸条，写下一句想记下来的事吧～";
+        noteListEl.appendChild(empty);
+        return;
+      }
+
+      notes.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "note-item";
+
+        const textDiv = document.createElement("div");
+        textDiv.className = "note-item-text";
+        textDiv.textContent = item.text;
+
+        const metaDiv = document.createElement("div");
+        metaDiv.className = "note-item-meta";
+
+        const timeSpan = document.createElement("span");
+        timeSpan.textContent = item.time || "";
+
+        const actionsDiv = document.createElement("div");
+        actionsDiv.className = "note-actions";
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "note-mini-btn";
+        copyBtn.textContent = "复制";
+        copyBtn.addEventListener("click", () => copyText(item.text, copyBtn));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "note-mini-btn del";
+        delBtn.textContent = "删除";
+        delBtn.addEventListener("click", () => {
+          notes = notes.filter((n) => n.id !== item.id);
+          saveNotes();
+          renderNotes();
+        });
+
+        actionsDiv.appendChild(copyBtn);
+        actionsDiv.appendChild(delBtn);
+        metaDiv.appendChild(timeSpan);
+        metaDiv.appendChild(actionsDiv);
+
+        card.appendChild(textDiv);
+        card.appendChild(metaDiv);
+        noteListEl.appendChild(card);
+      });
+    }
+
+    function addCurrentNote() {
+      const text = noteInput.value.trim();
+      if (!text) return;
+
+      const newNote = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        text,
+        time: formatNow()
+      };
+
+      notes = [newNote, ...notes].slice(0, CONFIG.maxNotes);
+      saveNotes();
+      renderNotes();
+      noteInput.value = "";
+    }
 
     function syncPlaybackUI(isPlaying) {
       if (isPlaying) {
@@ -623,22 +873,19 @@
       moodGrid.appendChild(btn);
     });
 
-    try {
-      const savedNote = localStorage.getItem(NOTE_STORAGE_KEY);
-      if (savedNote) noteInput.value = savedNote;
-    } catch (_) {}
-
-    noteInput.addEventListener("input", () => {
-      try {
-        localStorage.setItem(NOTE_STORAGE_KEY, noteInput.value);
-      } catch (_) {}
+    addNoteBtn.addEventListener("click", addCurrentNote);
+    noteInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addCurrentNote();
+      }
     });
 
     clearNoteBtn.addEventListener("click", () => {
-      noteInput.value = "";
-      try {
-        localStorage.removeItem(NOTE_STORAGE_KEY);
-      } catch (_) {}
+      if (notes.length === 0) return;
+      notes = [];
+      saveNotes();
+      renderNotes();
     });
 
     window.addEventListener("load", () => {
@@ -653,6 +900,8 @@
       document.removeEventListener("pointerdown", unlockAudioOnFirstTap);
     }, { once: true });
 
+    loadNotes();
+    renderNotes();
     updateDays();
     setInterval(updateDays, 60 * 1000);
   </script>
