@@ -472,7 +472,7 @@
 
       <div class="station-info">
         <div class="station-title" id="stationTitle">专属叙叙的暖心小卡片</div>
-        <div class="station-sub" id="stationSub">已陪伴 0 天</div>
+        <div class="station-sub" id="stationSub">月月已陪伴 0 天</div>
         <div class="waves">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
@@ -877,7 +877,7 @@
 
       const diff = Math.max(0, Math.round((todayLocal - startLocal) / (1000 * 60 * 60 * 24)));
       document.getElementById("stationTitle").textContent = CONFIG.stationTitle;
-      document.getElementById("stationSub").textContent = `已陪伴 ${diff} 天`;
+      document.getElementById("stationSub").textContent = `月月已陪伴 ${diff} 天`;
     }
 
     statusBtn.addEventListener("click", () => {
