@@ -137,7 +137,7 @@
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       color: #1c1829;
-      font-size: 10px;
+      font-size: 14px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -481,7 +481,7 @@
 
     <div class="section-header">
       <span class="section-label">点一个当下状态，或抽一首推荐歌：</span>
-      <button class="song-btn" id="songBtn">🎵 随机点歌</button>
+      <button class="song-btn" id="songBtn" type="button">🎵 随机点歌</button>
     </div>
 
     <div class="mood-grid" id="moodGrid"></div>
@@ -561,11 +561,62 @@
         }
       ],
       songs: [
-        { title: "《夜曲》", reason: "很适合深夜电台氛围，低音和节奏都很有故事感。", url: "" },
-        { title: "《晴天》", reason: "轻松带点温柔，适合想换换心情、带点暖意的时候。", url: "" },
-        { title: "《星茶会》", reason: "轻快可爱，很适合开场暖场或气氛轻松的时候。", url: "" },
-        { title: "《后来》", reason: "情感细腻，很能把情绪唱进听众心里的歌。", url: "" },
-        { title: "《小幸运》", reason: "干净温柔，听起来会有被好好陪伴的感觉。", url: "" }
+        { title: "《动物世界》", url: "" },
+        { title: "《情书》", url: "" },
+        { title: "《演员》", url: "" },
+        { title: "《其实》", url: "" },
+        { title: "《认真的雪》", url: "" },
+        { title: "《刚刚好》", url: "" },
+        { title: "《我好像在哪里见过你》", url: "" },
+        { title: "《绅士》", url: "" },
+        { title: "《像风一样》", url: "" },
+        { title: "《怪咖》", url: "" },
+        { title: "《陪你去流浪》", url: "" },
+        { title: "《丑八怪》", url: "" },
+        { title: "《天后》", url: "" },
+        { title: "《哑巴》", url: "" },
+        { title: "《木偶人》", url: "" },
+        { title: "《笑场》", url: "" },
+        { title: "《AI》", url: "" },
+        { title: "《慢半拍》", url: "" },
+        { title: "《十年》", url: "" },
+        { title: "《好久不见》", url: "" },
+        { title: "《孤独患者》", url: "" },
+        { title: "《我们俩》", url: "" },
+        { title: "《水星记》", url: "" },
+        { title: "《爸爸妈妈》", url: "" },
+        { title: "《不遗憾》", url: "" },
+        { title: "《戒烟》", url: "" },
+        { title: "《年少有为》", url: "" },
+        { title: "《我只能离开》", url: "" },
+        { title: "《夏夜最后的烟火》", url: "" },
+        { title: "《瞬》", url: "" },
+        { title: "《于是》", url: "" },
+        { title: "《如果呢》", url: "" },
+        { title: "《嘉宾》", url: "" },
+        { title: "《无名的人》", url: "" },
+        { title: "《给我的快乐》", url: "" },
+        { title: "《那些年》", url: "" },
+        { title: "《同桌的你》", url: "" },
+        { title: "《我爱你不问归期》", url: "" },
+        { title: "《带你去旅行》", url: "" },
+        { title: "《哪里都是你》", url: "" },
+        { title: "《在你的身边》", url: "" },
+        { title: "《请先说你好》", url: "" },
+        { title: "《只是太爱你》", url: "" },
+        { title: "《迷途的孤岛》", url: "" },
+        { title: "《指纹》", url: "" },
+        { title: "《满目星河皆是你》", url: "" },
+        { title: "《雨》", url: "" },
+        { title: "《寂寞的季节》", url: "" },
+        { title: "《你从未离去》", url: "" },
+        { title: "《时间都去哪了》", url: "" },
+        { title: "《南山南》", url: "" },
+        { title: "《安和桥》", url: "" },
+        { title: "《来不及爱你》", url: "" },
+        { title: "《成都》", url: "" },
+        { title: "《慢慢喜欢你》", url: "" },
+        { title: "《风月吻眉梢》", url: ""}
       ],
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
@@ -578,6 +629,7 @@
     let manualPaused = false;
     let vinylClicks = 0;
     let vinylTimer = null;
+    let lastSongIndex = -1;
     let notes = [];
 
     const widget = document.getElementById("widget");
@@ -742,6 +794,19 @@
       noteInput.value = "";
     }
 
+    function pickRandomSong() {
+      if (!Array.isArray(CONFIG.songs) || CONFIG.songs.length === 0) return;
+      let idx = Math.floor(Math.random() * CONFIG.songs.length);
+      if (CONFIG.songs.length > 1 && idx === lastSongIndex) {
+        idx = (idx + 1 + Math.floor(Math.random() * (CONFIG.songs.length - 1))) % CONFIG.songs.length;
+      }
+      lastSongIndex = idx;
+      const picked = CONFIG.songs[idx];
+      chatTag.textContent = "随机点歌";
+      chatText.textContent = picked.title;
+      setSongLink(picked.url);
+    }
+
     function syncPlaybackUI(isPlaying) {
       if (isPlaying) {
         vinyl.classList.remove("paused");
@@ -824,12 +889,7 @@
       toggleBgm(true);
     });
 
-    songBtn.addEventListener("click", () => {
-      const picked = CONFIG.songs[Math.floor(Math.random() * CONFIG.songs.length)];
-      chatTag.textContent = `随机点歌 · ${picked.title}`;
-      chatText.textContent = picked.reason;
-      setSongLink(picked.url);
-    });
+    songBtn.addEventListener("click", pickRandomSong);
 
     vinyl.addEventListener("click", (e) => {
       e.stopPropagation();
