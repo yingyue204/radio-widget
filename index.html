@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#14121d" />
-  <title>深夜电台小卡片</title>
+  <meta name="theme-color" content="#191528" />
+  <title>专属叙叙的暖心小卡片</title>
   <style>
     :root {
-      --bg-dark: #14121d;
-      --card-bg: rgba(30, 27, 46, 0.94);
-      --accent: #f4a261;
-      --accent-soft: rgba(244, 162, 97, 0.18);
-      --text-main: #f5f3fa;
-      --text-sub: #a6a1bd;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg-dark: #191528;
+      --card-bg: rgba(36, 30, 58, 0.94);
+      --accent: #f2a6c8;
+      --accent-secondary: #b8a9ff;
+      --accent-soft: rgba(242, 166, 200, 0.16);
+      --text-main: #fbf8ff;
+      --text-sub: #b7aed4;
+      --border: rgba(255, 255, 255, 0.11);
     }
 
     * {
@@ -30,9 +31,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
       font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #2a2342 0%, var(--bg-dark) 75%);
+      background: radial-gradient(circle at top, #362959 0%, var(--bg-dark) 75%);
       color: var(--text-main);
       overflow-x: hidden;
     }
@@ -40,21 +41,21 @@
     .widget {
       position: relative;
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       border-radius: 28px;
       background: var(--card-bg);
       border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-      padding: 22px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      padding: 20px 18px;
       overflow: hidden;
     }
 
-    /* 顶部状态与音效控制 */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     .status-pill {
@@ -67,7 +68,7 @@
       color: var(--accent);
       font-size: 13px;
       font-weight: 600;
-      border: none;
+      border: 1px solid rgba(242, 166, 200, 0.28);
     }
 
     .status-dot {
@@ -89,39 +90,40 @@
 
     .sound-btn.active {
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(184, 169, 255, 0.22);
+      border-color: var(--accent-secondary);
     }
 
-    /* 循环动画舞台 */
+    /* 循环动画区（图片晚点再替换这里） */
     .stage {
       display: flex;
       align-items: center;
-      gap: 18px;
-      padding: 18px 16px;
+      gap: 16px;
+      padding: 16px;
       border-radius: 22px;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .vinyl {
       position: relative;
-      width: 88px;
-      height: 88px;
+      width: 84px;
+      height: 84px;
       flex-shrink: 0;
       border-radius: 50%;
       background: repeating-radial-gradient(
         circle,
-        #191820 0px,
-        #191820 3px,
-        #302e3e 4px,
-        #191820 5px
+        #1c1829 0px,
+        #1c1829 3px,
+        #352d4f 4px,
+        #1c1829 5px
       );
       display: flex;
       align-items: center;
       justify-content: center;
       animation: spin 9s linear infinite;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
 
     .vinyl.paused {
@@ -132,8 +134,8 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: var(--accent);
-      color: #191820;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #1c1829;
       font-size: 12px;
       font-weight: 700;
       display: flex;
@@ -149,16 +151,16 @@
     .station-title {
       font-size: 17px;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .station-sub {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-sub);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .waves {
@@ -172,7 +174,7 @@
       width: 4px;
       height: 6px;
       border-radius: 999px;
-      background: var(--accent);
+      background: linear-gradient(180deg, var(--accent), var(--accent-secondary));
       animation: wave 1.2s ease-in-out infinite;
     }
 
@@ -187,23 +189,42 @@
       opacity: 0.4;
     }
 
-    /* 手机触控心情按钮 */
-    .mood-label {
-      font-size: 13px;
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .section-label {
+      font-size: 12px;
       color: var(--text-sub);
-      margin-bottom: 10px;
+    }
+
+    .song-btn {
+      background: rgba(184, 169, 255, 0.16);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(184, 169, 255, 0.32);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .song-btn:active {
+      transform: scale(0.96);
     }
 
     .mood-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
 
     .mood-btn {
-      padding: 12px;
-      border-radius: 16px;
+      padding: 11px;
+      border-radius: 15px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.045);
       color: var(--text-main);
@@ -212,23 +233,29 @@
       transition: transform 0.12s, background 0.2s;
     }
 
+    .mood-btn:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+
     .mood-btn:active {
       transform: scale(0.96);
       background: var(--accent-soft);
       border-color: var(--accent);
     }
 
-    /* 聊天气泡回应区 */
+    /* 回应气泡区 */
     .chat-box {
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.055);
       border: 1px solid var(--border);
-      padding: 15px;
-      min-height: 92px;
+      padding: 14px;
+      min-height: 88px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 6px;
+      margin-bottom: 14px;
     }
 
     .chat-tag {
@@ -243,14 +270,73 @@
       color: var(--text-main);
     }
 
-    .hint-footer {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.35);
+    .song-link-btn {
+      display: none;
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #191528;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
     }
 
-    /* 彩蛋飘浮颗粒 */
+    .song-link-btn.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 他也能写的随手便签 */
+    .note-box {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .note-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 11px;
+      text-decoration: underline;
+    }
+
+    .note-input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(20, 16, 34, 0.7);
+      color: var(--text-main);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .note-input:focus {
+      border-color: var(--accent);
+    }
+
+    .hint-footer {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.36);
+    }
+
     .sparkle {
       position: absolute;
       pointer-events: none;
@@ -295,7 +381,7 @@
       </div>
 
       <div class="station-info">
-        <div class="station-title" id="stationTitle">深夜专属电台</div>
+        <div class="station-title" id="stationTitle">专属叙叙的暖心小卡片</div>
         <div class="station-sub" id="stationSub">已陪伴 0 天</div>
         <div class="waves">
           <span></span><span></span><span></span><span></span><span></span>
@@ -303,49 +389,94 @@
       </div>
     </div>
 
-    <div class="mood-label">点一个当下状态，拆开专属小纸条：</div>
+    <div class="section-header">
+      <span class="section-label">点一个当下状态，或抽一首推荐歌：</span>
+      <button class="song-btn" id="songBtn">🎵 随机点歌</button>
+    </div>
+
     <div class="mood-grid" id="moodGrid"></div>
 
     <div class="chat-box">
       <div class="chat-tag" id="chatTag">悄悄话信箱</div>
       <div class="chat-text" id="chatText">挑一个按钮点点看吧，今天也辛苦啦。</div>
+      <a class="song-link-btn" id="songLinkBtn" href="#" target="_blank" rel="noopener noreferrer">
+        前往听歌 ↗
+      </a>
     </div>
 
-    <div class="hint-footer">小提示：可添加到手机主屏幕 · 连点黑胶有彩蛋</div>
+    <div class="note-box">
+      <div class="note-top">
+        <span>📝 他的随手便签（仅保存在本机）</span>
+        <button class="clear-btn" id="clearNoteBtn" type="button">清空</button>
+      </div>
+      <input
+        class="note-input"
+        id="noteInput"
+        type="text"
+        maxlength="80"
+        placeholder="写下想唱的歌、待办或一句小心情..."
+      />
+    </div>
+
+    <div class="hint-footer">可添加到手机主屏幕 · 连点黑胶有隐藏彩蛋</div>
   </div>
 
   <script>
-    // ====== 1. 在这里修改你的客制化内容 ======
+    // ====== 1. 在这里修改你的客制化文案与歌单 ======
+    // 每首歌可填 url（音乐平台分享链接）；若留空 ""，抽中时不会显示跳转按钮
     const CONFIG = {
-      stationTitle: "深夜专属电台",
-      startDate: "2026-05-01", // 改成你们认识或开始听她播的日期
-      statuses: ["准备营业中", "深夜电台中", "嗓子休息中", "下播早点睡"],
+      stationTitle: "专属叙叙的暖心小卡片",
+      startDate: "2026-11-10",
+      statuses: ["准备营业中", "深夜个播中", "休息时刻", "下播早点睡"],
       moods: [
         {
           label: "🎙️ 准备开播啦",
           tag: "开播应援",
-          reply: "麦克风准备就绪！今天声音一定也很稳、很好听，祝直播顺顺利利。"
+          reply: "接知叙哥哥上班啦~为知叙哥哥痴，为知叙哥哥狂，为知叙哥哥哐哐撞大墙，祝知叙哥哥今天也是开心顺利的一天🫶"
         },
         {
           label: "😮‍💨 今天有点累",
           tag: "充电抱抱",
-          reply: "辛苦了，先深呼吸一下。不用什么都硬撑着，今天有好好休息就已经很棒。"
+          reply: "辛苦啦，记得要吃饭，多注意休息，不可以熬夜通宵，姐姐们都爱你哒❤️"
         },
         {
           label: "🌙 刚下播想放空",
           tag: "晚安叮咛",
-          reply: "下播辛苦啦！记得喝点温水、润润喉，早点洗漱准备睡觉，别熬太晚。"
+          reply: "接知叙哥哥下班~接档辛苦啦，早点休息，别累到自己了，下播了记得要吃饭哦"
         },
         {
           label: "✨ 想要一点夸夸",
           tag: "今日好评",
-          reply: "你的声音和陪伴一直都很有温度，能听到你的节目其实是件很幸福的事。"
+          reply: "最喜欢叙叙了，今天上班也棒棒哒，你是最棒哒，也是姐姐们最喜欢的小知叙"
+        },
+        {
+          label: "🍵 嗓子有点干",
+          tag: "护嗓提醒",
+          reply: "快去倒杯温水润润嗓子吧，少喝冰的，声音是你的超能力，要好好爱惜"
+        },
+        {
+          label: "🎈 想随便聊聊",
+          tag: "日常陪伴",
+          reply: "今天有什么好玩的小事或想唱的歌吗？就算什么都不想说，安静待着也很舒服"
+        },
+        {
+          label: "🍭 心中有愿望",
+          tag: "许愿星",
+          reply: "叙叙想要，叙叙就可以得到！"
         }
       ],
-      secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦。"
+      songs: [
+        { title: "《夜曲》", reason: "很适合深夜电台氛围，低音和节奏都很有故事感。", url: "" },
+        { title: "《晴天》", reason: "轻松带点温柔，适合想换换心情、带点暖意的时候。", url: "" },
+        { title: "《星茶会》", reason: "轻快可爱，很适合开场暖场或气氛轻松的时候。", url: "" },
+        { title: "《后来》", reason: "情感细腻，很能把情绪唱进听众心里的歌。", url: "" },
+        { title: "《小幸运》", reason: "干净温柔，听起来会有被好好陪伴的感觉。", url: "" }
+      ],
+      secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边哒。"
     };
 
-    // ====== 2. 状态与手机触控逻辑 ======
+    // ====== 2. 互动与本地便签逻辑 ======
+    const NOTE_STORAGE_KEY = "midnight_radio_personal_note_v1";
     let statusIndex = 0;
     let soundEnabled = false;
     let vinylClicks = 0;
@@ -355,11 +486,25 @@
     const statusBtn = document.getElementById("statusBtn");
     const statusText = document.getElementById("statusText");
     const soundBtn = document.getElementById("soundBtn");
+    const songBtn = document.getElementById("songBtn");
     const vinyl = document.getElementById("vinyl");
     const stage = document.getElementById("stage");
     const moodGrid = document.getElementById("moodGrid");
     const chatTag = document.getElementById("chatTag");
     const chatText = document.getElementById("chatText");
+    const songLinkBtn = document.getElementById("songLinkBtn");
+    const noteInput = document.getElementById("noteInput");
+    const clearNoteBtn = document.getElementById("clearNoteBtn");
+
+    function setSongLink(url) {
+      if (url && url.trim()) {
+        songLinkBtn.href = url.trim();
+        songLinkBtn.classList.add("show");
+      } else {
+        songLinkBtn.href = "#";
+        songLinkBtn.classList.remove("show");
+      }
+    }
 
     function playSoftChime() {
       if (!soundEnabled) return;
@@ -379,7 +524,7 @@
     }
 
     function spawnSparkles() {
-      const icons = ["✨", "🧡", "🎵", "🌙"];
+      const icons = ["✨", "🌸", "🎵", "🌙"];
       for (let i = 0; i < 6; i++) {
         const el = document.createElement("span");
         el.className = "sparkle";
@@ -392,9 +537,14 @@
     }
 
     function updateDays() {
-      const start = new Date(CONFIG.startDate + "T00:00:00");
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(CONFIG.startDate.trim());
+      if (!match) return;
+
+      const startLocal = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
       const now = new Date();
-      const diff = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+      const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      const diff = Math.max(0, Math.round((todayLocal - startLocal) / (1000 * 60 * 60 * 24)));
       document.getElementById("stationTitle").textContent = CONFIG.stationTitle;
       document.getElementById("stationSub").textContent = `已陪伴 ${diff} 天`;
     }
@@ -412,6 +562,14 @@
       if (soundEnabled) playSoftChime();
     });
 
+    songBtn.addEventListener("click", () => {
+      const picked = CONFIG.songs[Math.floor(Math.random() * CONFIG.songs.length)];
+      chatTag.textContent = `随机点歌 · ${picked.title}`;
+      chatText.textContent = picked.reason;
+      setSongLink(picked.url);
+      playSoftChime();
+    });
+
     vinyl.addEventListener("click", () => {
       vinylClicks += 1;
       clearTimeout(vinylTimer);
@@ -420,6 +578,7 @@
         vinylClicks = 0;
         chatTag.textContent = "隐藏彩蛋";
         chatText.textContent = CONFIG.secretReply;
+        setSongLink("");
         spawnSparkles();
         playSoftChime();
         return;
@@ -440,12 +599,32 @@
       btn.addEventListener("click", () => {
         chatTag.textContent = item.tag;
         chatText.textContent = item.reply;
+        setSongLink("");
         playSoftChime();
       });
       moodGrid.appendChild(btn);
     });
 
+    try {
+      const savedNote = localStorage.getItem(NOTE_STORAGE_KEY);
+      if (savedNote) noteInput.value = savedNote;
+    } catch (_) {}
+
+    noteInput.addEventListener("input", () => {
+      try {
+        localStorage.setItem(NOTE_STORAGE_KEY, noteInput.value);
+      } catch (_) {}
+    });
+
+    clearNoteBtn.addEventListener("click", () => {
+      noteInput.value = "";
+      try {
+        localStorage.removeItem(NOTE_STORAGE_KEY);
+      } catch (_) {}
+    });
+
     updateDays();
+    setInterval(updateDays, 60 * 1000);
   </script>
 </body>
 </html>
