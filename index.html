@@ -124,6 +124,7 @@
       justify-content: center;
       animation: spin 9s linear infinite;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
     }
 
     .vinyl.paused {
@@ -289,7 +290,7 @@
       gap: 4px;
     }
 
-    /* 他也能写的随手便签 */
+    /* 她也能写的随手便签 */
     .note-box {
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.035);
@@ -367,16 +368,18 @@
 </head>
 <body>
   <div class="widget" id="widget">
+    <audio id="bgm" src="bgm.mp3" loop preload="metadata"></audio>
+
     <div class="topbar">
       <button class="status-pill" id="statusBtn">
         <span class="status-dot"></span>
         <span id="statusText">准备营业中</span>
       </button>
-      <button class="sound-btn" id="soundBtn">🔇 点击开轻音</button>
+      <button class="sound-btn" id="soundBtn">🎵 播放音乐</button>
     </div>
 
     <div class="stage" id="stage">
-      <div class="vinyl" id="vinyl">
+      <div class="vinyl" id="vinyl" title="点一下暂停/播放音乐，连点三下有彩蛋">
         <div class="vinyl-label">FM</div>
       </div>
 
@@ -406,7 +409,7 @@
 
     <div class="note-box">
       <div class="note-top">
-        <span>📝 他的随手便签（仅保存在本机）</span>
+        <span>📝 她的随手便签（仅保存在本机）</span>
         <button class="clear-btn" id="clearNoteBtn" type="button">清空</button>
       </div>
       <input
@@ -418,15 +421,15 @@
       />
     </div>
 
-    <div class="hint-footer">可添加到手机主屏幕 · 连点黑胶有隐藏彩蛋</div>
+    <div class="hint-footer">可添加到手机主屏幕 · 点黑胶可暂停/播放 · 连点三下有彩蛋</div>
   </div>
 
   <script>
     // ====== 1. 在这里修改你的客制化文案与歌单 ======
-    // 每首歌可填 url（音乐平台分享链接）；若留空 ""，抽中时不会显示跳转按钮
     const CONFIG = {
       stationTitle: "专属叙叙的暖心小卡片",
       startDate: "2026-11-10",
+      bgmVolume: 0.45,
       statuses: ["准备营业中", "深夜个播中", "休息时刻", "下播早点睡"],
       moods: [
         {
@@ -472,17 +475,18 @@
         { title: "《后来》", reason: "情感细腻，很能把情绪唱进听众心里的歌。", url: "" },
         { title: "《小幸运》", reason: "干净温柔，听起来会有被好好陪伴的感觉。", url: "" }
       ],
-      secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边哒。"
+      secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动与本地便签逻辑 ======
+    // ====== 2. 互动、背景音乐与本地便签逻辑 ======
     const NOTE_STORAGE_KEY = "midnight_radio_personal_note_v1";
     let statusIndex = 0;
-    let soundEnabled = false;
+    let manualPaused = false;
     let vinylClicks = 0;
     let vinylTimer = null;
 
     const widget = document.getElementById("widget");
+    const bgm = document.getElementById("bgm");
     const statusBtn = document.getElementById("statusBtn");
     const statusText = document.getElementById("statusText");
     const soundBtn = document.getElementById("soundBtn");
@@ -496,6 +500,45 @@
     const noteInput = document.getElementById("noteInput");
     const clearNoteBtn = document.getElementById("clearNoteBtn");
 
+    bgm.volume = CONFIG.bgmVolume;
+
+    function syncPlaybackUI(isPlaying) {
+      if (isPlaying) {
+        vinyl.classList.remove("paused");
+        stage.classList.remove("paused-waves");
+        soundBtn.textContent = "🔊 音乐播放中";
+        soundBtn.classList.add("active");
+      } else {
+        vinyl.classList.add("paused");
+        stage.classList.add("paused-waves");
+        soundBtn.textContent = manualPaused ? "🔇 音乐已暂停" : "🎵 点击播音乐";
+        soundBtn.classList.remove("active");
+      }
+    }
+
+    function playBgm(byUserClick = false) {
+      if (byUserClick) manualPaused = false;
+      bgm.play().then(() => {
+        syncPlaybackUI(true);
+      }).catch(() => {
+        syncPlaybackUI(false);
+      });
+    }
+
+    function pauseBgm(byUserClick = false) {
+      if (byUserClick) manualPaused = true;
+      bgm.pause();
+      syncPlaybackUI(false);
+    }
+
+    function toggleBgm(byUserClick = true) {
+      if (bgm.paused) {
+        playBgm(byUserClick);
+      } else {
+        pauseBgm(byUserClick);
+      }
+    }
+
     function setSongLink(url) {
       if (url && url.trim()) {
         songLinkBtn.href = url.trim();
@@ -504,23 +547,6 @@
         songLinkBtn.href = "#";
         songLinkBtn.classList.remove("show");
       }
-    }
-
-    function playSoftChime() {
-      if (!soundEnabled) return;
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-      gain.gain.setValueAtTime(0.03, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.35);
     }
 
     function spawnSparkles() {
@@ -552,14 +578,10 @@
     statusBtn.addEventListener("click", () => {
       statusIndex = (statusIndex + 1) % CONFIG.statuses.length;
       statusText.textContent = CONFIG.statuses[statusIndex];
-      playSoftChime();
     });
 
     soundBtn.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      soundBtn.textContent = soundEnabled ? "🔊 轻音已开" : "🔇 点击开轻音";
-      soundBtn.classList.toggle("active", soundEnabled);
-      if (soundEnabled) playSoftChime();
+      toggleBgm(true);
     });
 
     songBtn.addEventListener("click", () => {
@@ -567,10 +589,10 @@
       chatTag.textContent = `随机点歌 · ${picked.title}`;
       chatText.textContent = picked.reason;
       setSongLink(picked.url);
-      playSoftChime();
     });
 
-    vinyl.addEventListener("click", () => {
+    vinyl.addEventListener("click", (e) => {
+      e.stopPropagation();
       vinylClicks += 1;
       clearTimeout(vinylTimer);
 
@@ -580,15 +602,12 @@
         chatText.textContent = CONFIG.secretReply;
         setSongLink("");
         spawnSparkles();
-        playSoftChime();
         return;
       }
 
       vinylTimer = setTimeout(() => {
         vinylClicks = 0;
-        vinyl.classList.toggle("paused");
-        stage.classList.toggle("paused-waves");
-        playSoftChime();
+        toggleBgm(true);
       }, 280);
     });
 
@@ -600,7 +619,6 @@
         chatTag.textContent = item.tag;
         chatText.textContent = item.reply;
         setSongLink("");
-        playSoftChime();
       });
       moodGrid.appendChild(btn);
     });
@@ -622,6 +640,18 @@
         localStorage.removeItem(NOTE_STORAGE_KEY);
       } catch (_) {}
     });
+
+    window.addEventListener("load", () => {
+      syncPlaybackUI(false);
+      playBgm(false);
+    });
+
+    document.addEventListener("pointerdown", function unlockAudioOnFirstTap() {
+      if (!manualPaused && bgm.paused) {
+        playBgm(false);
+      }
+      document.removeEventListener("pointerdown", unlockAudioOnFirstTap);
+    }, { once: true });
 
     updateDays();
     setInterval(updateDays, 60 * 1000);
