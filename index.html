@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#14121d" />
+  <title>深夜电台小卡片</title>
+  <style>
+    :root {
+      --bg-dark: #14121d;
+      --card-bg: rgba(30, 27, 46, 0.94);
+      --accent: #f4a261;
+      --accent-soft: rgba(244, 162, 97, 0.18);
+      --text-main: #f5f3fa;
+      --text-sub: #a6a1bd;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+      font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #2a2342 0%, var(--bg-dark) 75%);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .widget {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      padding: 22px 20px;
+      overflow: hidden;
+    }
+
+    /* 顶部状态与音效控制 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    .sound-btn {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    .sound-btn.active {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* 循环动画舞台 */
+    .stage {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 16px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .vinyl {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle,
+        #191820 0px,
+        #191820 3px,
+        #302e3e 4px,
+        #191820 5px
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 9s linear infinite;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .vinyl.paused {
+      animation-play-state: paused;
+    }
+
+    .vinyl-label {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #191820;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .station-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .station-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .station-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .waves {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 20px;
+    }
+
+    .waves span {
+      width: 4px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      animation: wave 1.2s ease-in-out infinite;
+    }
+
+    .waves span:nth-child(2) { animation-delay: 0.15s; }
+    .waves span:nth-child(3) { animation-delay: 0.3s; }
+    .waves span:nth-child(4) { animation-delay: 0.45s; }
+    .waves span:nth-child(5) { animation-delay: 0.6s; }
+
+    .paused-waves .waves span {
+      animation-play-state: paused;
+      height: 5px;
+      opacity: 0.4;
+    }
+
+    /* 手机触控心情按钮 */
+    .mood-label {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mood-btn {
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-main);
+      font-size: 13px;
+      text-align: left;
+      transition: transform 0.12s, background 0.2s;
+    }
+
+    .mood-btn:active {
+      transform: scale(0.96);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    /* 聊天气泡回应区 */
+    .chat-box {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
+      padding: 15px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .chat-tag {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .chat-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .hint-footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* 彩蛋飘浮颗粒 */
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 16px;
+      animation: floatUp 1.2s ease-out forwards;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes wave {
+      0%, 100% { height: 6px; opacity: 0.55; }
+      50% { height: 20px; opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-60px) scale(1.25); }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget" id="widget">
+    <div class="topbar">
+      <button class="status-pill" id="statusBtn">
+        <span class="status-dot"></span>
+        <span id="statusText">准备营业中</span>
+      </button>
+      <button class="sound-btn" id="soundBtn">🔇 点击开轻音</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="vinyl" id="vinyl">
+        <div class="vinyl-label">FM</div>
+      </div>
+
+      <div class="station-info">
+        <div class="station-title" id="stationTitle">深夜专属电台</div>
+        <div class="station-sub" id="stationSub">已陪伴 0 天</div>
+        <div class="waves">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mood-label">点一个当下状态，拆开专属小纸条：</div>
+    <div class="mood-grid" id="moodGrid"></div>
+
+    <div class="chat-box">
+      <div class="chat-tag" id="chatTag">悄悄话信箱</div>
+      <div class="chat-text" id="chatText">挑一个按钮点点看吧，今天也辛苦啦。</div>
+    </div>
+
+    <div class="hint-footer">小提示：可添加到手机主屏幕 · 连点黑胶有彩蛋</div>
+  </div>
+
+  <script>
+    // ====== 1. 在这里修改你的客制化内容 ======
+    const CONFIG = {
+      stationTitle: "深夜专属电台",
+      startDate: "2026-05-01", // 改成你们认识或开始听她播的日期
+      statuses: ["准备营业中", "深夜电台中", "嗓子休息中", "下播早点睡"],
+      moods: [
+        {
+          label: "🎙️ 准备开播啦",
+          tag: "开播应援",
+          reply: "麦克风准备就绪！今天声音一定也很稳、很好听，祝直播顺顺利利。"
+        },
+        {
+          label: "😮‍💨 今天有点累",
+          tag: "充电抱抱",
+          reply: "辛苦了，先深呼吸一下。不用什么都硬撑着，今天有好好休息就已经很棒。"
+        },
+        {
+          label: "🌙 刚下播想放空",
+          tag: "晚安叮咛",
+          reply: "下播辛苦啦！记得喝点温水、润润喉，早点洗漱准备睡觉，别熬太晚。"
+        },
+        {
+          label: "✨ 想要一点夸夸",
+          tag: "今日好评",
+          reply: "你的声音和陪伴一直都很有温度，能听到你的节目其实是件很幸福的事。"
+        }
+      ],
+      secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦。"
+    };
+
+    // ====== 2. 状态与手机触控逻辑 ======
+    let statusIndex = 0;
+    let soundEnabled = false;
+    let vinylClicks = 0;
+    let vinylTimer = null;
+
+    const widget = document.getElementById("widget");
+    const statusBtn = document.getElementById("statusBtn");
+    const statusText = document.getElementById("statusText");
+    const soundBtn = document.getElementById("soundBtn");
+    const vinyl = document.getElementById("vinyl");
+    const stage = document.getElementById("stage");
+    const moodGrid = document.getElementById("moodGrid");
+    const chatTag = document.getElementById("chatTag");
+    const chatText = document.getElementById("chatText");
+
+    function playSoftChime() {
+      if (!soundEnabled) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+      gain.gain.setValueAtTime(0.03, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.35);
+    }
+
+    function spawnSparkles() {
+      const icons = ["✨", "🧡", "🎵", "🌙"];
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement("span");
+        el.className = "sparkle";
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${30 + Math.random() * 80}px`;
+        el.style.top = `${90 + Math.random() * 40}px`;
+        widget.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+    }
+
+    function updateDays() {
+      const start = new Date(CONFIG.startDate + "T00:00:00");
+      const now = new Date();
+      const diff = Math.max(0, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+      document.getElementById("stationTitle").textContent = CONFIG.stationTitle;
+      document.getElementById("stationSub").textContent = `已陪伴 ${diff} 天`;
+    }
+
+    statusBtn.addEventListener("click", () => {
+      statusIndex = (statusIndex + 1) % CONFIG.statuses.length;
+      statusText.textContent = CONFIG.statuses[statusIndex];
+      playSoftChime();
+    });
+
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? "🔊 轻音已开" : "🔇 点击开轻音";
+      soundBtn.classList.toggle("active", soundEnabled);
+      if (soundEnabled) playSoftChime();
+    });
+
+    vinyl.addEventListener("click", () => {
+      vinylClicks += 1;
+      clearTimeout(vinylTimer);
+
+      if (vinylClicks >= 3) {
+        vinylClicks = 0;
+        chatTag.textContent = "隐藏彩蛋";
+        chatText.textContent = CONFIG.secretReply;
+        spawnSparkles();
+        playSoftChime();
+        return;
+      }
+
+      vinylTimer = setTimeout(() => {
+        vinylClicks = 0;
+        vinyl.classList.toggle("paused");
+        stage.classList.toggle("paused-waves");
+        playSoftChime();
+      }, 280);
+    });
+
+    CONFIG.moods.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.className = "mood-btn";
+      btn.textContent = item.label;
+      btn.addEventListener("click", () => {
+        chatTag.textContent = item.tag;
+        chatText.textContent = item.reply;
+        playSoftChime();
+      });
+      moodGrid.appendChild(btn);
+    });
+
+    updateDays();
+  </script>
+</body>
+</html>
