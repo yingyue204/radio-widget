@@ -455,16 +455,18 @@
 </head>
 <body>
   <div class="widget" id="widget">
+    <audio id="bgm" src="bgm.mp3" loop preload="metadata"></audio>
+
     <div class="topbar">
       <button class="status-pill" id="statusBtn">
         <span class="status-dot"></span>
         <span id="statusText">准备营业中</span>
       </button>
-      <button class="sound-btn" id="soundBtn">✨ 律动模式</button>
+      <button class="sound-btn" id="soundBtn">🎵 播放音乐</button>
     </div>
 
     <div class="stage" id="stage">
-      <div class="vinyl" id="vinyl" title="点一下切换律动，连点三下有彩蛋">
+      <div class="vinyl" id="vinyl" title="点一下暂停/播放音乐，连点三下有彩蛋">
         <div class="vinyl-label">🍗</div>
       </div>
 
@@ -510,7 +512,7 @@
       <div class="note-list" id="noteList"></div>
     </div>
 
-    <div class="hint-footer">可添加到手机主屏幕 · 点黑胶切换律动 · 连点三下有彩蛋</div>
+    <div class="hint-footer">可添加到手机主屏幕 · 点黑胶可暂停/播放 · 连点三下有彩蛋</div>
   </div>
 
   <script>
@@ -519,6 +521,7 @@
       stationTitle: "专属叙叙的暖心小卡片",
       companionName: "月月",
       startDate: "2026-11-10",
+      bgmVolume: 0.45,
       maxNotes: 30,
       statuses: ["准备营业中", "深夜个播中", "休息时刻", "下播早点睡"],
       moods: [
@@ -619,18 +622,19 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动、黑胶律动与多条本地小纸条逻辑 ======
+    // ====== 2. 互动、背景音乐与多条本地小纸条逻辑 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
 
     let statusIndex = 0;
-    let isSpinning = true;
+    let manualPaused = false;
     let vinylClicks = 0;
     let vinylTimer = null;
     let lastSongIndex = -1;
     let notes = [];
 
     const widget = document.getElementById("widget");
+    const bgm = document.getElementById("bgm");
     const statusBtn = document.getElementById("statusBtn");
     const statusText = document.getElementById("statusText");
     const soundBtn = document.getElementById("soundBtn");
@@ -646,6 +650,8 @@
     const clearNoteBtn = document.getElementById("clearNoteBtn");
     const noteListEl = document.getElementById("noteList");
     const noteCountLabel = document.getElementById("noteCountLabel");
+
+    bgm.volume = CONFIG.bgmVolume;
 
     function formatNow() {
       const d = new Date();
@@ -802,18 +808,40 @@
       setSongLink(picked.url);
     }
 
-    function syncVisualUI(active) {
-      isSpinning = active;
-      if (active) {
+    function syncPlaybackUI(isPlaying) {
+      if (isPlaying) {
         vinyl.classList.remove("paused");
         stage.classList.remove("paused-waves");
-        soundBtn.textContent = "✨ 律动中";
+        soundBtn.textContent = "🔊 音乐播放中";
         soundBtn.classList.add("active");
       } else {
         vinyl.classList.add("paused");
         stage.classList.add("paused-waves");
-        soundBtn.textContent = "⏸️ 已暂停律动";
+        soundBtn.textContent = manualPaused ? "🔇 音乐已暂停" : "🎵 点击播音乐";
         soundBtn.classList.remove("active");
+      }
+    }
+
+    function playBgm(byUserClick = false) {
+      if (byUserClick) manualPaused = false;
+      bgm.play().then(() => {
+        syncPlaybackUI(true);
+      }).catch(() => {
+        syncPlaybackUI(false);
+      });
+    }
+
+    function pauseBgm(byUserClick = false) {
+      if (byUserClick) manualPaused = true;
+      bgm.pause();
+      syncPlaybackUI(false);
+    }
+
+    function toggleBgm(byUserClick = true) {
+      if (bgm.paused) {
+        playBgm(byUserClick);
+      } else {
+        pauseBgm(byUserClick);
       }
     }
 
@@ -860,7 +888,7 @@
     });
 
     soundBtn.addEventListener("click", () => {
-      syncVisualUI(!isSpinning);
+      toggleBgm(true);
     });
 
     songBtn.addEventListener("click", pickRandomSong);
@@ -881,7 +909,7 @@
 
       vinylTimer = setTimeout(() => {
         vinylClicks = 0;
-        syncVisualUI(!isSpinning);
+        toggleBgm(true);
       }, 280);
     });
 
@@ -912,7 +940,18 @@
       renderNotes();
     });
 
-    syncVisualUI(true);
+    window.addEventListener("load", () => {
+      syncPlaybackUI(false);
+      playBgm(false);
+    });
+
+    document.addEventListener("pointerdown", function unlockAudioOnFirstTap() {
+      if (!manualPaused && bgm.paused) {
+        playBgm(false);
+      }
+      document.removeEventListener("pointerdown", unlockAudioOnFirstTap);
+    }, { once: true });
+
     loadNotes();
     renderNotes();
     updateDays();
