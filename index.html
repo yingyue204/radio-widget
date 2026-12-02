@@ -82,6 +82,7 @@
       border: 1px solid rgba(242, 166, 200, 0.28);
       white-space: nowrap;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .status-dot {
@@ -102,6 +103,7 @@
       font-size: 12px;
       white-space: nowrap;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .sound-btn.active {
@@ -185,6 +187,7 @@
       animation: spin 9s linear infinite;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
       cursor: pointer;
+      user-select: none;
     }
 
     .vinyl.paused {
@@ -229,7 +232,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 2px;
     }
 
     .now-playing-text {
@@ -240,6 +243,14 @@
       overflow: hidden;
       text-overflow: ellipsis;
       min-width: 0;
+    }
+
+    .audio-hint-text {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.46);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .waves {
@@ -291,6 +302,7 @@
       font-weight: 600;
       white-space: nowrap;
       text-align: center;
+      cursor: pointer;
       transition: transform 0.12s, background 0.15s, border-color 0.15s;
     }
 
@@ -334,6 +346,7 @@
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .song-btn:active {
@@ -358,6 +371,7 @@
       text-align: left;
       transition: transform 0.12s, background 0.2s;
       overflow: hidden;
+      cursor: pointer;
     }
 
     .mood-btn:last-child:nth-child(odd) {
@@ -467,6 +481,7 @@
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .sub-jump-btn.anniv {
@@ -495,6 +510,7 @@
       font-size: 11px;
       line-height: 1.3;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .tag-chip.active {
@@ -552,6 +568,7 @@
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .note-add-btn:active {
@@ -589,6 +606,7 @@
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .back-btn:active {
@@ -614,6 +632,7 @@
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .select-mode-btn.active {
@@ -647,6 +666,7 @@
       padding: 5px 10px;
       font-size: 11px;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .filter-chip.active {
@@ -693,6 +713,7 @@
       background: rgba(255, 255, 255, 0.14);
       color: var(--text-main);
       font-size: 11px;
+      cursor: pointer;
     }
 
     .search-clear-btn.show {
@@ -716,6 +737,7 @@
       color: var(--accent-secondary);
       font-size: 12px;
       text-decoration: underline;
+      cursor: pointer;
     }
 
     .select-all-btn.show {
@@ -853,6 +875,7 @@
       font-size: 12px;
       padding: 0;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .note-mini-btn.pin {
@@ -893,6 +916,7 @@
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .bulk-delete-btn:disabled {
@@ -965,6 +989,7 @@
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     .anniv-feedback {
@@ -1088,6 +1113,7 @@
       color: var(--text-sub);
       padding: 4px 10px;
       font-size: 11px;
+      cursor: pointer;
     }
 
     .song-picker-list {
@@ -1112,6 +1138,7 @@
       color: var(--text-main);
       text-align: left;
       transition: transform 0.1s, border-color 0.15s, background 0.15s;
+      cursor: pointer;
     }
 
     .song-option-btn:active {
@@ -1248,6 +1275,7 @@
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .celebration-close-btn {
@@ -1259,6 +1287,7 @@
       color: #191528;
       font-size: 13px;
       font-weight: 700;
+      cursor: pointer;
     }
 
     .celebration-close-btn:active,
@@ -1355,7 +1384,7 @@
 
       <div class="stage" id="stage">
         <div class="stage-main">
-          <div class="vinyl" id="vinyl" title="点一下暂停/播放音乐，连点三下有彩蛋">
+          <div class="vinyl paused" id="vinyl" role="button" tabindex="0" aria-label="黑胶唱片，点一下播放或暂停，连点三下触发彩蛋" title="点一下暂停/播放音乐，连点三下有彩蛋">
             <div class="vinyl-label">🍗</div>
           </div>
 
@@ -1363,11 +1392,12 @@
             <div class="station-title" id="stationTitle">专属叙叙的暖心小卡片</div>
             <div class="station-sub" id="stationSub">月月已陪伴 0 天</div>
             <div class="now-playing-row">
-              <span class="now-playing-text" id="nowPlayingText">♪ bgm.mp3</span>
+              <span class="now-playing-text" id="nowPlayingText">♪ 默认暖心背景音</span>
               <div class="waves">
                 <span></span><span></span><span></span><span></span><span></span>
               </div>
             </div>
+            <div class="audio-hint-text" id="audioHintText">点黑胶播/停 · 找不到音档时自动切换柔和音色</div>
           </div>
         </div>
 
@@ -1375,8 +1405,8 @@
           <button class="ctrl-btn picker-btn" id="openSongPickerBtn" type="button">💿 选歌</button>
           <button class="ctrl-btn" id="prevSongBtn" type="button" title="上一首">⏮ 上首</button>
           <button class="ctrl-btn" id="nextSongBtn" type="button" title="下一首">⏭ 下首</button>
-          <button class="ctrl-btn" id="shuffleToggleBtn" type="button" title="随机播放开关">🔀 随机</button>
-          <button class="ctrl-btn" id="repeatToggleBtn" type="button" title="单曲循环开关">🔂 单曲</button>
+          <button class="ctrl-btn" id="shuffleToggleBtn" type="button" title="随机播放（与单曲循环互斥）">🔀 随机</button>
+          <button class="ctrl-btn" id="repeatToggleBtn" type="button" title="单曲循环（与随机播放互斥）">🔂 单曲</button>
         </div>
       </div>
 
@@ -1508,6 +1538,9 @@
       companionName: "月月",
       startDate: "2026-11-10",
 
+      // 当 mp3 找不到或尚未准备好时，是否启用内建柔和音色当备援（true = 有柔和旋律，false = 只播真实音档）
+      enableSynthFallback: true,
+
       // 黑胶自选歌单：可在阵列里新增多首音档（src 填仓库音档路径或外部音档直连网址）
       playlist: [
         {
@@ -1561,7 +1594,7 @@
           tag: "开播应援",
           replies: [
             "接知叙哥哥上班啦~为知叙哥哥痴，为知叙哥哥狂，为知叙哥哥哐哐撞大墙，祝知叙哥哥今天也是开心顺利的一天🫶",
-            "开播顺顺利利！今晚的歌声也一定超级好听，月月会一直听哒🎶",
+            "开播顺顺利利！今晚的歌声也一定超级好听，月月随时随地都会在的呢🎶",
             "知叙哥哥准备开播辛苦啦，状态拉满、开开心心营业吧🫶"
           ]
         },
@@ -1570,7 +1603,7 @@
           tag: "充电抱抱",
           replies: [
             "辛苦啦，记得要吃饭，多注意休息，不可以熬夜通宵，姐姐们都爱你哒❤️",
-            "今天辛苦了呀，先把紧绷的肩膀放轻松，别累到自己了，身体才是最重要哒🫶",
+            "今天辛苦了呀，先把紧绷的肩膀放轻松，别累到自己啦，身体健康是最重要呀🫶",
             "累了就稍微喘口气吧，不用时时刻刻都撑着，你已经做得很好啦❤️"
           ]
         },
@@ -1579,7 +1612,7 @@
           tag: "晚安叮咛",
           replies: [
             "接知叙哥哥下班~接档辛苦啦，早点休息，别累到自己了，下播了记得要吃饭哦",
-            "下播辛苦啦！今晚的知叙哥哥超棒，现在可以彻底放空、好好洗漱准备休息啦🌙",
+            "下播辛苦啦！今天的你超棒，现在可以彻底放空、准备休息啦",
             "辛苦了一天，辛苦了呀知叙哥哥，祝你今晚有甜甜的好梦🫶"
           ]
         },
@@ -1615,7 +1648,7 @@
           tag: "许愿星",
           replies: [
             "叙叙想要，叙叙就可以得到！",
-            "叙叙的愿望，月月来满足叙叙！",
+            "把愿望大声许出来吧，祝叙叙心想事成、好事连连🍭",
             "愿叙叙心里的每一个小愿望都能慢慢实现，一切顺心🫶"
           ]
         }
@@ -1682,7 +1715,7 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 黑胶歌单、随机祝福语、跳窗、烟火、纪念日与纸条管理 ======
+    // ====== 2. 黑胶歌单、互斥循环、备援音色、跳窗、烟火、纪念日与纸条管理 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
@@ -1696,7 +1729,8 @@
       : [{ title: "默认暖心背景音", artist: "bgm.mp3", src: "bgm.mp3" }];
 
     let statusIndex = 0;
-    let manualPaused = false;
+    let isPlayingState = false;
+    let usingSynthFallback = false;
     let vinylClicks = 0;
     let vinylTimer = null;
     let lastSongIndex = -1;
@@ -1757,6 +1791,7 @@
     const vinyl = document.getElementById("vinyl");
     const stage = document.getElementById("stage");
     const nowPlayingText = document.getElementById("nowPlayingText");
+    const audioHintText = document.getElementById("audioHintText");
     const openSongPickerBtn = document.getElementById("openSongPickerBtn");
     const prevSongBtn = document.getElementById("prevSongBtn");
     const nextSongBtn = document.getElementById("nextSongBtn");
@@ -1793,7 +1828,66 @@
     bgm.volume = CONFIG.bgmVolume;
     bgm.loop = false;
 
-    // ====== 黑胶歌单与播放控制 ======
+    // ====== 备援柔和音色（Web Audio API）：当 MP3 缺失或载入失败时可正常发声 ======
+    let audioCtx = null;
+    let synthTimer = null;
+    let synthStep = 0;
+    const CALM_NOTES = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+
+    function playCalmTone(freq) {
+      if (!CONFIG.enableSynthFallback) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        const peak = Math.max(0.008, (CONFIG.bgmVolume || 0.45) * 0.08);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.9);
+      } catch (_) {}
+    }
+
+    function startSynthLoop() {
+      stopSynthLoop();
+      if (!CONFIG.enableSynthFallback) return;
+      usingSynthFallback = true;
+      audioHintText.textContent = "目前使用柔和内建音色（放好 mp3 后自动切回音档）";
+      playCalmTone(CALM_NOTES[synthStep % CALM_NOTES.length]);
+      synthStep += 1;
+
+      synthTimer = setInterval(() => {
+        if (!isPlayingState || !usingSynthFallback) return;
+        playCalmTone(CALM_NOTES[synthStep % CALM_NOTES.length]);
+        synthStep += 1;
+        if (isSingleRepeat && synthStep % CALM_NOTES.length === 0) {
+          synthStep = 0;
+        }
+      }, 950);
+    }
+
+    function stopSynthLoop() {
+      usingSynthFallback = false;
+      if (synthTimer !== null) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+    }
+
+    // ====== 黑胶歌单与互斥播放控制 ======
     function getCurrentTrack() {
       return playlist[currentTrackIndex] || playlist[0];
     }
@@ -1806,7 +1900,60 @@
     function syncModeButtonsUI() {
       shuffleToggleBtn.classList.toggle("active-mode", isShuffle);
       repeatToggleBtn.classList.toggle("active-mode", isSingleRepeat);
+      shuffleToggleBtn.textContent = isShuffle ? "🔀 随机中" : "🔀 随机";
       repeatToggleBtn.textContent = isSingleRepeat ? "🔂 单曲中" : "🔂 单曲";
+    }
+
+    function syncPlaybackUI(playing) {
+      isPlayingState = Boolean(playing);
+      if (isPlayingState) {
+        vinyl.classList.remove("paused");
+        stage.classList.remove("paused-waves");
+        soundBtn.textContent = usingSynthFallback ? "🔊 柔音播放中" : "🔊 音乐播放中";
+        soundBtn.classList.add("active");
+      } else {
+        vinyl.classList.add("paused");
+        stage.classList.add("paused-waves");
+        soundBtn.textContent = "🎵 播放音乐";
+        soundBtn.classList.remove("active");
+      }
+    }
+
+    function startPlayback() {
+      stopSynthLoop();
+      syncPlaybackUI(true);
+
+      const p = bgm.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          usingSynthFallback = false;
+          audioHintText.textContent = `正在播放音档：${getCurrentTrack().src}`;
+          syncPlaybackUI(true);
+        }).catch(() => {
+          if (CONFIG.enableSynthFallback) {
+            startSynthLoop();
+            syncPlaybackUI(true);
+          } else {
+            audioHintText.textContent = `找不到音档 ${getCurrentTrack().src} 或浏览器阻挡播放`;
+            syncPlaybackUI(false);
+          }
+        });
+      }
+    }
+
+    function pausePlayback() {
+      stopSynthLoop();
+      try { bgm.pause(); } catch (_) {}
+      audioHintText.textContent = "已暂停 · 点黑胶可继续播放";
+      syncPlaybackUI(false);
+    }
+
+    function togglePlayback() {
+      if (isPlayingState) {
+        pausePlayback();
+      } else {
+        startPlayback();
+      }
     }
 
     function loadTrack(index, autoPlay = false) {
@@ -1817,7 +1964,7 @@
       bgm.load();
       updateNowPlayingLabel();
       if (autoPlay) {
-        playBgm(true);
+        startPlayback();
       }
     }
 
@@ -1843,7 +1990,7 @@
       if (playlist.length === 0) return;
       if (fromEndedEvent && isSingleRepeat) {
         bgm.currentTime = 0;
-        playBgm(true);
+        startPlayback();
         return;
       }
       if (isShuffle) {
@@ -1914,13 +2061,22 @@
     prevSongBtn.addEventListener("click", playPrevTrack);
     nextSongBtn.addEventListener("click", () => playNextTrack(false));
 
+    // 单曲循环与随机播放互斥：开启其中一个会自动关掉另一个
     shuffleToggleBtn.addEventListener("click", () => {
-      isShuffle = !isShuffle;
+      const nextShuffle = !isShuffle;
+      isShuffle = nextShuffle;
+      if (isShuffle) {
+        isSingleRepeat = false;
+      }
       syncModeButtonsUI();
     });
 
     repeatToggleBtn.addEventListener("click", () => {
-      isSingleRepeat = !isSingleRepeat;
+      const nextRepeat = !isSingleRepeat;
+      isSingleRepeat = nextRepeat;
+      if (isSingleRepeat) {
+        isShuffle = false;
+      }
       syncModeButtonsUI();
     });
 
@@ -2793,43 +2949,6 @@
       setChatMessage("随机点歌", picked.title, false, picked.url);
     }
 
-    function syncPlaybackUI(isPlaying) {
-      if (isPlaying) {
-        vinyl.classList.remove("paused");
-        stage.classList.remove("paused-waves");
-        soundBtn.textContent = "🔊 音乐播放中";
-        soundBtn.classList.add("active");
-      } else {
-        vinyl.classList.add("paused");
-        stage.classList.add("paused-waves");
-        soundBtn.textContent = manualPaused ? "🔇 音乐已暂停" : "🎵 点击播音乐";
-        soundBtn.classList.remove("active");
-      }
-    }
-
-    function playBgm(byUserClick = false) {
-      if (byUserClick) manualPaused = false;
-      bgm.play().then(() => {
-        syncPlaybackUI(true);
-      }).catch(() => {
-        syncPlaybackUI(false);
-      });
-    }
-
-    function pauseBgm(byUserClick = false) {
-      if (byUserClick) manualPaused = true;
-      bgm.pause();
-      syncPlaybackUI(false);
-    }
-
-    function toggleBgm(byUserClick = true) {
-      if (bgm.paused) {
-        playBgm(byUserClick);
-      } else {
-        pauseBgm(byUserClick);
-      }
-    }
-
     function setSongLink(url) {
       if (url && url.trim()) {
         songLinkBtn.href = url.trim();
@@ -2890,19 +3009,7 @@
       return chosen;
     }
 
-    statusBtn.addEventListener("click", () => {
-      statusIndex = (statusIndex + 1) % CONFIG.statuses.length;
-      statusText.textContent = CONFIG.statuses[statusIndex];
-    });
-
-    soundBtn.addEventListener("click", () => {
-      toggleBgm(true);
-    });
-
-    songBtn.addEventListener("click", pickRandomSong);
-
-    vinyl.addEventListener("click", (e) => {
-      e.stopPropagation();
+    function handleVinylPress() {
       vinylClicks += 1;
       clearTimeout(vinylTimer);
 
@@ -2916,12 +3023,36 @@
 
       vinylTimer = setTimeout(() => {
         vinylClicks = 0;
-        toggleBgm(true);
-      }, 280);
+        togglePlayback();
+      }, 260);
+    }
+
+    statusBtn.addEventListener("click", () => {
+      statusIndex = (statusIndex + 1) % CONFIG.statuses.length;
+      statusText.textContent = CONFIG.statuses[statusIndex];
+    });
+
+    soundBtn.addEventListener("click", () => {
+      togglePlayback();
+    });
+
+    songBtn.addEventListener("click", pickRandomSong);
+
+    vinyl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      handleVinylPress();
+    });
+
+    vinyl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleVinylPress();
+      }
     });
 
     CONFIG.moods.forEach((item) => {
       const btn = document.createElement("button");
+      btn.type = "button";
       btn.className = "mood-btn";
       btn.textContent = item.label;
       btn.addEventListener("click", () => {
@@ -2985,20 +3116,9 @@
       noteInput.style.height = `${Math.min(noteInput.scrollHeight, 180)}px`;
     });
 
-    window.addEventListener("load", () => {
-      syncPlaybackUI(false);
-      playBgm(false);
-    });
-
-    document.addEventListener("pointerdown", function unlockAudioOnFirstTap() {
-      if (!manualPaused && bgm.paused) {
-        playBgm(false);
-      }
-      document.removeEventListener("pointerdown", unlockAudioOnFirstTap);
-    }, { once: true });
-
     loadTrack(0, false);
     syncModeButtonsUI();
+    syncPlaybackUI(false);
     renderTagPicker();
     loadNotes();
     loadCustomAnnivs();
