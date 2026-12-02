@@ -151,19 +151,25 @@
     /* 黑胶与音波区 */
     .stage {
       display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px;
       border-radius: 20px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       margin-bottom: 14px;
     }
 
+    .stage-main {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
     .vinyl {
       position: relative;
-      width: 78px;
-      height: 78px;
+      width: 74px;
+      height: 74px;
       flex-shrink: 0;
       border-radius: 50%;
       background: repeating-radial-gradient(
@@ -186,8 +192,8 @@
     }
 
     .vinyl-label {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       color: #1c1829;
@@ -205,28 +211,47 @@
     }
 
     .station-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      line-height: 1.35;
-      margin-bottom: 4px;
+      line-height: 1.3;
+      margin-bottom: 3px;
       word-break: break-word;
     }
 
     .station-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-sub);
-      margin-bottom: 8px;
+      margin-bottom: 4px;
+    }
+
+    .now-playing-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .now-playing-text {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .waves {
       display: flex;
       align-items: flex-end;
-      gap: 5px;
-      height: 18px;
+      gap: 4px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     .waves span {
-      width: 4px;
+      width: 3.5px;
       height: 6px;
       border-radius: 999px;
       background: linear-gradient(180deg, var(--accent), var(--accent-secondary));
@@ -242,6 +267,47 @@
       animation-play-state: paused;
       height: 5px;
       opacity: 0.4;
+    }
+
+    /* 黑胶播放器控制列：选歌、切歌、随机、单曲循环 */
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .ctrl-btn {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-sub);
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-align: center;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .ctrl-btn.picker-btn {
+      background: rgba(242, 166, 200, 0.15);
+      border-color: rgba(242, 166, 200, 0.35);
+      color: var(--accent);
+    }
+
+    .ctrl-btn.active-mode {
+      background: rgba(184, 169, 255, 0.22);
+      border-color: var(--accent-secondary);
+      color: var(--text-main);
     }
 
     .section-header {
@@ -970,6 +1036,122 @@
       color: rgba(255, 255, 255, 0.42);
     }
 
+    /* 选歌小弹窗 */
+    .song-picker-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 7, 20, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 95;
+    }
+
+    .song-picker-backdrop.show {
+      display: flex;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .song-picker-modal {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(44, 34, 76, 0.98), rgba(23, 18, 42, 0.98));
+      border: 1px solid rgba(184, 169, 255, 0.35);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6);
+      padding: 16px 14px 14px;
+      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .song-picker-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .song-picker-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .song-picker-close {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-sub);
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+
+    .song-picker-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .song-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(20, 16, 34, 0.68);
+      color: var(--text-main);
+      text-align: left;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+    }
+
+    .song-option-btn:active {
+      transform: scale(0.98);
+    }
+
+    .song-option-btn.playing {
+      border-color: var(--accent);
+      background: rgba(242, 166, 200, 0.16);
+    }
+
+    .song-option-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .song-option-name {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-option-artist {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-option-badge {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
     /* 烟火画布与庆祝跳窗 */
     .fireworks-canvas {
       position: fixed;
@@ -1125,6 +1307,18 @@
 <body>
   <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
 
+  <!-- 选歌小弹窗 -->
+  <div class="song-picker-backdrop" id="songPickerBackdrop" role="dialog" aria-modal="true">
+    <div class="song-picker-modal" id="songPickerModal">
+      <div class="song-picker-head">
+        <div class="song-picker-title">💿 选择黑胶曲目</div>
+        <button class="song-picker-close" id="closeSongPickerBtn" type="button">关闭</button>
+      </div>
+      <div class="song-picker-list" id="songPickerList"></div>
+    </div>
+  </div>
+
+  <!-- 生日／纪念日／百天庆祝跳窗 -->
   <div class="celebration-backdrop" id="celebrationBackdrop" role="dialog" aria-modal="true">
     <div class="celebration-modal" id="celebrationModal">
       <div class="celebration-pill" id="celebrationPill">🎆 特别提醒</div>
@@ -1138,7 +1332,7 @@
   </div>
 
   <div class="widget" id="widget">
-    <audio id="bgm" src="bgm.mp3" loop preload="metadata"></audio>
+    <audio id="bgm" preload="metadata"></audio>
 
     <!-- 视图 1：主卡片 -->
     <div class="view active" id="mainView">
@@ -1160,16 +1354,29 @@
       </div>
 
       <div class="stage" id="stage">
-        <div class="vinyl" id="vinyl" title="点一下暂停/播放音乐，连点三下有彩蛋">
-          <div class="vinyl-label">🍗</div>
+        <div class="stage-main">
+          <div class="vinyl" id="vinyl" title="点一下暂停/播放音乐，连点三下有彩蛋">
+            <div class="vinyl-label">🍗</div>
+          </div>
+
+          <div class="station-info">
+            <div class="station-title" id="stationTitle">专属叙叙的暖心小卡片</div>
+            <div class="station-sub" id="stationSub">月月已陪伴 0 天</div>
+            <div class="now-playing-row">
+              <span class="now-playing-text" id="nowPlayingText">♪ bgm.mp3</span>
+              <div class="waves">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="station-info">
-          <div class="station-title" id="stationTitle">专属叙叙的暖心小卡片</div>
-          <div class="station-sub" id="stationSub">月月已陪伴 0 天</div>
-          <div class="waves">
-            <span></span><span></span><span></span><span></span><span></span>
-          </div>
+        <div class="player-controls">
+          <button class="ctrl-btn picker-btn" id="openSongPickerBtn" type="button">💿 选歌</button>
+          <button class="ctrl-btn" id="prevSongBtn" type="button" title="上一首">⏮ 上首</button>
+          <button class="ctrl-btn" id="nextSongBtn" type="button" title="下一首">⏭ 下首</button>
+          <button class="ctrl-btn" id="shuffleToggleBtn" type="button" title="随机播放开关">🔀 随机</button>
+          <button class="ctrl-btn" id="repeatToggleBtn" type="button" title="单曲循环开关">🔂 单曲</button>
         </div>
       </div>
 
@@ -1295,13 +1502,27 @@
   </div>
 
   <script>
-    // ====== 1. 在这里修改你的客制化文案、生日、纪念日与分类 ======
+    // ====== 1. 在这里修改你的客制化文案、黑胶歌单、生日、纪念日与分类 ======
     const CONFIG = {
       stationTitle: "专属叙叙的暖心小卡片",
       companionName: "月月",
       startDate: "2026-11-10",
 
-      // 叙叙的生日：05-28
+      // 黑胶自选歌单：可在阵列里新增多首音档（src 填仓库音档路径或外部音档直连网址）
+      playlist: [
+        {
+          title: "慢慢喜欢你",
+          artist: "bgm.mp3",
+          src: "bgm.mp3"
+        },
+        {
+          title: "慢慢",
+          artist: "bgm2.mp3",
+          src: "bgm2.mp3"
+        }
+      ],
+
+      // 知叙的生日：05-28
       birthday: "05-28",
       birthdayTag: "🎂 生日快乐",
       birthdayMessage: "叙叙生日快乐呀！愿往后的每一天都能被喜欢的事情与温柔包围，记得好好吃饭、早点休息，姐姐们永远爱你哒❤️",
@@ -1317,12 +1538,11 @@
       ],
 
       // 每满 100 天自动提醒规则（100、200、300、400……都会自动触发）
-      // {days} 会自动换成当天总天数，{hundreds} 会自动换成第几个百天
       everyHundredDays: {
         enabled: true,
         badge: "💯 陪伴{days}天",
         tag: "💯 陪伴第 {days} 天纪念日",
-        message: "今天是我们一起走过的第 {days} 天（第 {hundreds} 个百天）啦！谢谢知叙哥哥这阵子的歌声与陪伴，下一个一百天也要继续开心顺心🫶月月会一直在你身边哒"
+        message: "今天是我们一起走过的第 {days} 天（第 {hundreds} 个百天）啦！谢谢知叙哥哥的陪伴，下一个一百天也要继续开心顺心🫶让我们一起度过更多的百天吧"
       },
 
       // 如果某几个特定百天想用专属文案，可写在这里覆盖上面的通用模板
@@ -1431,7 +1651,7 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动、跳窗、烟火、纪念日、百天提醒与纸条管理 ======
+    // ====== 2. 黑胶歌单、跳窗、烟火、纪念日、百天提醒与纸条管理 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
@@ -1439,6 +1659,10 @@
     const categories = (Array.isArray(CONFIG.noteCategories) && CONFIG.noteCategories.length > 0)
       ? CONFIG.noteCategories
       : ["💭 碎碎念"];
+
+    const playlist = (Array.isArray(CONFIG.playlist) && CONFIG.playlist.length > 0)
+      ? CONFIG.playlist.filter((t) => t && typeof t.src === "string" && t.src.trim())
+      : [{ title: "默认暖心背景音", artist: "bgm.mp3", src: "bgm.mp3" }];
 
     let statusIndex = 0;
     let manualPaused = false;
@@ -1449,6 +1673,10 @@
     let annivFeedbackTimer = null;
     let lastSpecialSignature = "";
     let latestSpecialPayload = null;
+
+    let currentTrackIndex = 0;
+    let isShuffle = false;
+    let isSingleRepeat = false;
 
     let selectedWriteCategory = categories[0];
     let activeFilterCategory = "ALL";
@@ -1462,6 +1690,10 @@
     const mainView = document.getElementById("mainView");
     const historyView = document.getElementById("historyView");
     const annivView = document.getElementById("annivView");
+
+    const songPickerBackdrop = document.getElementById("songPickerBackdrop");
+    const closeSongPickerBtn = document.getElementById("closeSongPickerBtn");
+    const songPickerList = document.getElementById("songPickerList");
 
     const fireworksCanvas = document.getElementById("fireworksCanvas");
     const fwCtx = fireworksCanvas.getContext("2d");
@@ -1492,6 +1724,12 @@
     const songBtn = document.getElementById("songBtn");
     const vinyl = document.getElementById("vinyl");
     const stage = document.getElementById("stage");
+    const nowPlayingText = document.getElementById("nowPlayingText");
+    const openSongPickerBtn = document.getElementById("openSongPickerBtn");
+    const prevSongBtn = document.getElementById("prevSongBtn");
+    const nextSongBtn = document.getElementById("nextSongBtn");
+    const shuffleToggleBtn = document.getElementById("shuffleToggleBtn");
+    const repeatToggleBtn = document.getElementById("repeatToggleBtn");
     const moodGrid = document.getElementById("moodGrid");
     const chatBox = document.getElementById("chatBox");
     const chatTag = document.getElementById("chatTag");
@@ -1521,6 +1759,142 @@
     const annivListEl = document.getElementById("annivList");
 
     bgm.volume = CONFIG.bgmVolume;
+    bgm.loop = false;
+
+    // ====== 黑胶歌单与播放控制 ======
+    function getCurrentTrack() {
+      return playlist[currentTrackIndex] || playlist[0];
+    }
+
+    function updateNowPlayingLabel() {
+      const track = getCurrentTrack();
+      nowPlayingText.textContent = `♪ ${track.title}`;
+    }
+
+    function syncModeButtonsUI() {
+      shuffleToggleBtn.classList.toggle("active-mode", isShuffle);
+      repeatToggleBtn.classList.toggle("active-mode", isSingleRepeat);
+      repeatToggleBtn.textContent = isSingleRepeat ? "🔂 单曲中" : "🔂 单曲";
+    }
+
+    function loadTrack(index, autoPlay = false) {
+      if (playlist.length === 0) return;
+      currentTrackIndex = ((index % playlist.length) + playlist.length) % playlist.length;
+      const track = getCurrentTrack();
+      bgm.src = track.src;
+      bgm.load();
+      updateNowPlayingLabel();
+      if (autoPlay) {
+        playBgm(true);
+      }
+    }
+
+    function pickShuffleIndex(excludeCurrent = true) {
+      if (playlist.length <= 1) return 0;
+      let nextIdx = Math.floor(Math.random() * playlist.length);
+      if (excludeCurrent && nextIdx === currentTrackIndex) {
+        nextIdx = (currentTrackIndex + 1 + Math.floor(Math.random() * (playlist.length - 1))) % playlist.length;
+      }
+      return nextIdx;
+    }
+
+    function playPrevTrack() {
+      if (playlist.length === 0) return;
+      if (isShuffle) {
+        loadTrack(pickShuffleIndex(true), true);
+      } else {
+        loadTrack(currentTrackIndex - 1, true);
+      }
+    }
+
+    function playNextTrack(fromEndedEvent = false) {
+      if (playlist.length === 0) return;
+      if (fromEndedEvent && isSingleRepeat) {
+        bgm.currentTime = 0;
+        playBgm(true);
+        return;
+      }
+      if (isShuffle) {
+        loadTrack(pickShuffleIndex(true), true);
+      } else {
+        loadTrack(currentTrackIndex + 1, true);
+      }
+    }
+
+    function openSongPicker() {
+      renderSongPickerList();
+      songPickerBackdrop.classList.add("show");
+    }
+
+    function closeSongPicker() {
+      songPickerBackdrop.classList.remove("show");
+    }
+
+    function renderSongPickerList() {
+      songPickerList.innerHTML = "";
+      playlist.forEach((track, idx) => {
+        const isCurrent = idx === currentTrackIndex;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "song-option-btn" + (isCurrent ? " playing" : "");
+
+        const main = document.createElement("div");
+        main.className = "song-option-main";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "song-option-name";
+        nameEl.textContent = `${idx + 1}. ${track.title}`;
+
+        main.appendChild(nameEl);
+
+        if (track.artist) {
+          const artistEl = document.createElement("div");
+          artistEl.className = "song-option-artist";
+          artistEl.textContent = track.artist;
+          main.appendChild(artistEl);
+        }
+
+        const badge = document.createElement("span");
+        badge.className = "song-option-badge";
+        badge.textContent = isCurrent ? "▶ 当前" : "播放";
+
+        btn.appendChild(main);
+        btn.appendChild(badge);
+
+        // 选歌后立刻播放，并自动关闭选歌小弹窗
+        btn.addEventListener("click", () => {
+          closeSongPicker();
+          loadTrack(idx, true);
+        });
+
+        songPickerList.appendChild(btn);
+      });
+    }
+
+    openSongPickerBtn.addEventListener("click", openSongPicker);
+    closeSongPickerBtn.addEventListener("click", closeSongPicker);
+    songPickerBackdrop.addEventListener("click", (e) => {
+      if (e.target === songPickerBackdrop) {
+        closeSongPicker();
+      }
+    });
+
+    prevSongBtn.addEventListener("click", playPrevTrack);
+    nextSongBtn.addEventListener("click", () => playNextTrack(false));
+
+    shuffleToggleBtn.addEventListener("click", () => {
+      isShuffle = !isShuffle;
+      syncModeButtonsUI();
+    });
+
+    repeatToggleBtn.addEventListener("click", () => {
+      isSingleRepeat = !isSingleRepeat;
+      syncModeButtonsUI();
+    });
+
+    bgm.addEventListener("ended", () => {
+      playNextTrack(true);
+    });
 
     // ====== 烟火系统 ======
     let fwParticles = [];
@@ -2573,6 +2947,8 @@
       document.removeEventListener("pointerdown", unlockAudioOnFirstTap);
     }, { once: true });
 
+    loadTrack(0, false);
+    syncModeButtonsUI();
     renderTagPicker();
     loadNotes();
     loadCustomAnnivs();
