@@ -17,6 +17,7 @@
       --text-main: #fbf8ff;
       --text-sub: #b7aed4;
       --border: rgba(255, 255, 255, 0.11);
+      --danger: #ff7b9c;
     }
 
     * {
@@ -64,7 +65,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
     .status-pill {
@@ -101,6 +102,42 @@
       color: var(--text-main);
       background: rgba(184, 169, 255, 0.22);
       border-color: var(--accent-secondary);
+    }
+
+    .date-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .special-badges {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .special-badge {
+      display: none;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #191528;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .special-badge.show {
+      display: inline-block;
     }
 
     /* 黑胶与音波区 */
@@ -269,6 +306,11 @@
       margin-bottom: 14px;
     }
 
+    .chat-box.special-mode {
+      background: rgba(242, 166, 200, 0.14);
+      border-color: rgba(242, 166, 200, 0.45);
+    }
+
     .chat-tag {
       font-size: 12px;
       color: var(--accent);
@@ -279,6 +321,7 @@
       font-size: 14px;
       line-height: 1.6;
       color: var(--text-main);
+      white-space: pre-wrap;
     }
 
     .song-link-btn {
@@ -333,6 +376,29 @@
 
     .history-jump-btn:active {
       transform: scale(0.96);
+    }
+
+    .tag-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tag-chip {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-sub);
+      padding: 4px 10px;
+      font-size: 11px;
+    }
+
+    .tag-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .note-form {
@@ -401,7 +467,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
@@ -431,30 +497,83 @@
       color: var(--text-main);
     }
 
-    .clear-btn {
+    .select-mode-btn {
+      background: rgba(184, 169, 255, 0.16);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(184, 169, 255, 0.34);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .select-mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .select-mode-btn:disabled {
+      opacity: 0.35;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      flex-shrink: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-sub);
+      padding: 5px 11px;
+      font-size: 11px;
+    }
+
+    .filter-chip.active {
+      background: rgba(184, 169, 255, 0.22);
+      border-color: var(--accent-secondary);
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .history-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .select-all-btn {
+      display: none;
       background: none;
       border: none;
-      color: var(--text-sub);
+      color: var(--accent-secondary);
       font-size: 12px;
       text-decoration: underline;
     }
 
-    .clear-btn:disabled {
-      opacity: 0.35;
-      text-decoration: none;
-    }
-
-    .history-meta-bar {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 12px;
+    .select-all-btn.show {
+      display: inline-block;
     }
 
     .note-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 410px;
+      max-height: 365px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -470,10 +589,59 @@
     }
 
     .note-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
       border-radius: 14px;
       background: rgba(20, 16, 34, 0.62);
       border: 1px solid rgba(255, 255, 255, 0.09);
       padding: 11px 13px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .note-item.selectable {
+      cursor: pointer;
+    }
+
+    .note-item.selected {
+      border-color: var(--danger);
+      background: rgba(255, 123, 156, 0.12);
+    }
+
+    .note-checkbox {
+      display: none;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--danger);
+      flex-shrink: 0;
+    }
+
+    .note-item.selectable .note-checkbox {
+      display: inline-block;
+    }
+
+    .note-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .note-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .note-tag-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(184, 169, 255, 0.16);
+      color: var(--accent-secondary);
+      font-size: 11px;
+      font-weight: 600;
     }
 
     .note-item-text {
@@ -509,7 +677,42 @@
     }
 
     .note-mini-btn.del {
-      color: #f2a6c8;
+      color: var(--danger);
+    }
+
+    .bulk-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(20, 16, 34, 0.85);
+      border: 1px solid rgba(255, 123, 156, 0.35);
+    }
+
+    .bulk-bar.show {
+      display: flex;
+    }
+
+    .bulk-info {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .bulk-delete-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      background: var(--danger);
+      color: #191528;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .bulk-delete-btn:disabled {
+      opacity: 0.4;
     }
 
     .hint-footer {
@@ -561,6 +764,14 @@
         <button class="sound-btn" id="soundBtn">🎵 播放音乐</button>
       </div>
 
+      <div class="date-strip">
+        <span id="todayDateText">今天 · --月--日</span>
+        <div class="special-badges">
+          <span class="special-badge" id="birthdayBadge">🎂 生日快乐</span>
+          <span class="special-badge" id="anniversaryBadge">✨ 特别纪念日</span>
+        </div>
+      </div>
+
       <div class="stage" id="stage">
         <div class="vinyl" id="vinyl" title="点一下暂停/播放音乐，连点三下有彩蛋">
           <div class="vinyl-label">🍗</div>
@@ -582,7 +793,7 @@
 
       <div class="mood-grid" id="moodGrid"></div>
 
-      <div class="chat-box">
+      <div class="chat-box" id="chatBox">
         <div class="chat-tag" id="chatTag">悄悄话信箱</div>
         <div class="chat-text" id="chatText">挑一个按钮点点看吧，今天也辛苦啦。</div>
         <a class="song-link-btn" id="songLinkBtn" href="#" target="_blank" rel="noopener noreferrer">
@@ -597,12 +808,15 @@
             📜 历史纸条（<span id="mainNoteCount">0</span>）→
           </button>
         </div>
+
+        <div class="tag-picker" id="tagPicker"></div>
+
         <div class="note-form">
           <textarea
             class="note-input"
             id="noteInput"
             rows="2"
-            placeholder="写下想唱的歌、待办、自述或任何小心情（不限字数与条数）..."
+            placeholder="选个标签，写下想唱的歌、待办、自述或任何小心情..."
           ></textarea>
           <div class="note-form-footer">
             <span class="note-tip">支持多行换行 · 仅存本机</span>
@@ -620,20 +834,50 @@
       <div class="history-header">
         <button class="back-btn" id="backMainBtn" type="button">← 返回</button>
         <div class="history-title">📜 历史小纸条</div>
-        <button class="clear-btn" id="clearNoteBtn" type="button">全部清空</button>
+        <button class="select-mode-btn" id="toggleSelectBtn" type="button">☑️ 选择删除</button>
       </div>
 
-      <div class="history-meta-bar" id="historyMetaBar">共 0 条记录 · 删除后会立即移除</div>
+      <div class="filter-bar" id="filterBar"></div>
+
+      <div class="history-meta-bar">
+        <span id="historyMetaText">共 0 条记录</span>
+        <button class="select-all-btn" id="selectAllBtn" type="button">全选当前</button>
+      </div>
+
       <div class="note-list" id="noteList"></div>
+
+      <div class="bulk-bar" id="bulkBar">
+        <span class="bulk-info" id="bulkInfoText">已选 0 条（未选的会保留）</span>
+        <button class="bulk-delete-btn" id="bulkDeleteBtn" type="button" disabled>删除所选</button>
+      </div>
     </div>
   </div>
 
   <script>
-    // ====== 1. 在这里修改你的客制化文案与歌单 ======
+    // ====== 1. 在这里修改你的客制化文案、生日、纪念日与分类 ======
     const CONFIG = {
       stationTitle: "专属叙叙的暖心小卡片",
       companionName: "月月",
       startDate: "2026-11-10",
+
+      // 生日支援 "MM-DD"（例如 "05-20"）或 "YYYY-MM-DD"，留空 "" 则不触发
+      birthday: "05-28",
+      birthdayTag: "🎂 生日快乐",
+      birthdayMessage: "叙叙生日快乐呀！愿新的一岁平安顺遂、开心自由，想要的一切都能如愿以偿，姐姐们永远爱你哒❤️，会一直伴在你身旁哒",
+
+      // 特别纪念日清单：date 支援 "MM-DD"（每年提醒）或 "YYYY-MM-DD"（指定日期）
+      anniversaries: [
+        {
+          date: "11-10",
+          badge: "✨ 相识纪念日",
+          tag: "✨ 特别纪念日",
+          message: "今天是我们相遇的重要日子呀！谢谢知叙哥哥一直以来的歌声与陪伴，往后的每一天也要继续开心走下去🫶月月会一直在哒"
+        }
+      ],
+
+      // 小纸条可选分类标签
+      noteCategories: ["🎵 想唱的歌", "💭 碎碎念", "📌 待办", "✨ 灵感", "❤️ 小心情"],
+
       bgmVolume: 0.45,
       statuses: ["准备营业中", "深夜个播中", "休息时刻", "下播早点睡"],
       moods: [
@@ -734,9 +978,13 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动、背景音乐、视图切换与本地小纸条逻辑 ======
+    // ====== 2. 互动、纪念日、标签分类与批量勾选删除逻辑 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
+
+    const categories = (Array.isArray(CONFIG.noteCategories) && CONFIG.noteCategories.length > 0)
+      ? CONFIG.noteCategories
+      : ["💭 碎碎念"];
 
     let statusIndex = 0;
     let manualPaused = false;
@@ -744,6 +992,12 @@
     let vinylTimer = null;
     let lastSongIndex = -1;
     let feedbackTimer = null;
+    let lastSpecialDayKey = "";
+
+    let selectedWriteCategory = categories[0];
+    let activeFilterCategory = "ALL";
+    let isSelectMode = false;
+    let selectedNoteIds = new Set();
     let notes = [];
 
     const widget = document.getElementById("widget");
@@ -752,9 +1006,11 @@
     const openHistoryBtn = document.getElementById("openHistoryBtn");
     const backMainBtn = document.getElementById("backMainBtn");
     const mainNoteCount = document.getElementById("mainNoteCount");
-    const historyMetaBar = document.getElementById("historyMetaBar");
     const saveFeedback = document.getElementById("saveFeedback");
 
+    const todayDateText = document.getElementById("todayDateText");
+    const birthdayBadge = document.getElementById("birthdayBadge");
+    const anniversaryBadge = document.getElementById("anniversaryBadge");
     const bgm = document.getElementById("bgm");
     const statusBtn = document.getElementById("statusBtn");
     const statusText = document.getElementById("statusText");
@@ -763,25 +1019,139 @@
     const vinyl = document.getElementById("vinyl");
     const stage = document.getElementById("stage");
     const moodGrid = document.getElementById("moodGrid");
+    const chatBox = document.getElementById("chatBox");
     const chatTag = document.getElementById("chatTag");
     const chatText = document.getElementById("chatText");
     const songLinkBtn = document.getElementById("songLinkBtn");
+
+    const tagPicker = document.getElementById("tagPicker");
     const noteInput = document.getElementById("noteInput");
     const addNoteBtn = document.getElementById("addNoteBtn");
-    const clearNoteBtn = document.getElementById("clearNoteBtn");
+
+    const toggleSelectBtn = document.getElementById("toggleSelectBtn");
+    const filterBar = document.getElementById("filterBar");
+    const historyMetaText = document.getElementById("historyMetaText");
+    const selectAllBtn = document.getElementById("selectAllBtn");
     const noteListEl = document.getElementById("noteList");
+    const bulkBar = document.getElementById("bulkBar");
+    const bulkInfoText = document.getElementById("bulkInfoText");
+    const bulkDeleteBtn = document.getElementById("bulkDeleteBtn");
 
     bgm.volume = CONFIG.bgmVolume;
 
+    function matchDateRule(ruleStr, year, month, day) {
+      if (!ruleStr || typeof ruleStr !== "string") return false;
+      const trimmed = ruleStr.trim();
+      const mmdd = /^(\d{1,2})-(\d{1,2})$/.exec(trimmed);
+      if (mmdd) {
+        return Number(mmdd[1]) === month && Number(mmdd[2]) === day;
+      }
+      const ymd = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(trimmed);
+      if (ymd) {
+        return Number(ymd[1]) === year && Number(ymd[2]) === month && Number(ymd[3]) === day;
+      }
+      return false;
+    }
+
+    function setChatMessage(tag, text, isSpecial = false, songUrl = "") {
+      chatTag.textContent = tag;
+      chatText.textContent = text;
+      if (isSpecial) {
+        chatBox.classList.add("special-mode");
+      } else {
+        chatBox.classList.remove("special-mode");
+      }
+      setSongLink(songUrl);
+    }
+
+    function updateDateAndSpecialDays() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      const weekNames = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+      const weekStr = weekNames[now.getDay()];
+
+      todayDateText.textContent = `今天 · ${year}年${month}月${day}日 ${weekStr}`;
+
+      const isBirthdayToday = matchDateRule(CONFIG.birthday, year, month, day);
+      const matchedAnniv = Array.isArray(CONFIG.anniversaries)
+        ? CONFIG.anniversaries.find((item) => item && matchDateRule(item.date, year, month, day))
+        : null;
+
+      if (isBirthdayToday) {
+        birthdayBadge.textContent = CONFIG.birthdayTag || "🎂 生日快乐";
+        birthdayBadge.classList.add("show");
+      } else {
+        birthdayBadge.classList.remove("show");
+      }
+
+      if (matchedAnniv) {
+        anniversaryBadge.textContent = matchedAnniv.badge || "✨ 特别纪念日";
+        anniversaryBadge.classList.add("show");
+      } else {
+        anniversaryBadge.classList.remove("show");
+      }
+
+      const dayKey = `${year}-${month}-${day}`;
+      if ((isBirthdayToday || matchedAnniv) && lastSpecialDayKey !== dayKey) {
+        lastSpecialDayKey = dayKey;
+        if (isBirthdayToday && matchedAnniv) {
+          setChatMessage(
+            `${CONFIG.birthdayTag || "🎂 生日快乐"} & ${matchedAnniv.badge || "✨ 特别纪念日"}`,
+            `${CONFIG.birthdayMessage}\n\n${matchedAnniv.message}`,
+            true,
+            ""
+          );
+        } else if (isBirthdayToday) {
+          setChatMessage(
+            CONFIG.birthdayTag || "🎂 生日快乐",
+            CONFIG.birthdayMessage || "祝叙叙生日快乐，天天开心！",
+            true,
+            ""
+          );
+        } else if (matchedAnniv) {
+          setChatMessage(
+            matchedAnniv.tag || "✨ 特别纪念日",
+            matchedAnniv.message || "今天是属于我们的特别纪念日呀！",
+            true,
+            ""
+          );
+        }
+        spawnSparkles();
+      } else if (!isBirthdayToday && !matchedAnniv && chatBox.classList.contains("special-mode")) {
+        chatBox.classList.remove("special-mode");
+      }
+    }
+
+    function renderTagPicker() {
+      tagPicker.innerHTML = "";
+      categories.forEach((cat) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "tag-chip" + (selectedWriteCategory === cat ? " active" : "");
+        chip.textContent = cat;
+        chip.addEventListener("click", () => {
+          selectedWriteCategory = cat;
+          renderTagPicker();
+        });
+        tagPicker.appendChild(chip);
+      });
+    }
+
     function switchView(viewName) {
       if (viewName === "history") {
+        isSelectMode = false;
+        selectedNoteIds.clear();
         mainView.classList.remove("active");
         historyView.classList.add("active");
-        renderNotes();
+        renderHistoryView();
       } else {
+        isSelectMode = false;
+        selectedNoteIds.clear();
         historyView.classList.remove("active");
         mainView.classList.add("active");
-        updateNoteCountDisplay();
+        mainNoteCount.textContent = String(notes.length);
       }
       widget.scrollTop = 0;
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -808,13 +1178,7 @@
       try {
         localStorage.setItem(NOTE_LIST_KEY, JSON.stringify(notes));
       } catch (_) {}
-      updateNoteCountDisplay();
-    }
-
-    function updateNoteCountDisplay() {
       mainNoteCount.textContent = String(notes.length);
-      historyMetaBar.textContent = `共 ${notes.length} 条记录 · 删除后会立即移除`;
-      clearNoteBtn.disabled = notes.length === 0;
     }
 
     function loadNotes() {
@@ -824,7 +1188,14 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) {
-            loaded = parsed.filter((n) => n && typeof n.text === "string" && n.text.trim());
+            loaded = parsed
+              .filter((n) => n && typeof n.text === "string" && n.text.trim())
+              .map((n) => ({
+                id: n.id || `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                text: n.text,
+                time: n.time || "",
+                category: (n.category && categories.includes(n.category)) ? n.category : categories[0]
+              }));
           }
         }
         if (loaded.length === 0) {
@@ -833,14 +1204,15 @@
             loaded = [{
               id: `legacy_${Date.now()}`,
               text: legacy.trim(),
-              time: formatNow()
+              time: formatNow(),
+              category: categories[0]
             }];
             localStorage.setItem(NOTE_LIST_KEY, JSON.stringify(loaded));
           }
         }
       } catch (_) {}
       notes = loaded;
-      updateNoteCountDisplay();
+      mainNoteCount.textContent = String(notes.length);
     }
 
     function copyText(text, btnEl) {
@@ -872,60 +1244,172 @@
       } catch (_) {}
     }
 
-    function deleteNoteById(id) {
-      notes = notes.filter((n) => n.id !== id);
-      saveNotes();
-      renderNotes();
+    function getFilteredNotes() {
+      if (activeFilterCategory === "ALL") return notes;
+      return notes.filter((n) => n.category === activeFilterCategory);
     }
 
-    function renderNotes() {
-      updateNoteCountDisplay();
+    function renderFilterBar() {
+      filterBar.innerHTML = "";
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "filter-chip" + (activeFilterCategory === "ALL" ? " active" : "");
+      allBtn.textContent = `全部 (${notes.length})`;
+      allBtn.addEventListener("click", () => {
+        activeFilterCategory = "ALL";
+        selectedNoteIds.clear();
+        renderHistoryView();
+      });
+      filterBar.appendChild(allBtn);
+
+      categories.forEach((cat) => {
+        const count = notes.filter((n) => n.category === cat).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-chip" + (activeFilterCategory === cat ? " active" : "");
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener("click", () => {
+          activeFilterCategory = cat;
+          selectedNoteIds.clear();
+          renderHistoryView();
+        });
+        filterBar.appendChild(btn);
+      });
+    }
+
+    function updateSelectionControls(filteredList) {
+      toggleSelectBtn.disabled = notes.length === 0;
+      if (isSelectMode) {
+        toggleSelectBtn.classList.add("active");
+        toggleSelectBtn.textContent = "完成选择";
+        bulkBar.classList.add("show");
+        selectAllBtn.classList.toggle("show", filteredList.length > 0);
+        const allSelected = filteredList.length > 0 && filteredList.every((n) => selectedNoteIds.has(n.id));
+        selectAllBtn.textContent = allSelected ? "取消全选" : "全选当前";
+        const count = selectedNoteIds.size;
+        bulkInfoText.textContent = `已选 ${count} 条（未选的会保留）`;
+        bulkDeleteBtn.textContent = count > 0 ? `删除所选 (${count})` : "删除所选";
+        bulkDeleteBtn.disabled = count === 0;
+      } else {
+        toggleSelectBtn.classList.remove("active");
+        toggleSelectBtn.textContent = "☑️ 选择删除";
+        bulkBar.classList.remove("show");
+        selectAllBtn.classList.remove("show");
+      }
+    }
+
+    function renderHistoryView() {
+      renderFilterBar();
+      const filteredList = getFilteredNotes();
+      historyMetaText.textContent = activeFilterCategory === "ALL"
+        ? `共 ${filteredList.length} 条记录`
+        : `${activeFilterCategory} · 共 ${filteredList.length} 条`;
+
+      updateSelectionControls(filteredList);
       noteListEl.innerHTML = "";
 
-      if (notes.length === 0) {
+      if (filteredList.length === 0) {
         const empty = document.createElement("div");
         empty.className = "note-empty";
-        empty.textContent = "还没有历史小纸条，点左上角「← 返回」去写下一段吧～";
+        empty.textContent = notes.length === 0
+          ? "还没有历史小纸条，点左上角「← 返回」去写下一段吧～"
+          : "这个分类下还没有小纸条哦～";
         noteListEl.appendChild(empty);
         return;
       }
 
-      notes.forEach((item) => {
+      filteredList.forEach((item) => {
+        const isChecked = selectedNoteIds.has(item.id);
         const card = document.createElement("div");
-        card.className = "note-item";
+        card.className = "note-item"
+          + (isSelectMode ? " selectable" : "")
+          + (isSelectMode && isChecked ? " selected" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "note-checkbox";
+        checkbox.checked = isChecked;
+
+        const toggleItemSelect = () => {
+          if (selectedNoteIds.has(item.id)) {
+            selectedNoteIds.delete(item.id);
+          } else {
+            selectedNoteIds.add(item.id);
+          }
+          renderHistoryView();
+        };
+
+        checkbox.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleItemSelect();
+        });
+
+        if (isSelectMode) {
+          card.addEventListener("click", toggleItemSelect);
+        }
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "note-item-body";
+
+        const topDiv = document.createElement("div");
+        topDiv.className = "note-item-top";
+
+        const badge = document.createElement("span");
+        badge.className = "note-tag-badge";
+        badge.textContent = item.category || categories[0];
+
+        const timeSpan = document.createElement("span");
+        timeSpan.style.fontSize = "11px";
+        timeSpan.style.color = "var(--text-sub)";
+        timeSpan.textContent = item.time || "";
+
+        topDiv.appendChild(badge);
+        topDiv.appendChild(timeSpan);
 
         const textDiv = document.createElement("div");
         textDiv.className = "note-item-text";
         textDiv.textContent = item.text;
 
-        const metaDiv = document.createElement("div");
-        metaDiv.className = "note-item-meta";
+        bodyDiv.appendChild(topDiv);
+        bodyDiv.appendChild(textDiv);
 
-        const timeSpan = document.createElement("span");
-        timeSpan.textContent = item.time || "";
+        if (!isSelectMode) {
+          const metaDiv = document.createElement("div");
+          metaDiv.className = "note-item-meta";
 
-        const actionsDiv = document.createElement("div");
-        actionsDiv.className = "note-actions";
+          const spacer = document.createElement("span");
+          const actionsDiv = document.createElement("div");
+          actionsDiv.className = "note-actions";
 
-        const copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.className = "note-mini-btn";
-        copyBtn.textContent = "复制";
-        copyBtn.addEventListener("click", () => copyText(item.text, copyBtn));
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "note-mini-btn";
+          copyBtn.textContent = "复制";
+          copyBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            copyText(item.text, copyBtn);
+          });
 
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "note-mini-btn del";
-        delBtn.textContent = "删除";
-        delBtn.addEventListener("click", () => deleteNoteById(item.id));
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "note-mini-btn del";
+          delBtn.textContent = "删除";
+          delBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            notes = notes.filter((n) => n.id !== item.id);
+            saveNotes();
+            renderHistoryView();
+          });
 
-        actionsDiv.appendChild(copyBtn);
-        actionsDiv.appendChild(delBtn);
-        metaDiv.appendChild(timeSpan);
-        metaDiv.appendChild(actionsDiv);
+          actionsDiv.appendChild(copyBtn);
+          actionsDiv.appendChild(delBtn);
+          metaDiv.appendChild(spacer);
+          metaDiv.appendChild(actionsDiv);
+          bodyDiv.appendChild(metaDiv);
+        }
 
-        card.appendChild(textDiv);
-        card.appendChild(metaDiv);
+        card.appendChild(checkbox);
+        card.appendChild(bodyDiv);
         noteListEl.appendChild(card);
       });
     }
@@ -940,14 +1424,15 @@
       const newNote = {
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         text,
-        time: formatNow()
+        time: formatNow(),
+        category: selectedWriteCategory
       };
 
       notes = [newNote, ...notes];
       saveNotes();
       noteInput.value = "";
       noteInput.style.height = "68px";
-      showFeedback("已保存到历史纸条 ✓");
+      showFeedback(`已保存到「${selectedWriteCategory}」✓`);
     }
 
     function pickRandomSong() {
@@ -958,9 +1443,7 @@
       }
       lastSongIndex = idx;
       const picked = CONFIG.songs[idx];
-      chatTag.textContent = "随机点歌";
-      chatText.textContent = picked.title;
-      setSongLink(picked.url);
+      setChatMessage("随机点歌", picked.title, false, picked.url);
     }
 
     function syncPlaybackUI(isPlaying) {
@@ -1011,7 +1494,7 @@
     }
 
     function spawnSparkles() {
-      const icons = ["✨", "🌸", "🎵", "🌙"];
+      const icons = ["✨", "🌸", "🎵", "🌙", "🎂"];
       for (let i = 0; i < 6; i++) {
         const el = document.createElement("span");
         el.className = "sparkle";
@@ -1055,9 +1538,7 @@
 
       if (vinylClicks >= 3) {
         vinylClicks = 0;
-        chatTag.textContent = "隐藏彩蛋";
-        chatText.textContent = CONFIG.secretReply;
-        setSongLink("");
+        setChatMessage("隐藏彩蛋", CONFIG.secretReply, false, "");
         spawnSparkles();
         return;
       }
@@ -1073,9 +1554,7 @@
       btn.className = "mood-btn";
       btn.textContent = item.label;
       btn.addEventListener("click", () => {
-        chatTag.textContent = item.tag;
-        chatText.textContent = item.reply;
-        setSongLink("");
+        setChatMessage(item.tag, item.reply, false, "");
       });
       moodGrid.appendChild(btn);
     });
@@ -1083,17 +1562,39 @@
     openHistoryBtn.addEventListener("click", () => switchView("history"));
     backMainBtn.addEventListener("click", () => switchView("main"));
 
+    toggleSelectBtn.addEventListener("click", () => {
+      if (notes.length === 0) return;
+      isSelectMode = !isSelectMode;
+      selectedNoteIds.clear();
+      renderHistoryView();
+    });
+
+    selectAllBtn.addEventListener("click", () => {
+      const filteredList = getFilteredNotes();
+      const allSelected = filteredList.length > 0 && filteredList.every((n) => selectedNoteIds.has(n.id));
+      if (allSelected) {
+        filteredList.forEach((n) => selectedNoteIds.delete(n.id));
+      } else {
+        filteredList.forEach((n) => selectedNoteIds.add(n.id));
+      }
+      renderHistoryView();
+    });
+
+    bulkDeleteBtn.addEventListener("click", () => {
+      if (selectedNoteIds.size === 0) return;
+      notes = notes.filter((n) => !selectedNoteIds.has(n.id));
+      selectedNoteIds.clear();
+      if (notes.length === 0) {
+        isSelectMode = false;
+      }
+      saveNotes();
+      renderHistoryView();
+    });
+
     addNoteBtn.addEventListener("click", addCurrentNote);
     noteInput.addEventListener("input", () => {
       noteInput.style.height = "68px";
       noteInput.style.height = `${Math.min(noteInput.scrollHeight, 180)}px`;
-    });
-
-    clearNoteBtn.addEventListener("click", () => {
-      if (notes.length === 0) return;
-      notes = [];
-      saveNotes();
-      renderNotes();
     });
 
     window.addEventListener("load", () => {
@@ -1108,9 +1609,18 @@
       document.removeEventListener("pointerdown", unlockAudioOnFirstTap);
     }, { once: true });
 
+    renderTagPicker();
     loadNotes();
     updateDays();
-    setInterval(updateDays, 60 * 1000);
+    updateDateAndBirthdayAndAnniv();
+    setInterval(() => {
+      updateDays();
+      updateDateAndBirthdayAndAnniv();
+    }, 60 * 1000);
+
+    function updateDateAndBirthdayAndAnniv() {
+      updateDateAndSpecialDays();
+    }
   </script>
 </body>
 </html>
