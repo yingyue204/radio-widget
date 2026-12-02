@@ -18,6 +18,7 @@
       --text-sub: #b7aed4;
       --border: rgba(255, 255, 255, 0.11);
       --danger: #ff7b9c;
+      --star: #ffd166;
     }
 
     * {
@@ -558,6 +559,49 @@
       font-weight: 600;
     }
 
+    /* 关键词搜寻列 */
+    .search-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .search-input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(20, 16, 34, 0.72);
+      color: var(--text-main);
+      padding: 8px 34px 8px 12px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-secondary);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      font-size: 11px;
+    }
+
+    .search-clear-btn.show {
+      display: inline-flex;
+    }
+
     .history-meta-bar {
       display: flex;
       align-items: center;
@@ -585,7 +629,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 365px;
+      max-height: 335px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -609,6 +653,11 @@
       border: 1px solid rgba(255, 255, 255, 0.09);
       padding: 11px 13px;
       transition: border-color 0.15s, background 0.15s;
+    }
+
+    .note-item.pinned {
+      border-color: rgba(255, 209, 102, 0.45);
+      background: rgba(255, 209, 102, 0.07);
     }
 
     .note-item.selectable {
@@ -646,6 +695,13 @@
       margin-bottom: 6px;
     }
 
+    .badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
     .note-tag-badge {
       display: inline-block;
       padding: 2px 8px;
@@ -654,6 +710,16 @@
       color: var(--accent-secondary);
       font-size: 11px;
       font-weight: 600;
+    }
+
+    .pinned-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.2);
+      color: var(--star);
+      font-size: 11px;
+      font-weight: 700;
     }
 
     .note-item-text {
@@ -686,6 +752,10 @@
       color: var(--accent-secondary);
       font-size: 12px;
       padding: 0;
+    }
+
+    .note-mini-btn.pin {
+      color: var(--star);
     }
 
     .note-mini-btn.del {
@@ -983,6 +1053,16 @@
 
       <div class="filter-bar" id="filterBar"></div>
 
+      <div class="search-row">
+        <input
+          class="search-input"
+          id="noteSearchInput"
+          type="text"
+          placeholder="搜寻纸条关键词（歌名、自述、内容）..."
+        />
+        <button class="search-clear-btn" id="clearSearchBtn" type="button" title="清除搜寻">✕</button>
+      </div>
+
       <div class="history-meta-bar">
         <span id="historyMetaText">共 0 条记录</span>
         <button class="select-all-btn" id="selectAllBtn" type="button">全选当前</button>
@@ -1161,7 +1241,7 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动、生日/纪念日、自订纪念日与纸条管理逻辑 ======
+    // ====== 2. 互动、纪念日、关键词搜寻、置顶与批量删除逻辑 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
@@ -1181,6 +1261,7 @@
 
     let selectedWriteCategory = categories[0];
     let activeFilterCategory = "ALL";
+    let searchKeyword = "";
     let isSelectMode = false;
     let selectedNoteIds = new Set();
     let notes = [];
@@ -1222,6 +1303,8 @@
 
     const toggleSelectBtn = document.getElementById("toggleSelectBtn");
     const filterBar = document.getElementById("filterBar");
+    const noteSearchInput = document.getElementById("noteSearchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
     const historyMetaText = document.getElementById("historyMetaText");
     const selectAllBtn = document.getElementById("selectAllBtn");
     const noteListEl = document.getElementById("noteList");
@@ -1563,7 +1646,8 @@
                 id: n.id || `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
                 text: n.text,
                 time: n.time || "",
-                category: (n.category && categories.includes(n.category)) ? n.category : categories[0]
+                category: (n.category && categories.includes(n.category)) ? n.category : categories[0],
+                pinned: Boolean(n.pinned)
               }));
           }
         }
@@ -1574,7 +1658,8 @@
               id: `legacy_${Date.now()}`,
               text: legacy.trim(),
               time: formatNow(),
-              category: categories[0]
+              category: categories[0],
+              pinned: false
             }];
             localStorage.setItem(NOTE_LIST_KEY, JSON.stringify(loaded));
           }
@@ -1613,9 +1698,23 @@
       } catch (_) {}
     }
 
-    function getFilteredNotes() {
-      if (activeFilterCategory === "ALL") return notes;
-      return notes.filter((n) => n.category === activeFilterCategory);
+    function getSortedAndFilteredNotes() {
+      const kw = searchKeyword.trim().toLowerCase();
+      const filtered = notes.filter((n) => {
+        const catMatch = activeFilterCategory === "ALL" || n.category === activeFilterCategory;
+        if (!catMatch) return false;
+        if (!kw) return true;
+        const textMatch = (n.text || "").toLowerCase().includes(kw);
+        const catTextMatch = (n.category || "").toLowerCase().includes(kw);
+        const timeMatch = (n.time || "").toLowerCase().includes(kw);
+        return textMatch || catTextMatch || timeMatch;
+      });
+
+      return filtered.slice().sort((a, b) => {
+        const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+        if (pinDiff !== 0) return pinDiff;
+        return 0;
+      });
     }
 
     function renderFilterBar() {
@@ -1667,12 +1766,22 @@
       }
     }
 
+    function togglePinById(id) {
+      notes = notes.map((n) => n.id === id ? { ...n, pinned: !n.pinned } : n);
+      saveNotes();
+      renderHistoryView();
+    }
+
     function renderHistoryView() {
       renderFilterBar();
-      const filteredList = getFilteredNotes();
-      historyMetaText.textContent = activeFilterCategory === "ALL"
+      clearSearchBtn.classList.toggle("show", searchKeyword.trim().length > 0);
+
+      const filteredList = getSortedAndFilteredNotes();
+      const pinnedCount = filteredList.filter((n) => n.pinned).length;
+      const baseLabel = activeFilterCategory === "ALL"
         ? `共 ${filteredList.length} 条记录`
         : `${activeFilterCategory} · 共 ${filteredList.length} 条`;
+      historyMetaText.textContent = pinnedCount > 0 ? `${baseLabel} · 置顶 ${pinnedCount} 条` : baseLabel;
 
       updateSelectionControls(filteredList);
       noteListEl.innerHTML = "";
@@ -1680,9 +1789,13 @@
       if (filteredList.length === 0) {
         const empty = document.createElement("div");
         empty.className = "note-empty";
-        empty.textContent = notes.length === 0
-          ? "还没有历史小纸条，点左上角「← 返回」去写下一段吧～"
-          : "这个分类下还没有小纸条哦～";
+        if (notes.length === 0) {
+          empty.textContent = "还没有历史小纸条，点左上角「← 返回」去写下一段吧～";
+        } else if (searchKeyword.trim()) {
+          empty.textContent = `找不到包含「${searchKeyword.trim()}」的纸条哦～`;
+        } else {
+          empty.textContent = "这个分类下还没有小纸条哦～";
+        }
         noteListEl.appendChild(empty);
         return;
       }
@@ -1691,6 +1804,7 @@
         const isChecked = selectedNoteIds.has(item.id);
         const card = document.createElement("div");
         card.className = "note-item"
+          + (item.pinned ? " pinned" : "")
           + (isSelectMode ? " selectable" : "")
           + (isSelectMode && isChecked ? " selected" : "");
 
@@ -1723,16 +1837,27 @@
         const topDiv = document.createElement("div");
         topDiv.className = "note-item-top";
 
+        const badgeGroup = document.createElement("div");
+        badgeGroup.className = "badge-group";
+
         const badge = document.createElement("span");
         badge.className = "note-tag-badge";
         badge.textContent = item.category || categories[0];
+        badgeGroup.appendChild(badge);
+
+        if (item.pinned) {
+          const pinBadge = document.createElement("span");
+          pinBadge.className = "pinned-badge";
+          pinBadge.textContent = "★ 置顶";
+          badgeGroup.appendChild(pinBadge);
+        }
 
         const timeSpan = document.createElement("span");
         timeSpan.style.fontSize = "11px";
         timeSpan.style.color = "var(--text-sub)";
         timeSpan.textContent = item.time || "";
 
-        topDiv.appendChild(badge);
+        topDiv.appendChild(badgeGroup);
         topDiv.appendChild(timeSpan);
 
         const textDiv = document.createElement("div");
@@ -1749,6 +1874,15 @@
           const spacer = document.createElement("span");
           const actionsDiv = document.createElement("div");
           actionsDiv.className = "note-actions";
+
+          const pinBtn = document.createElement("button");
+          pinBtn.type = "button";
+          pinBtn.className = "note-mini-btn pin";
+          pinBtn.textContent = item.pinned ? "取消置顶" : "⭐ 置顶";
+          pinBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            togglePinById(item.id);
+          });
 
           const copyBtn = document.createElement("button");
           copyBtn.type = "button";
@@ -1770,6 +1904,7 @@
             renderHistoryView();
           });
 
+          actionsDiv.appendChild(pinBtn);
           actionsDiv.appendChild(copyBtn);
           actionsDiv.appendChild(delBtn);
           metaDiv.appendChild(spacer);
@@ -1794,7 +1929,8 @@
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         text,
         time: formatNow(),
-        category: selectedWriteCategory
+        category: selectedWriteCategory,
+        pinned: false
       };
 
       notes = [newNote, ...notes];
@@ -1935,6 +2071,19 @@
 
     addAnnivBtn.addEventListener("click", addCustomAnniversary);
 
+    noteSearchInput.addEventListener("input", () => {
+      searchKeyword = noteSearchInput.value;
+      selectedNoteIds.clear();
+      renderHistoryView();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchKeyword = "";
+      noteSearchInput.value = "";
+      selectedNoteIds.clear();
+      renderHistoryView();
+    });
+
     toggleSelectBtn.addEventListener("click", () => {
       if (notes.length === 0) return;
       isSelectMode = !isSelectMode;
@@ -1943,7 +2092,7 @@
     });
 
     selectAllBtn.addEventListener("click", () => {
-      const filteredList = getFilteredNotes();
+      const filteredList = getSortedAndFilteredNotes();
       const allSelected = filteredList.length > 0 && filteredList.every((n) => selectedNoteIds.has(n.id));
       if (allSelected) {
         filteredList.forEach((n) => selectedNoteIds.delete(n.id));
