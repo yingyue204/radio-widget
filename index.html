@@ -303,7 +303,7 @@
       white-space: nowrap;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s, opacity 0.15s;
     }
 
     .ctrl-btn:active {
@@ -320,6 +320,12 @@
       background: rgba(184, 169, 255, 0.22);
       border-color: var(--accent-secondary);
       color: var(--text-main);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
     }
 
     .section-header {
@@ -1392,7 +1398,7 @@
             <div class="station-title" id="stationTitle">专属叙叙的暖心小卡片</div>
             <div class="station-sub" id="stationSub">月月已陪伴 0 天</div>
             <div class="now-playing-row">
-              <span class="now-playing-text" id="nowPlayingText">♪ 默认暖心背景音</span>
+              <span class="now-playing-text" id="nowPlayingText">♪ 慢慢喜欢你</span>
               <div class="waves">
                 <span></span><span></span><span></span><span></span><span></span>
               </div>
@@ -1405,8 +1411,8 @@
           <button class="ctrl-btn picker-btn" id="openSongPickerBtn" type="button">💿 选歌</button>
           <button class="ctrl-btn" id="prevSongBtn" type="button" title="上一首">⏮ 上首</button>
           <button class="ctrl-btn" id="nextSongBtn" type="button" title="下一首">⏭ 下首</button>
-          <button class="ctrl-btn" id="shuffleToggleBtn" type="button" title="随机播放（与单曲循环互斥）">🔀 随机</button>
-          <button class="ctrl-btn" id="repeatToggleBtn" type="button" title="单曲循环（与随机播放互斥）">🔂 单曲</button>
+          <button class="ctrl-btn" id="shuffleToggleBtn" type="button" title="随机播放（单曲循环开启时不可用）">🔀 随机</button>
+          <button class="ctrl-btn" id="repeatToggleBtn" type="button" title="单曲循环（随机播放开启时不可用）">🔂 单曲</button>
         </div>
       </div>
 
@@ -1649,7 +1655,8 @@
           replies: [
             "叙叙想要，叙叙就可以得到！",
             "把愿望大声许出来吧，祝叙叙心想事成、好事连连🍭",
-            "愿叙叙心里的每一个小愿望都能慢慢实现，一切顺心🫶"
+            "愿叙叙心里的每一个小愿望都能慢慢实现，一切顺心🫶",
+            "叙叙的愿望，月月来实现，叙叙想要月月满足！"
           ]
         }
       ],
@@ -1900,8 +1907,16 @@
     function syncModeButtonsUI() {
       shuffleToggleBtn.classList.toggle("active-mode", isShuffle);
       repeatToggleBtn.classList.toggle("active-mode", isSingleRepeat);
+
       shuffleToggleBtn.textContent = isShuffle ? "🔀 随机中" : "🔀 随机";
       repeatToggleBtn.textContent = isSingleRepeat ? "🔂 单曲中" : "🔂 单曲";
+
+      // 有单曲循环就不可以随机；有随机就不可以单曲
+      shuffleToggleBtn.disabled = isSingleRepeat;
+      repeatToggleBtn.disabled = isShuffle;
+
+      shuffleToggleBtn.setAttribute("aria-disabled", String(isSingleRepeat));
+      repeatToggleBtn.setAttribute("aria-disabled", String(isShuffle));
     }
 
     function syncPlaybackUI(playing) {
@@ -2061,10 +2076,10 @@
     prevSongBtn.addEventListener("click", playPrevTrack);
     nextSongBtn.addEventListener("click", () => playNextTrack(false));
 
-    // 单曲循环与随机播放互斥：开启其中一个会自动关掉另一个
+    // 单曲循环与随机播放互斥：开启其中一个会自动关掉另一个，且另一颗按钮锁定不可点
     shuffleToggleBtn.addEventListener("click", () => {
-      const nextShuffle = !isShuffle;
-      isShuffle = nextShuffle;
+      if (isSingleRepeat) return;
+      isShuffle = !isShuffle;
       if (isShuffle) {
         isSingleRepeat = false;
       }
@@ -2072,8 +2087,8 @@
     });
 
     repeatToggleBtn.addEventListener("click", () => {
-      const nextRepeat = !isSingleRepeat;
-      isSingleRepeat = nextRepeat;
+      if (isShuffle) return;
+      isSingleRepeat = !isSingleRepeat;
       if (isSingleRepeat) {
         isShuffle = false;
       }
