@@ -343,7 +343,7 @@
       gap: 4px;
     }
 
-    /* 随手便签撰写区与历史纸条入口 */
+    /* 随手便签撰写区与快捷入口 */
     .note-box {
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.035);
@@ -355,26 +355,38 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 9px;
       font-size: 12px;
       color: var(--text-sub);
     }
 
-    .history-jump-btn {
+    .nav-actions {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+    }
+
+    .sub-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
       background: rgba(184, 169, 255, 0.16);
       color: var(--accent-secondary);
       border: 1px solid rgba(184, 169, 255, 0.34);
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 12px;
+      padding: 5px 10px;
+      font-size: 11px;
       font-weight: 600;
     }
 
-    .history-jump-btn:active {
+    .sub-jump-btn.anniv {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(242, 166, 200, 0.35);
+    }
+
+    .sub-jump-btn:active {
       transform: scale(0.96);
     }
 
@@ -461,8 +473,8 @@
       min-height: 16px;
     }
 
-    /* 历史小纸条独立画面 */
-    .history-header {
+    /* 次级画面共用顶部 */
+    .sub-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -491,7 +503,7 @@
       border-color: var(--accent);
     }
 
-    .history-title {
+    .sub-title {
       font-size: 15px;
       font-weight: 700;
       color: var(--text-main);
@@ -582,7 +594,7 @@
       text-align: center;
       font-size: 13px;
       color: rgba(255, 255, 255, 0.42);
-      padding: 36px 12px;
+      padding: 28px 12px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px dashed var(--border);
@@ -715,6 +727,133 @@
       opacity: 0.4;
     }
 
+    /* 自订纪念日表单与列表 */
+    .anniv-form {
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .anniv-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .anniv-input,
+    .anniv-date-input {
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(20, 16, 34, 0.72);
+      color: var(--text-main);
+      padding: 8px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .anniv-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .anniv-date-input {
+      width: 110px;
+      flex-shrink: 0;
+    }
+
+    .anniv-input:focus,
+    .anniv-date-input:focus {
+      border-color: var(--accent);
+    }
+
+    .anniv-form-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .anniv-hint {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .anniv-add-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 7px 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #191528;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .anniv-feedback {
+      font-size: 11px;
+      color: var(--accent);
+      min-height: 15px;
+    }
+
+    .anniv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 255px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .anniv-card {
+      border-radius: 14px;
+      background: rgba(20, 16, 34, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 10px 12px;
+    }
+
+    .anniv-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .anniv-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .anniv-date-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .anniv-msg-text {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .anniv-card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
     .hint-footer {
       margin-top: 12px;
       text-align: center;
@@ -803,10 +942,15 @@
 
       <div class="note-box">
         <div class="note-top">
-          <span>📝 写一张随手小纸条 / 自述</span>
-          <button class="history-jump-btn" id="openHistoryBtn" type="button">
-            📜 历史纸条（<span id="mainNoteCount">0</span>）→
-          </button>
+          <span>📝 写随手小纸条</span>
+          <div class="nav-actions">
+            <button class="sub-jump-btn anniv" id="openAnnivBtn" type="button">
+              📅 纪念日（<span id="mainAnnivCount">0</span>）
+            </button>
+            <button class="sub-jump-btn" id="openHistoryBtn" type="button">
+              📜 纸条（<span id="mainNoteCount">0</span>）→
+            </button>
+          </div>
         </div>
 
         <div class="tag-picker" id="tagPicker"></div>
@@ -831,9 +975,9 @@
 
     <!-- 视图 2：历史小纸条独立画面 -->
     <div class="view" id="historyView">
-      <div class="history-header">
-        <button class="back-btn" id="backMainBtn" type="button">← 返回</button>
-        <div class="history-title">📜 历史小纸条</div>
+      <div class="sub-header">
+        <button class="back-btn" id="backFromHistoryBtn" type="button">← 返回</button>
+        <div class="sub-title">📜 历史小纸条</div>
         <button class="select-mode-btn" id="toggleSelectBtn" type="button">☑️ 选择删除</button>
       </div>
 
@@ -851,6 +995,45 @@
         <button class="bulk-delete-btn" id="bulkDeleteBtn" type="button" disabled>删除所选</button>
       </div>
     </div>
+
+    <!-- 视图 3：自订纪念日独立画面 -->
+    <div class="view" id="annivView">
+      <div class="sub-header">
+        <button class="back-btn" id="backFromAnnivBtn" type="button">← 返回</button>
+        <div class="sub-title">📅 我的纪念日提醒</div>
+        <span style="width: 58px;"></span>
+      </div>
+
+      <div class="anniv-form">
+        <div class="anniv-row">
+          <input
+            class="anniv-input"
+            id="annivTitleInput"
+            type="text"
+            placeholder="纪念日名称（如：重要约定、演出日）"
+          />
+          <input
+            class="anniv-date-input"
+            id="annivDateInput"
+            type="text"
+            placeholder="MM-DD（如 08-15）"
+          />
+        </div>
+        <input
+          class="anniv-input"
+          id="annivMsgInput"
+          type="text"
+          placeholder="当天跳出的提醒话语（可留空，会自动生成祝福）"
+        />
+        <div class="anniv-form-foot">
+          <span class="anniv-hint">每年到那天自动跳出提醒 · 仅存本机</span>
+          <button class="anniv-add-btn" id="addAnnivBtn" type="button">添加纪念日</button>
+        </div>
+        <div class="anniv-feedback" id="annivFeedback"></div>
+      </div>
+
+      <div class="anniv-list" id="annivList"></div>
+    </div>
   </div>
 
   <script>
@@ -860,18 +1043,18 @@
       companionName: "月月",
       startDate: "2026-11-10",
 
-      // 生日支援 "MM-DD"（例如 "05-20"）或 "YYYY-MM-DD"，留空 "" 则不触发
+      // 叙叙的生日：05-28
       birthday: "05-28",
       birthdayTag: "🎂 生日快乐",
-      birthdayMessage: "叙叙生日快乐呀！愿新的一岁平安顺遂、开心自由，想要的一切都能如愿以偿，姐姐们永远爱你哒❤️，会一直伴在你身旁哒",
+      birthdayMessage: "叙叙生日快乐呀！愿往后的每一天都能被喜欢的事情与温柔包围，记得好好吃饭、早点休息，姐姐们永远爱你哒❤️",
 
-      // 特别纪念日清单：date 支援 "MM-DD"（每年提醒）或 "YYYY-MM-DD"（指定日期）
+      // 你预设的特别纪念日清单：date 支援 "MM-DD"（每年提醒）或 "YYYY-MM-DD"（指定日期）
       anniversaries: [
         {
           date: "11-10",
           badge: "✨ 相识纪念日",
           tag: "✨ 特别纪念日",
-          message: "今天是我们相遇的日子呀！谢谢知叙哥哥一直以来的歌声与陪伴，往后的每一天也要继续开心走下去🫶月月会一直在哒"
+          message: "今天是我们相遇认识的日子呀！谢谢知叙哥哥一直以来的歌声与陪伴，往后的每一天也要继续开心走下去🫶月月会一直在你身边哒"
         }
       ],
 
@@ -978,9 +1161,10 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动、纪念日、标签分类与批量勾选删除逻辑 ======
+    // ====== 2. 互动、生日/纪念日、自订纪念日与纸条管理逻辑 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
+    const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
 
     const categories = (Array.isArray(CONFIG.noteCategories) && CONFIG.noteCategories.length > 0)
       ? CONFIG.noteCategories
@@ -992,20 +1176,28 @@
     let vinylTimer = null;
     let lastSongIndex = -1;
     let feedbackTimer = null;
-    let lastSpecialDayKey = "";
+    let annivFeedbackTimer = null;
+    let lastSpecialSignature = "";
 
     let selectedWriteCategory = categories[0];
     let activeFilterCategory = "ALL";
     let isSelectMode = false;
     let selectedNoteIds = new Set();
     let notes = [];
+    let customAnnivs = [];
 
     const widget = document.getElementById("widget");
     const mainView = document.getElementById("mainView");
     const historyView = document.getElementById("historyView");
+    const annivView = document.getElementById("annivView");
+
     const openHistoryBtn = document.getElementById("openHistoryBtn");
-    const backMainBtn = document.getElementById("backMainBtn");
+    const openAnnivBtn = document.getElementById("openAnnivBtn");
+    const backFromHistoryBtn = document.getElementById("backFromHistoryBtn");
+    const backFromAnnivBtn = document.getElementById("backFromAnnivBtn");
+
     const mainNoteCount = document.getElementById("mainNoteCount");
+    const mainAnnivCount = document.getElementById("mainAnnivCount");
     const saveFeedback = document.getElementById("saveFeedback");
 
     const todayDateText = document.getElementById("todayDateText");
@@ -1037,16 +1229,45 @@
     const bulkInfoText = document.getElementById("bulkInfoText");
     const bulkDeleteBtn = document.getElementById("bulkDeleteBtn");
 
+    const annivTitleInput = document.getElementById("annivTitleInput");
+    const annivDateInput = document.getElementById("annivDateInput");
+    const annivMsgInput = document.getElementById("annivMsgInput");
+    const addAnnivBtn = document.getElementById("addAnnivBtn");
+    const annivFeedback = document.getElementById("annivFeedback");
+    const annivListEl = document.getElementById("annivList");
+
     bgm.volume = CONFIG.bgmVolume;
+
+    function normalizeMonthDay(raw) {
+      if (!raw || typeof raw !== "string") return null;
+      const trimmed = raw.trim();
+      const mmdd = /^(\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
+      if (mmdd) {
+        const m = Number(mmdd[1]);
+        const d = Number(mmdd[2]);
+        if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+          return { month: m, day: d, formatted: `${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` };
+        }
+      }
+      const ymd = /^\d{4}[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
+      if (ymd) {
+        const m = Number(ymd[2]);
+        const d = Number(ymd[3]);
+        if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+          return { month: m, day: d, formatted: `${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` };
+        }
+      }
+      return null;
+    }
 
     function matchDateRule(ruleStr, year, month, day) {
       if (!ruleStr || typeof ruleStr !== "string") return false;
       const trimmed = ruleStr.trim();
-      const mmdd = /^(\d{1,2})-(\d{1,2})$/.exec(trimmed);
+      const mmdd = /^(\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
       if (mmdd) {
         return Number(mmdd[1]) === month && Number(mmdd[2]) === day;
       }
-      const ymd = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(trimmed);
+      const ymd = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
       if (ymd) {
         return Number(ymd[1]) === year && Number(ymd[2]) === month && Number(ymd[3]) === day;
       }
@@ -1064,7 +1285,136 @@
       setSongLink(songUrl);
     }
 
-    function updateDateAndSpecialDays() {
+    function saveCustomAnnivs() {
+      try {
+        localStorage.setItem(CUSTOM_ANNIV_KEY, JSON.stringify(customAnnivs));
+      } catch (_) {}
+      mainAnnivCount.textContent = String(customAnnivs.length);
+    }
+
+    function loadCustomAnnivs() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_ANNIV_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            customAnnivs = parsed.filter((a) => a && typeof a.title === "string" && a.title.trim() && typeof a.date === "string");
+          }
+        }
+      } catch (_) {}
+      mainAnnivCount.textContent = String(customAnnivs.length);
+    }
+
+    function showAnnivFeedback(msg) {
+      annivFeedback.textContent = msg;
+      clearTimeout(annivFeedbackTimer);
+      annivFeedbackTimer = setTimeout(() => {
+        annivFeedback.textContent = "";
+      }, 2200);
+    }
+
+    function addCustomAnniversary() {
+      const title = annivTitleInput.value.trim();
+      const parsedDate = normalizeMonthDay(annivDateInput.value);
+      const customMsg = annivMsgInput.value.trim();
+
+      if (!title) {
+        showAnnivFeedback("请先填写纪念日名称～");
+        return;
+      }
+      if (!parsedDate) {
+        showAnnivFeedback("日期格式请填 月-日，例如 08-15");
+        return;
+      }
+
+      const item = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        title,
+        date: parsedDate.formatted,
+        message: customMsg || `今天是「${title}」（${parsedDate.formatted}）呀！祝叙叙这天开心顺心，一直被温柔包围🫶`
+      };
+
+      customAnnivs = [item, ...customAnnivs];
+      saveCustomAnnivs();
+      annivTitleInput.value = "";
+      annivDateInput.value = "";
+      annivMsgInput.value = "";
+      showAnnivFeedback(`已添加「${title}」（${parsedDate.formatted}）✓`);
+      renderAnnivList();
+      updateDateAndSpecialDays(true);
+    }
+
+    function triggerAnnivPreview(item) {
+      switchView("main");
+      setChatMessage(`📅 纪念日提醒 · ${item.title}`, item.message, true, "");
+      spawnSparkles();
+    }
+
+    function renderAnnivList() {
+      mainAnnivCount.textContent = String(customAnnivs.length);
+      annivListEl.innerHTML = "";
+
+      if (customAnnivs.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "note-empty";
+        empty.textContent = "还没有自订纪念日，在上方填好名称与日期就能添加啦～";
+        annivListEl.appendChild(empty);
+        return;
+      }
+
+      customAnnivs.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "anniv-card";
+
+        const top = document.createElement("div");
+        top.className = "anniv-card-top";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "anniv-name";
+        nameEl.textContent = item.title;
+
+        const dateTag = document.createElement("span");
+        dateTag.className = "anniv-date-tag";
+        dateTag.textContent = item.date;
+
+        top.appendChild(nameEl);
+        top.appendChild(dateTag);
+
+        const msgEl = document.createElement("div");
+        msgEl.className = "anniv-msg-text";
+        msgEl.textContent = item.message;
+
+        const actions = document.createElement("div");
+        actions.className = "anniv-card-actions";
+
+        const previewBtn = document.createElement("button");
+        previewBtn.type = "button";
+        previewBtn.className = "note-mini-btn";
+        previewBtn.textContent = "预览提醒";
+        previewBtn.addEventListener("click", () => triggerAnnivPreview(item));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "note-mini-btn del";
+        delBtn.textContent = "删除";
+        delBtn.addEventListener("click", () => {
+          customAnnivs = customAnnivs.filter((a) => a.id !== item.id);
+          saveCustomAnnivs();
+          renderAnnivList();
+          updateDateAndSpecialDays(true);
+        });
+
+        actions.appendChild(previewBtn);
+        actions.appendChild(delBtn);
+
+        card.appendChild(top);
+        card.appendChild(msgEl);
+        card.appendChild(actions);
+        annivListEl.appendChild(card);
+      });
+    }
+
+    function updateDateAndSpecialDays(forceReevaluate = false) {
       const now = new Date();
       const year = now.getFullYear();
       const month = now.getMonth() + 1;
@@ -1075,9 +1425,10 @@
       todayDateText.textContent = `今天 · ${year}年${month}月${day}日 ${weekStr}`;
 
       const isBirthdayToday = matchDateRule(CONFIG.birthday, year, month, day);
-      const matchedAnniv = Array.isArray(CONFIG.anniversaries)
-        ? CONFIG.anniversaries.find((item) => item && matchDateRule(item.date, year, month, day))
-        : null;
+      const matchedPresetAnnivs = Array.isArray(CONFIG.anniversaries)
+        ? CONFIG.anniversaries.filter((item) => item && matchDateRule(item.date, year, month, day))
+        : [];
+      const matchedCustomAnnivs = customAnnivs.filter((item) => matchDateRule(item.date, year, month, day));
 
       if (isBirthdayToday) {
         birthdayBadge.textContent = CONFIG.birthdayTag || "🎂 生日快乐";
@@ -1086,40 +1437,53 @@
         birthdayBadge.classList.remove("show");
       }
 
-      if (matchedAnniv) {
-        anniversaryBadge.textContent = matchedAnniv.badge || "✨ 特别纪念日";
+      const totalAnnivMatches = matchedPresetAnnivs.length + matchedCustomAnnivs.length;
+      if (totalAnnivMatches > 0) {
+        if (matchedCustomAnnivs.length === 1 && matchedPresetAnnivs.length === 0) {
+          anniversaryBadge.textContent = `📅 ${matchedCustomAnnivs[0].title}`;
+        } else if (matchedPresetAnnivs.length === 1 && matchedCustomAnnivs.length === 0) {
+          anniversaryBadge.textContent = matchedPresetAnnivs[0].badge || "✨ 特别纪念日";
+        } else {
+          anniversaryBadge.textContent = `✨ 纪念日 (${totalAnnivMatches})`;
+        }
         anniversaryBadge.classList.add("show");
       } else {
         anniversaryBadge.classList.remove("show");
       }
 
-      const dayKey = `${year}-${month}-${day}`;
-      if ((isBirthdayToday || matchedAnniv) && lastSpecialDayKey !== dayKey) {
-        lastSpecialDayKey = dayKey;
-        if (isBirthdayToday && matchedAnniv) {
-          setChatMessage(
-            `${CONFIG.birthdayTag || "🎂 生日快乐"} & ${matchedAnniv.badge || "✨ 特别纪念日"}`,
-            `${CONFIG.birthdayMessage}\n\n${matchedAnniv.message}`,
-            true,
-            ""
-          );
-        } else if (isBirthdayToday) {
-          setChatMessage(
-            CONFIG.birthdayTag || "🎂 生日快乐",
-            CONFIG.birthdayMessage || "祝叙叙生日快乐，天天开心！",
-            true,
-            ""
-          );
-        } else if (matchedAnniv) {
-          setChatMessage(
-            matchedAnniv.tag || "✨ 特别纪念日",
-            matchedAnniv.message || "今天是属于我们的特别纪念日呀！",
-            true,
-            ""
-          );
+      const activeIds = [
+        isBirthdayToday ? "BDAY" : "",
+        ...matchedPresetAnnivs.map((a, idx) => `P_${a.date}_${idx}`),
+        ...matchedCustomAnnivs.map((a) => `C_${a.id}`)
+      ].filter(Boolean).join("|");
+
+      const signature = `${year}-${month}-${day}::${activeIds}`;
+
+      if (activeIds && (forceReevaluate || lastSpecialSignature !== signature)) {
+        const isNewDayOrEvent = lastSpecialSignature !== signature;
+        lastSpecialSignature = signature;
+
+        const blocks = [];
+        if (isBirthdayToday) {
+          blocks.push(CONFIG.birthdayMessage || "祝叙叙生日快乐，天天开心！");
         }
-        spawnSparkles();
-      } else if (!isBirthdayToday && !matchedAnniv && chatBox.classList.contains("special-mode")) {
+        matchedPresetAnnivs.forEach((a) => {
+          blocks.push(a.message || "今天是属于我们的特别纪念日呀！");
+        });
+        matchedCustomAnnivs.forEach((a) => {
+          blocks.push(`【${a.title}】${a.message}`);
+        });
+
+        const tagParts = [];
+        if (isBirthdayToday) tagParts.push(CONFIG.birthdayTag || "🎂 生日快乐");
+        if (totalAnnivMatches > 0) tagParts.push("📅 纪念日提醒");
+
+        setChatMessage(tagParts.join(" · "), blocks.join("\n\n"), true, "");
+        if (isNewDayOrEvent) {
+          spawnSparkles();
+        }
+      } else if (!activeIds) {
+        lastSpecialSignature = "";
         chatBox.classList.remove("special-mode");
       }
     }
@@ -1140,19 +1504,24 @@
     }
 
     function switchView(viewName) {
+      isSelectMode = false;
+      selectedNoteIds.clear();
+      mainView.classList.remove("active");
+      historyView.classList.remove("active");
+      annivView.classList.remove("active");
+
       if (viewName === "history") {
-        isSelectMode = false;
-        selectedNoteIds.clear();
-        mainView.classList.remove("active");
         historyView.classList.add("active");
         renderHistoryView();
+      } else if (viewName === "anniv") {
+        annivView.classList.add("active");
+        renderAnnivList();
       } else {
-        isSelectMode = false;
-        selectedNoteIds.clear();
-        historyView.classList.remove("active");
         mainView.classList.add("active");
         mainNoteCount.textContent = String(notes.length);
+        mainAnnivCount.textContent = String(customAnnivs.length);
       }
+
       widget.scrollTop = 0;
       window.scrollTo({ top: 0, behavior: "instant" });
     }
@@ -1560,7 +1929,11 @@
     });
 
     openHistoryBtn.addEventListener("click", () => switchView("history"));
-    backMainBtn.addEventListener("click", () => switchView("main"));
+    openAnnivBtn.addEventListener("click", () => switchView("anniv"));
+    backFromHistoryBtn.addEventListener("click", () => switchView("main"));
+    backFromAnnivBtn.addEventListener("click", () => switchView("main"));
+
+    addAnnivBtn.addEventListener("click", addCustomAnniversary);
 
     toggleSelectBtn.addEventListener("click", () => {
       if (notes.length === 0) return;
@@ -1611,16 +1984,13 @@
 
     renderTagPicker();
     loadNotes();
+    loadCustomAnnivs();
     updateDays();
-    updateDateAndBirthdayAndAnniv();
+    updateDateAndSpecialDays();
     setInterval(() => {
       updateDays();
-      updateDateAndBirthdayAndAnniv();
-    }, 60 * 1000);
-
-    function updateDateAndBirthdayAndAnniv() {
       updateDateAndSpecialDays();
-    }
+    }, 60 * 1000);
   </script>
 </body>
 </html>
