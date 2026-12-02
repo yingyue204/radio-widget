@@ -1185,14 +1185,14 @@
       flex-shrink: 0;
     }
 
-    /* 烟火画布与庆祝跳窗 */
+    /* 烟火画布与庆祝跳窗：烟火层级高於跳窗，且保持 pointer-events: none 不挡点击 */
     .fireworks-canvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100dvh;
       pointer-events: none;
-      z-index: 90;
+      z-index: 105;
       display: none;
     }
 
@@ -1203,8 +1203,8 @@
     .celebration-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 7, 20, 0.72);
-      backdrop-filter: blur(5px);
+      background: rgba(10, 7, 20, 0.52);
+      backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -2056,7 +2056,6 @@
         btn.appendChild(main);
         btn.appendChild(badge);
 
-        // 选歌后立刻播放，并自动关闭选歌小弹窗
         btn.addEventListener("click", () => {
           closeSongPicker();
           loadTrack(idx, true);
@@ -2077,7 +2076,6 @@
     prevSongBtn.addEventListener("click", playPrevTrack);
     nextSongBtn.addEventListener("click", () => playNextTrack(false));
 
-    // 单曲循环与随机播放互斥：开启其中一个会自动关掉另一个，且另一颗按钮锁定不可点
     shuffleToggleBtn.addEventListener("click", () => {
       if (isSingleRepeat) return;
       isShuffle = !isShuffle;
@@ -2117,20 +2115,20 @@
     }
 
     function createExplosion(x, y) {
-      const count = 34;
+      const count = 38;
       const baseColor = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
       const secondColor = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
       for (let i = 0; i < count; i++) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
-        const speed = 1.6 + Math.random() * 4.2;
+        const speed = 1.8 + Math.random() * 4.5;
         fwParticles.push({
           x,
           y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           alpha: 1,
-          decay: 0.015 + Math.random() * 0.014,
-          size: 2 + Math.random() * 2.4,
+          decay: 0.011 + Math.random() * 0.01,
+          size: 3 + Math.random() * 2.8,
           color: i % 2 === 0 ? baseColor : secondColor
         });
       }
@@ -2139,13 +2137,13 @@
     function launchRocket() {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const startX = w * (0.2 + Math.random() * 0.6);
-      const targetY = h * (0.16 + Math.random() * 0.34);
+      const startX = w * (0.18 + Math.random() * 0.64);
+      const targetY = h * (0.15 + Math.random() * 0.36);
       fwRockets.push({
         x: startX,
         y: h - 18,
         targetY,
-        vy: -(6.5 + Math.random() * 2.8),
+        vy: -(6.8 + Math.random() * 2.8),
         color: FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)]
       });
     }
@@ -2159,7 +2157,7 @@
         const r = fwRockets[i];
         r.y += r.vy;
         fwCtx.beginPath();
-        fwCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+        fwCtx.arc(r.x, r.y, 3, 0, Math.PI * 2);
         fwCtx.fillStyle = r.color;
         fwCtx.fill();
 
@@ -2173,8 +2171,8 @@
         const p = fwParticles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.055;
-        p.vx *= 0.985;
+        p.vy += 0.05;
+        p.vx *= 0.986;
         p.alpha -= p.decay;
 
         if (p.alpha <= 0) {
@@ -2199,7 +2197,7 @@
       }
     }
 
-    function startFireworks(durationMs = 2800) {
+    function startFireworks(durationMs = 3600) {
       resizeFireworksCanvas();
       fireworksCanvas.classList.add("active");
       clearTimeout(fwStopTimer);
@@ -2208,11 +2206,11 @@
       launchRocket();
       setTimeout(() => {
         if (fwBurstTimer !== null) launchRocket();
-      }, 360);
+      }, 340);
 
       fwBurstTimer = setInterval(() => {
         launchRocket();
-      }, 720);
+      }, 680);
 
       fwStopTimer = setTimeout(() => {
         clearInterval(fwBurstTimer);
@@ -2224,7 +2222,7 @@
       }
     }
 
-    function openCelebrationModal({ pill, title, message, fireworksMs = 3000 }) {
+    function openCelebrationModal({ pill, title, message, fireworksMs = 3800 }) {
       celebrationPill.textContent = pill || "🎆 特别提醒";
       celebrationTitle.textContent = title || "暖心纪念日跳窗";
       celebrationBody.textContent = message || "";
@@ -2238,7 +2236,7 @@
     }
 
     relaunchFireworksBtn.addEventListener("click", () => {
-      startFireworks(2600);
+      startFireworks(3200);
       spawnSparkles();
     });
 
@@ -2404,7 +2402,7 @@
         pill: "🎆 纪念日预览",
         title: item.title,
         message: item.message,
-        fireworksMs: 2800
+        fireworksMs: 3200
       });
     }
 
@@ -2558,7 +2556,7 @@
           pill: `🎆 ${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}`,
           title: modalTitle,
           message: combinedBody,
-          fireworksMs: 3200
+          fireworksMs: 3800
         };
 
         if (forceReevaluate || lastSpecialSignature !== signature) {
@@ -2580,7 +2578,7 @@
       if (latestSpecialPayload) {
         openCelebrationModal(latestSpecialPayload);
       } else {
-        startFireworks(2200);
+        startFireworks(2600);
       }
     }
 
@@ -3032,7 +3030,7 @@
       if (vinylClicks >= 3) {
         vinylClicks = 0;
         setChatMessage("隐藏彩蛋", CONFIG.secretReply, false, "");
-        startFireworks(2200);
+        startFireworks(2600);
         spawnSparkles();
         return;
       }
