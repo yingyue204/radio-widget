@@ -291,7 +291,7 @@
       gap: 4px;
     }
 
-    /* 多条随手便签与历史记录 */
+    /* 不限条数、不限字数的随手便签与历史记录 */
     .note-box {
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.035);
@@ -324,19 +324,23 @@
 
     .note-form {
       display: flex;
+      flex-direction: column;
       gap: 8px;
       margin-bottom: 10px;
     }
 
     .note-input {
-      flex: 1;
-      min-width: 0;
+      width: 100%;
+      min-height: 64px;
+      max-height: 180px;
+      resize: vertical;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(20, 16, 34, 0.7);
       color: var(--text-main);
       padding: 10px 12px;
       font-size: 13px;
+      line-height: 1.5;
       font-family: inherit;
       outline: none;
     }
@@ -345,11 +349,23 @@
       border-color: var(--accent);
     }
 
+    .note-form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .note-tip {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.42);
+    }
+
     .note-add-btn {
       flex-shrink: 0;
       border: none;
       border-radius: 12px;
-      padding: 0 13px;
+      padding: 8px 16px;
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       color: #191528;
       font-size: 12px;
@@ -364,7 +380,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 190px;
+      max-height: 240px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -385,9 +401,10 @@
 
     .note-item-text {
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--text-main);
       word-break: break-word;
+      white-space: pre-wrap;
       margin-bottom: 6px;
     }
 
@@ -500,14 +517,16 @@
         <button class="clear-btn" id="clearNoteBtn" type="button">全部清空</button>
       </div>
       <div class="note-form">
-        <input
+        <textarea
           class="note-input"
           id="noteInput"
-          type="text"
-          maxlength="120"
-          placeholder="写下想唱的歌、待办或一句小心情..."
-        />
-        <button class="note-add-btn" id="addNoteBtn" type="button">保存</button>
+          rows="2"
+          placeholder="写下想唱的歌、待办、自述或任何小心情（不限字数与条数）..."
+        ></textarea>
+        <div class="note-form-footer">
+          <span class="note-tip">支持多行换行 · 仅保存在当前手机</span>
+          <button class="note-add-btn" id="addNoteBtn" type="button">保存纸条</button>
+        </div>
       </div>
       <div class="note-list" id="noteList"></div>
     </div>
@@ -522,7 +541,6 @@
       companionName: "月月",
       startDate: "2026-11-10",
       bgmVolume: 0.45,
-      maxNotes: 30,
       statuses: ["准备营业中", "深夜个播中", "休息时刻", "下播早点睡"],
       moods: [
         {
@@ -622,7 +640,7 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动、背景音乐与多条本地小纸条逻辑 ======
+    // ====== 2. 互动、背景音乐与不限条数/字数本地小纸条逻辑 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
 
@@ -723,14 +741,14 @@
     }
 
     function renderNotes() {
-      noteCountLabel.textContent = `📝 他的随手小纸条（${notes.length} 条 · 仅存本机）`;
+      noteCountLabel.textContent = `📝 他的随手小纸条（${notes.length} 条 · 不限字数）`;
       clearNoteBtn.disabled = notes.length === 0;
       noteListEl.innerHTML = "";
 
       if (notes.length === 0) {
         const empty = document.createElement("div");
         empty.className = "note-empty";
-        empty.textContent = "还没有小纸条，写下一句想记下来的事吧～";
+        empty.textContent = "还没有小纸条，写下一段想记下来的话吧～";
         noteListEl.appendChild(empty);
         return;
       }
@@ -789,10 +807,11 @@
         time: formatNow()
       };
 
-      notes = [newNote, ...notes].slice(0, CONFIG.maxNotes);
+      notes = [newNote, ...notes];
       saveNotes();
       renderNotes();
       noteInput.value = "";
+      noteInput.style.height = "64px";
     }
 
     function pickRandomSong() {
@@ -926,11 +945,9 @@
     });
 
     addNoteBtn.addEventListener("click", addCurrentNote);
-    noteInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        addCurrentNote();
-      }
+    noteInput.addEventListener("input", () => {
+      noteInput.style.height = "64px";
+      noteInput.style.height = `${Math.min(noteInput.scrollHeight, 180)}px`;
     });
 
     clearNoteBtn.addEventListener("click", () => {
