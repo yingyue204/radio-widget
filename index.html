@@ -1058,7 +1058,7 @@
           class="search-input"
           id="noteSearchInput"
           type="text"
-          placeholder="搜寻纸条关键词（歌名、自述、内容）..."
+          placeholder="搜寻纸条正文关键词..."
         />
         <button class="search-clear-btn" id="clearSearchBtn" type="button" title="清除搜寻">✕</button>
       </div>
@@ -1241,7 +1241,7 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动、纪念日、关键词搜寻、置顶与批量删除逻辑 ======
+    // ====== 2. 互动、纪念日、正文关键词搜寻、置顶与批量删除逻辑 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
@@ -1704,10 +1704,7 @@
         const catMatch = activeFilterCategory === "ALL" || n.category === activeFilterCategory;
         if (!catMatch) return false;
         if (!kw) return true;
-        const textMatch = (n.text || "").toLowerCase().includes(kw);
-        const catTextMatch = (n.category || "").toLowerCase().includes(kw);
-        const timeMatch = (n.time || "").toLowerCase().includes(kw);
-        return textMatch || catTextMatch || timeMatch;
+        return (n.text || "").toLowerCase().includes(kw);
       });
 
       return filtered.slice().sort((a, b) => {
@@ -1792,7 +1789,7 @@
         if (notes.length === 0) {
           empty.textContent = "还没有历史小纸条，点左上角「← 返回」去写下一段吧～";
         } else if (searchKeyword.trim()) {
-          empty.textContent = `找不到包含「${searchKeyword.trim()}」的纸条哦～`;
+          empty.textContent = `纸条正文里找不到「${searchKeyword.trim()}」哦～`;
         } else {
           empty.textContent = "这个分类下还没有小纸条哦～";
         }
