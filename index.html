@@ -9,8 +9,10 @@
   <title>专属叙叙的暖心小卡片</title>
   <style>
     :root {
+      --bg-top: #362959;
       --bg-dark: #191528;
       --card-bg: rgba(36, 30, 58, 0.94);
+      --card-glow: rgba(242, 166, 200, 0.14);
       --accent: #f2a6c8;
       --accent-secondary: #b8a9ff;
       --accent-soft: rgba(242, 166, 200, 0.16);
@@ -19,6 +21,47 @@
       --border: rgba(255, 255, 255, 0.11);
       --danger: #ff7b9c;
       --star: #ffd166;
+    }
+
+    /* 状态按钮对应的不同氛围主题 */
+    body[data-theme="prep"] {
+      --bg-top: #3a295e;
+      --bg-dark: #191528;
+      --card-bg: rgba(38, 30, 62, 0.94);
+      --card-glow: rgba(242, 166, 200, 0.18);
+      --accent: #f2a6c8;
+      --accent-secondary: #b8a9ff;
+      --accent-soft: rgba(242, 166, 200, 0.16);
+    }
+
+    body[data-theme="live"] {
+      --bg-top: #46234e;
+      --bg-dark: #161124;
+      --card-bg: rgba(42, 26, 56, 0.95);
+      --card-glow: rgba(255, 133, 184, 0.26);
+      --accent: #ff85b8;
+      --accent-secondary: #ffd166;
+      --accent-soft: rgba(255, 133, 184, 0.18);
+    }
+
+    body[data-theme="rest"] {
+      --bg-top: #233c54;
+      --bg-dark: #111b27;
+      --card-bg: rgba(24, 38, 56, 0.94);
+      --card-glow: rgba(126, 232, 210, 0.18);
+      --accent: #7ee8d2;
+      --accent-secondary: #9ec5ff;
+      --accent-soft: rgba(126, 232, 210, 0.16);
+    }
+
+    body[data-theme="sleep"] {
+      --bg-top: #20234a;
+      --bg-dark: #0e1022;
+      --card-bg: rgba(22, 24, 48, 0.96);
+      --card-glow: rgba(165, 180, 252, 0.16);
+      --accent: #a5b4fc;
+      --accent-secondary: #f5c2e7;
+      --accent-soft: rgba(165, 180, 252, 0.16);
     }
 
     * {
@@ -35,9 +78,10 @@
       justify-content: center;
       padding: max(14px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom));
       font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #362959 0%, var(--bg-dark) 75%);
+      background: radial-gradient(circle at top, var(--bg-top) 0%, var(--bg-dark) 75%);
       color: var(--text-main);
       overflow-x: hidden;
+      transition: background 0.45s ease;
     }
 
     .widget {
@@ -48,9 +92,10 @@
       border-radius: 24px;
       background: var(--card-bg);
       border: 1px solid var(--border);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), 0 0 36px var(--card-glow);
       padding: 16px 14px 18px;
       overflow: hidden;
+      transition: background 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
     }
 
     .view {
@@ -79,10 +124,11 @@
       color: var(--accent);
       font-size: 12px;
       font-weight: 600;
-      border: 1px solid rgba(242, 166, 200, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       white-space: nowrap;
       flex-shrink: 0;
       cursor: pointer;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     .status-dot {
@@ -108,8 +154,8 @@
 
     .sound-btn.active {
       color: var(--text-main);
-      background: rgba(184, 169, 255, 0.22);
-      border-color: var(--accent-secondary);
+      background: var(--accent-soft);
+      border-color: var(--accent);
     }
 
     .date-strip {
@@ -134,6 +180,19 @@
       gap: 5px;
     }
 
+    .countdown-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--accent-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
     .special-badge {
       display: none;
       padding: 2px 8px;
@@ -154,7 +213,7 @@
     .stage {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       padding: 13px;
       border-radius: 20px;
       background: rgba(255, 255, 255, 0.04);
@@ -280,6 +339,53 @@
       opacity: 0.4;
     }
 
+    /* 黑胶播放进度条 */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .time-label {
+      font-size: 10px;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      min-width: 32px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .progress-range {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .progress-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    .progress-range::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border: none;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
     /* 黑胶播放器控制列：选歌、切歌、随机、单曲循环 */
     .player-controls {
       display: flex;
@@ -311,8 +417,8 @@
     }
 
     .ctrl-btn.picker-btn {
-      background: rgba(242, 166, 200, 0.15);
-      border-color: rgba(242, 166, 200, 0.35);
+      background: var(--accent-soft);
+      border-color: rgba(255, 255, 255, 0.22);
       color: var(--accent);
     }
 
@@ -406,8 +512,8 @@
     }
 
     .chat-box.special-mode {
-      background: rgba(242, 166, 200, 0.14);
-      border-color: rgba(242, 166, 200, 0.45);
+      background: var(--accent-soft);
+      border-color: var(--accent);
     }
 
     .chat-tag {
@@ -493,7 +599,7 @@
     .sub-jump-btn.anniv {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: rgba(242, 166, 200, 0.35);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .sub-jump-btn:active {
@@ -930,6 +1036,17 @@
     }
 
     /* 自订纪念日表单与列表 */
+    .anniv-countdown-banner {
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
     .anniv-form {
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.04);
@@ -1008,7 +1125,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 255px;
+      max-height: 225px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -1034,12 +1151,29 @@
       color: var(--text-main);
     }
 
+    .anniv-tags-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .anniv-date-tag {
       font-size: 11px;
       padding: 2px 8px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .anniv-remain-tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(184, 169, 255, 0.16);
+      color: var(--accent-secondary);
       font-weight: 600;
       white-space: nowrap;
     }
@@ -1153,7 +1287,7 @@
 
     .song-option-btn.playing {
       border-color: var(--accent);
-      background: rgba(242, 166, 200, 0.16);
+      background: var(--accent-soft);
     }
 
     .song-option-main {
@@ -1348,7 +1482,7 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="prep">
   <!-- 选歌小弹窗 -->
   <div class="song-picker-backdrop" id="songPickerBackdrop" role="dialog" aria-modal="true">
     <div class="song-picker-modal" id="songPickerModal">
@@ -1380,7 +1514,7 @@
     <!-- 视图 1：主卡片 -->
     <div class="view active" id="mainView">
       <div class="topbar">
-        <button class="status-pill" id="statusBtn" type="button">
+        <button class="status-pill" id="statusBtn" type="button" title="点一下切换当下状态与氛围">
           <span class="status-dot"></span>
           <span id="statusText">准备营业中</span>
         </button>
@@ -1390,6 +1524,7 @@
       <div class="date-strip">
         <span id="todayDateText">今天 · --月--日</span>
         <div class="special-badges">
+          <span class="countdown-pill" id="nextCountdownBadge" title="点一下查看全部纪念日">⏳ 计算中...</span>
           <span class="special-badge" id="birthdayBadge" title="点一下重新跳窗">🎂 生日快乐</span>
           <span class="special-badge" id="anniversaryBadge" title="点一下重新跳窗">✨ 特别纪念日</span>
           <span class="special-badge" id="milestoneBadge" title="点一下重新跳窗">💯 百日纪念</span>
@@ -1411,8 +1546,15 @@
                 <span></span><span></span><span></span><span></span><span></span>
               </div>
             </div>
-            <div class="audio-hint-text" id="audioHintText">点黑胶播/停 · 找不到音档时自动切换柔和音色</div>
+            <div class="audio-hint-text" id="audioHintText">点黑胶播/停 · 拖动下方进度条可快进</div>
           </div>
+        </div>
+
+        <!-- 黑胶播放进度条与时间 -->
+        <div class="progress-row">
+          <span class="time-label" id="currentTimeText">00:00</span>
+          <input class="progress-range" id="progressSlider" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" />
+          <span class="time-label" id="durationTimeText">00:00</span>
         </div>
 
         <div class="player-controls">
@@ -1469,7 +1611,7 @@
         <div class="save-feedback" id="saveFeedback"></div>
       </div>
 
-      <div class="hint-footer">可添加到手机主屏幕 · 点黑胶可暂停/播放 · 连点三下有彩蛋</div>
+      <div class="hint-footer">可添加到手机主屏幕 · 点顶部状态可切换卡片氛围 · 点黑胶可播/停</div>
     </div>
 
     <!-- 视图 2：历史小纸条独立画面 -->
@@ -1512,6 +1654,8 @@
         <div class="sub-title">📅 我的纪念日提醒</div>
         <span style="width: 52px;"></span>
       </div>
+
+      <div class="anniv-countdown-banner" id="annivCountdownBanner">⏳ 正在计算最近的重要日子...</div>
 
       <div class="anniv-form">
         <div class="anniv-row">
@@ -1578,6 +1722,7 @@
       anniversaries: [
         {
           date: "11-10",
+          title: "相识纪念日",
           badge: "✨ 相识纪念日",
           tag: "✨ 特别纪念日",
           message: "今天是我们相遇认识的日子呀！谢谢知叙哥哥一直以来的歌声与陪伴，往后的每一天也要继续开心走下去🫶月月会一直在你身边哒"
@@ -1599,7 +1744,42 @@
       noteCategories: ["🎵 想唱的歌", "💭 碎碎念", "📌 待办", "✨ 灵感", "❤️ 小心情"],
 
       bgmVolume: 0.45,
-      statuses: ["准备营业中", "深夜个播中", "休息时刻", "下播早点睡"],
+
+      // 状态按钮对应不同氛围主题（label = 按钮文字, theme = 主题色, icon = 黑胶中心图标, hint = 氛围小提示）
+      statuses: [
+        {
+          label: "准备营业中",
+          theme: "prep",
+          themeColor: "#191528",
+          icon: "🍗",
+          tag: "准备营业中",
+          hint: "已切换「准备营业中」暖粉氛围 · 祝知叙哥哥今天顺顺利利开播🫶"
+        },
+        {
+          label: "深夜个播中",
+          theme: "live",
+          themeColor: "#161124",
+          icon: "🎙️",
+          tag: "深夜个播中",
+          hint: "已切换「深夜个播中」星光氛围 · 今晚也要唱得开心，月月一直在听🎶"
+        },
+        {
+          label: "休息时刻",
+          theme: "rest",
+          themeColor: "#111b27",
+          icon: "🍵",
+          tag: "休息时刻",
+          hint: "已切换「休息时刻」清透薄荷氛围 · 记得喝口温水、放松一下嗓子呀"
+        },
+        {
+          label: "下播早点睡",
+          theme: "sleep",
+          themeColor: "#0e1022",
+          icon: "🌙",
+          tag: "下播早点睡",
+          hint: "已切换「下播早点睡」静谧夜空氛围 · 辛苦啦，不许熬夜，祝有甜甜的好梦💤"
+        }
+      ],
 
       // 状态按钮随机祝福语：每个按钮放多句 replies，点击时会随机抽一句
       moods: [
@@ -1731,10 +1911,11 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 黑胶歌单、互斥循环、备援音色、跳窗、跳窗内烟火、纪念日与纸条管理 ======
+    // ====== 2. 黑胶歌单与进度条、氛围主题、倒数提醒、跳窗内烟火、纪念日与纸条管理 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
+    const STATUS_THEME_KEY = "midnight_radio_status_index_v1";
 
     const categories = (Array.isArray(CONFIG.noteCategories) && CONFIG.noteCategories.length > 0)
       ? CONFIG.noteCategories
@@ -1747,6 +1928,7 @@
     let statusIndex = 0;
     let isPlayingState = false;
     let usingSynthFallback = false;
+    let isSeekingProgress = false;
     let vinylClicks = 0;
     let vinylTimer = null;
     let lastSongIndex = -1;
@@ -1797,6 +1979,7 @@
     const saveFeedback = document.getElementById("saveFeedback");
 
     const todayDateText = document.getElementById("todayDateText");
+    const nextCountdownBadge = document.getElementById("nextCountdownBadge");
     const birthdayBadge = document.getElementById("birthdayBadge");
     const anniversaryBadge = document.getElementById("anniversaryBadge");
     const milestoneBadge = document.getElementById("milestoneBadge");
@@ -1806,9 +1989,13 @@
     const soundBtn = document.getElementById("soundBtn");
     const songBtn = document.getElementById("songBtn");
     const vinyl = document.getElementById("vinyl");
+    const vinylLabel = vinyl.querySelector(".vinyl-label");
     const stage = document.getElementById("stage");
     const nowPlayingText = document.getElementById("nowPlayingText");
     const audioHintText = document.getElementById("audioHintText");
+    const currentTimeText = document.getElementById("currentTimeText");
+    const durationTimeText = document.getElementById("durationTimeText");
+    const progressSlider = document.getElementById("progressSlider");
     const openSongPickerBtn = document.getElementById("openSongPickerBtn");
     const prevSongBtn = document.getElementById("prevSongBtn");
     const nextSongBtn = document.getElementById("nextSongBtn");
@@ -1835,6 +2022,7 @@
     const bulkInfoText = document.getElementById("bulkInfoText");
     const bulkDeleteBtn = document.getElementById("bulkDeleteBtn");
 
+    const annivCountdownBanner = document.getElementById("annivCountdownBanner");
     const annivTitleInput = document.getElementById("annivTitleInput");
     const annivDateInput = document.getElementById("annivDateInput");
     const annivMsgInput = document.getElementById("annivMsgInput");
@@ -1844,6 +2032,104 @@
 
     bgm.volume = CONFIG.bgmVolume;
     bgm.loop = false;
+
+    // ====== 状态按钮氛围主题切换 ======
+    function applyStatusAtmosphere(idx, announceInChat = false) {
+      if (!Array.isArray(CONFIG.statuses) || CONFIG.statuses.length === 0) return;
+      statusIndex = ((idx % CONFIG.statuses.length) + CONFIG.statuses.length) % CONFIG.statuses.length;
+      const item = CONFIG.statuses[statusIndex];
+      const label = typeof item === "string" ? item : item.label;
+      const theme = (typeof item === "object" && item.theme) ? item.theme : "prep";
+      const icon = (typeof item === "object" && item.icon) ? item.icon : "🍗";
+      const themeColor = (typeof item === "object" && item.themeColor) ? item.themeColor : "#191528";
+
+      statusText.textContent = label;
+      document.body.setAttribute("data-theme", theme);
+      if (vinylLabel) vinylLabel.textContent = icon;
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", themeColor);
+
+      try {
+        localStorage.setItem(STATUS_THEME_KEY, String(statusIndex));
+      } catch (_) {}
+
+      if (announceInChat && typeof item === "object" && item.hint) {
+        setChatMessage(`氛围切换 · ${item.tag || label}`, item.hint, false, "");
+      }
+    }
+
+    function loadSavedStatusIndex() {
+      try {
+        const raw = localStorage.getItem(STATUS_THEME_KEY);
+        if (raw !== null) {
+          const parsed = Number(raw);
+          if (Number.isInteger(parsed) && parsed >= 0 && parsed < CONFIG.statuses.length) {
+            statusIndex = parsed;
+          }
+        }
+      } catch (_) {}
+      applyStatusAtmosphere(statusIndex, false);
+    }
+
+    // ====== 黑胶进度条与时间格式化 ======
+    function formatSeconds(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function paintProgressFill(percent) {
+      const clamped = Math.max(0, Math.min(100, Number(percent) || 0));
+      progressSlider.style.background = `linear-gradient(90deg, var(--accent) ${clamped}%, rgba(255, 255, 255, 0.14) ${clamped}%)`;
+    }
+
+    function resetProgressUI() {
+      currentTimeText.textContent = "00:00";
+      durationTimeText.textContent = "00:00";
+      progressSlider.value = "0";
+      paintProgressFill(0);
+    }
+
+    function updateProgressFromAudio() {
+      if (isSeekingProgress || usingSynthFallback) return;
+      const cur = bgm.currentTime || 0;
+      const dur = bgm.duration;
+      currentTimeText.textContent = formatSeconds(cur);
+      if (Number.isFinite(dur) && dur > 0) {
+        durationTimeText.textContent = formatSeconds(dur);
+        const pct = (cur / dur) * 100;
+        progressSlider.value = String(pct);
+        paintProgressFill(pct);
+      } else {
+        durationTimeText.textContent = "00:00";
+        progressSlider.value = "0";
+        paintProgressFill(0);
+      }
+    }
+
+    progressSlider.addEventListener("input", () => {
+      isSeekingProgress = true;
+      const pct = Number(progressSlider.value) || 0;
+      paintProgressFill(pct);
+      if (!usingSynthFallback && Number.isFinite(bgm.duration) && bgm.duration > 0) {
+        currentTimeText.textContent = formatSeconds((pct / 100) * bgm.duration);
+      }
+    });
+
+    progressSlider.addEventListener("change", () => {
+      const pct = Number(progressSlider.value) || 0;
+      if (!usingSynthFallback && Number.isFinite(bgm.duration) && bgm.duration > 0) {
+        bgm.currentTime = (pct / 100) * bgm.duration;
+      }
+      isSeekingProgress = false;
+      updateProgressFromAudio();
+    });
+
+    bgm.addEventListener("loadedmetadata", updateProgressFromAudio);
+    bgm.addEventListener("timeupdate", updateProgressFromAudio);
 
     // ====== 备援柔和音色（Web Audio API）：当 MP3 缺失或载入失败时可正常发声 ======
     let audioCtx = null;
@@ -1878,17 +2164,29 @@
       } catch (_) {}
     }
 
+    function updateSynthProgress() {
+      const cycleLen = CALM_NOTES.length;
+      const pos = synthStep % cycleLen;
+      const pct = ((pos + 1) / cycleLen) * 100;
+      currentTimeText.textContent = formatSeconds(pos);
+      durationTimeText.textContent = formatSeconds(cycleLen);
+      progressSlider.value = String(pct);
+      paintProgressFill(pct);
+    }
+
     function startSynthLoop() {
       stopSynthLoop();
       if (!CONFIG.enableSynthFallback) return;
       usingSynthFallback = true;
       audioHintText.textContent = "目前使用柔和内建音色（放好 mp3 后自动切回音档）";
       playCalmTone(CALM_NOTES[synthStep % CALM_NOTES.length]);
+      updateSynthProgress();
       synthStep += 1;
 
       synthTimer = setInterval(() => {
         if (!isPlayingState || !usingSynthFallback) return;
         playCalmTone(CALM_NOTES[synthStep % CALM_NOTES.length]);
+        updateSynthProgress();
         synthStep += 1;
         if (isSingleRepeat && synthStep % CALM_NOTES.length === 0) {
           synthStep = 0;
@@ -1953,6 +2251,7 @@
           usingSynthFallback = false;
           audioHintText.textContent = `正在播放音档：${getCurrentTrack().src}`;
           syncPlaybackUI(true);
+          updateProgressFromAudio();
         }).catch(() => {
           if (CONFIG.enableSynthFallback) {
             startSynthLoop();
@@ -1984,6 +2283,7 @@
       if (playlist.length === 0) return;
       currentTrackIndex = ((index % playlist.length) + playlist.length) % playlist.length;
       const track = getCurrentTrack();
+      resetProgressUI();
       bgm.src = track.src;
       bgm.load();
       updateNowPlayingLabel();
@@ -2209,7 +2509,6 @@
     }
 
     function startFireworks(durationMs = 3800) {
-      // 确保跳窗已显示后再量测跳窗尺寸
       if (!celebrationBackdrop.classList.contains("show")) {
         celebrationBackdrop.classList.add("show");
       }
@@ -2348,6 +2647,113 @@
       return false;
     }
 
+    // 计算某条日期规则距离今天还有几天（今天 = 0，已过期的指定年份日期回传 null）
+    function getDaysUntilRule(ruleStr, baseDate = new Date()) {
+      if (!ruleStr || typeof ruleStr !== "string") return null;
+      const trimmed = ruleStr.trim();
+      const todayLocal = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      const msPerDay = 1000 * 60 * 60 * 24;
+
+      const ymd = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
+      if (ymd) {
+        const target = new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]));
+        const diff = Math.round((target - todayLocal) / msPerDay);
+        return diff >= 0 ? diff : null;
+      }
+
+      const mmdd = /^(\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
+      if (mmdd) {
+        const m = Number(mmdd[1]);
+        const d = Number(mmdd[2]);
+        let target = new Date(todayLocal.getFullYear(), m - 1, d);
+        if (target < todayLocal) {
+          target = new Date(todayLocal.getFullYear() + 1, m - 1, d);
+        }
+        return Math.round((target - todayLocal) / msPerDay);
+      }
+
+      return null;
+    }
+
+    // 汇整所有未来纪念日／生日／百天里程碑，找出最近的一个
+    function getUpcomingEvents(now = new Date()) {
+      const events = [];
+
+      const bdayDays = getDaysUntilRule(CONFIG.birthday, now);
+      if (bdayDays !== null) {
+        events.push({
+          title: "叙叙生日",
+          daysLeft: bdayDays,
+          icon: "🎂"
+        });
+      }
+
+      if (Array.isArray(CONFIG.anniversaries)) {
+        CONFIG.anniversaries.forEach((a) => {
+          if (!a || !a.date) return;
+          const d = getDaysUntilRule(a.date, now);
+          if (d !== null) {
+            events.push({
+              title: a.title || (a.badge || "特别纪念日").replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, ""),
+              daysLeft: d,
+              icon: "✨"
+            });
+          }
+        });
+      }
+
+      customAnnivs.forEach((a) => {
+        const d = getDaysUntilRule(a.date, now);
+        if (d !== null) {
+          events.push({
+            title: a.title,
+            daysLeft: d,
+            icon: "📅"
+          });
+        }
+      });
+
+      const companionDays = getCompanionDays();
+      if (companionDays !== null && CONFIG.everyHundredDays && CONFIG.everyHundredDays.enabled) {
+        const nextHundred = companionDays > 0 && companionDays % 100 === 0
+          ? companionDays
+          : (Math.floor(companionDays / 100) + 1) * 100;
+        const remainHundred = nextHundred - companionDays;
+        events.push({
+          title: `陪伴${nextHundred}天`,
+          daysLeft: remainHundred,
+          icon: "💯"
+        });
+      }
+
+      events.sort((a, b) => a.daysLeft - b.daysLeft);
+      return events;
+    }
+
+    function updateCountdownIndicators(now = new Date()) {
+      const upcoming = getUpcomingEvents(now);
+      if (upcoming.length === 0) {
+        nextCountdownBadge.textContent = "📅 添加纪念日";
+        annivCountdownBanner.textContent = "📅 还没有设定即将到来的纪念日，在下方添加就能开始倒数啦～";
+        return;
+      }
+
+      const nearest = upcoming[0];
+      if (nearest.daysLeft === 0) {
+        nextCountdownBadge.textContent = `🎉 今天是${nearest.title}`;
+      } else {
+        nextCountdownBadge.textContent = `⏳ 距${nearest.title} ${nearest.daysLeft} 天`;
+      }
+
+      const topLines = upcoming.slice(0, 2).map((ev) => {
+        if (ev.daysLeft === 0) return `${ev.icon} 今天就是「${ev.title}」啦！`;
+        return `${ev.icon} 距离「${ev.title}」还有 ${ev.daysLeft} 天`;
+      });
+      annivCountdownBanner.textContent = topLines.join(" ｜ ");
+    }
+
+    nextCountdownBadge.addEventListener("click", () => switchView("anniv"));
+
     function setChatMessage(tag, text, isSpecial = false, songUrl = "") {
       chatTag.textContent = tag;
       chatText.textContent = text;
@@ -2432,6 +2838,7 @@
 
     function renderAnnivList() {
       mainAnnivCount.textContent = String(customAnnivs.length);
+      updateCountdownIndicators(new Date());
       annivListEl.innerHTML = "";
 
       if (customAnnivs.length === 0) {
@@ -2453,12 +2860,24 @@
         nameEl.className = "anniv-name";
         nameEl.textContent = item.title;
 
+        const tagsRight = document.createElement("div");
+        tagsRight.className = "anniv-tags-right";
+
+        const remainDays = getDaysUntilRule(item.date, new Date());
+        if (remainDays !== null) {
+          const remainTag = document.createElement("span");
+          remainTag.className = "anniv-remain-tag";
+          remainTag.textContent = remainDays === 0 ? "就是今天" : `还有 ${remainDays} 天`;
+          tagsRight.appendChild(remainTag);
+        }
+
         const dateTag = document.createElement("span");
         dateTag.className = "anniv-date-tag";
         dateTag.textContent = item.date;
+        tagsRight.appendChild(dateTag);
 
         top.appendChild(nameEl);
-        top.appendChild(dateTag);
+        top.appendChild(tagsRight);
 
         const msgEl = document.createElement("div");
         msgEl.className = "anniv-msg-text";
@@ -2503,6 +2922,7 @@
       const weekStr = weekNames[now.getDay()];
 
       todayDateText.textContent = `今天 · ${year}年${month}月${day}日 ${weekStr}`;
+      updateCountdownIndicators(now);
 
       const isBirthdayToday = matchDateRule(CONFIG.birthday, year, month, day);
       const matchedPresetAnnivs = Array.isArray(CONFIG.anniversaries)
@@ -3070,8 +3490,8 @@
     }
 
     statusBtn.addEventListener("click", () => {
-      statusIndex = (statusIndex + 1) % CONFIG.statuses.length;
-      statusText.textContent = CONFIG.statuses[statusIndex];
+      applyStatusAtmosphere(statusIndex + 1, true);
+      spawnSparkles();
     });
 
     soundBtn.addEventListener("click", () => {
@@ -3158,6 +3578,7 @@
       noteInput.style.height = `${Math.min(noteInput.scrollHeight, 180)}px`;
     });
 
+    loadSavedStatusIndex();
     loadTrack(0, false);
     syncModeButtonsUI();
     syncPlaybackUI(false);
