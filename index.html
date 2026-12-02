@@ -141,6 +141,7 @@
       font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
+      cursor: pointer;
     }
 
     .special-badge.show {
@@ -969,6 +970,120 @@
       color: rgba(255, 255, 255, 0.42);
     }
 
+    /* 烟火画布与庆祝跳窗 */
+    .fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 90;
+      display: none;
+    }
+
+    .fireworks-canvas.active {
+      display: block;
+    }
+
+    .celebration-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 7, 20, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .celebration-backdrop.show {
+      display: flex;
+      animation: fadeIn 0.22s ease-out;
+    }
+
+    .celebration-modal {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(48, 37, 82, 0.98), rgba(24, 19, 44, 0.98));
+      border: 1px solid rgba(242, 166, 200, 0.45);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 32px rgba(242, 166, 200, 0.2);
+      padding: 22px 18px 18px;
+      text-align: center;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .celebration-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(242, 166, 200, 0.35);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .celebration-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .celebration-body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 16px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .celebration-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .celebration-relaunch-btn {
+      flex: 0 0 auto;
+      border: 1px solid rgba(184, 169, 255, 0.38);
+      border-radius: 13px;
+      padding: 10px 12px;
+      background: rgba(184, 169, 255, 0.16);
+      color: var(--accent-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .celebration-close-btn {
+      flex: 1;
+      border: none;
+      border-radius: 13px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #191528;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .celebration-close-btn:active,
+    .celebration-relaunch-btn:active {
+      transform: scale(0.97);
+    }
+
     .sparkle {
       position: absolute;
       pointer-events: none;
@@ -995,11 +1110,35 @@
       0% { opacity: 1; transform: translateY(0) scale(0.8); }
       100% { opacity: 0; transform: translateY(-60px) scale(1.25); }
     }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
   </style>
 </head>
 <body>
+  <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
+
+  <div class="celebration-backdrop" id="celebrationBackdrop" role="dialog" aria-modal="true">
+    <div class="celebration-modal" id="celebrationModal">
+      <div class="celebration-pill" id="celebrationPill">🎆 特别提醒</div>
+      <div class="celebration-title" id="celebrationTitle">暖心纪念日跳窗</div>
+      <div class="celebration-body" id="celebrationBody"></div>
+      <div class="celebration-actions">
+        <button class="celebration-relaunch-btn" id="relaunchFireworksBtn" type="button">🎇 再放烟火</button>
+        <button class="celebration-close-btn" id="closeCelebrationBtn" type="button">收下祝福</button>
+      </div>
+    </div>
+  </div>
+
   <div class="widget" id="widget">
-    <audio id="bgm" src="bgm2.mp3" loop preload="metadata"></audio>
+    <audio id="bgm" src="bgm.mp3" loop preload="metadata"></audio>
 
     <!-- 视图 1：主卡片 -->
     <div class="view active" id="mainView">
@@ -1014,8 +1153,9 @@
       <div class="date-strip">
         <span id="todayDateText">今天 · --月--日</span>
         <div class="special-badges">
-          <span class="special-badge" id="birthdayBadge">🎂 生日快乐</span>
-          <span class="special-badge" id="anniversaryBadge">✨ 特别纪念日</span>
+          <span class="special-badge" id="birthdayBadge" title="点一下重新跳窗">🎂 生日快乐</span>
+          <span class="special-badge" id="anniversaryBadge" title="点一下重新跳窗">✨ 特别纪念日</span>
+          <span class="special-badge" id="milestoneBadge" title="点一下重新跳窗">💯 百日纪念</span>
         </div>
       </div>
 
@@ -1144,7 +1284,7 @@
           placeholder="当天跳出的提醒话语（可留空，会自动生成祝福）"
         />
         <div class="anniv-form-foot">
-          <span class="anniv-hint">每年到那天自动跳出提醒 · 仅存本机</span>
+          <span class="anniv-hint">每年到那天自动跳窗放烟火 · 仅存本机</span>
           <button class="anniv-add-btn" id="addAnnivBtn" type="button">添加纪念日</button>
         </div>
         <div class="anniv-feedback" id="annivFeedback"></div>
@@ -1175,6 +1315,18 @@
           message: "今天是我们相遇认识的日子呀！谢谢知叙哥哥一直以来的歌声与陪伴，往后的每一天也要继续开心走下去🫶月月会一直在你身边哒"
         }
       ],
+
+      // 每满 100 天自动提醒规则（100、200、300、400……都会自动触发）
+      // {days} 会自动换成当天总天数，{hundreds} 会自动换成第几个百天
+      everyHundredDays: {
+        enabled: true,
+        badge: "💯 陪伴{days}天",
+        tag: "💯 陪伴第 {days} 天纪念日",
+        message: "今天是我们一起走过的第 {days} 天（第 {hundreds} 个百天）啦！谢谢知叙哥哥这阵子的歌声与陪伴，下一个一百天也要继续开心顺心🫶月月会一直在你身边哒"
+      },
+
+      // 如果某几个特定百天想用专属文案，可写在这里覆盖上面的通用模板
+      specialMilestones: [],
 
       // 小纸条可选分类标签
       noteCategories: ["🎵 想唱的歌", "💭 碎碎念", "📌 待办", "✨ 灵感", "❤️ 小心情"],
@@ -1279,7 +1431,7 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动、纪念日、正文关键词搜寻、置顶与批量删除逻辑 ======
+    // ====== 2. 互动、跳窗、烟火、纪念日、百天提醒与纸条管理 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
@@ -1296,6 +1448,7 @@
     let feedbackTimer = null;
     let annivFeedbackTimer = null;
     let lastSpecialSignature = "";
+    let latestSpecialPayload = null;
 
     let selectedWriteCategory = categories[0];
     let activeFilterCategory = "ALL";
@@ -1310,6 +1463,15 @@
     const historyView = document.getElementById("historyView");
     const annivView = document.getElementById("annivView");
 
+    const fireworksCanvas = document.getElementById("fireworksCanvas");
+    const fwCtx = fireworksCanvas.getContext("2d");
+    const celebrationBackdrop = document.getElementById("celebrationBackdrop");
+    const celebrationPill = document.getElementById("celebrationPill");
+    const celebrationTitle = document.getElementById("celebrationTitle");
+    const celebrationBody = document.getElementById("celebrationBody");
+    const relaunchFireworksBtn = document.getElementById("relaunchFireworksBtn");
+    const closeCelebrationBtn = document.getElementById("closeCelebrationBtn");
+
     const openHistoryBtn = document.getElementById("openHistoryBtn");
     const openAnnivBtn = document.getElementById("openAnnivBtn");
     const backFromHistoryBtn = document.getElementById("backFromHistoryBtn");
@@ -1322,6 +1484,7 @@
     const todayDateText = document.getElementById("todayDateText");
     const birthdayBadge = document.getElementById("birthdayBadge");
     const anniversaryBadge = document.getElementById("anniversaryBadge");
+    const milestoneBadge = document.getElementById("milestoneBadge");
     const bgm = document.getElementById("bgm");
     const statusBtn = document.getElementById("statusBtn");
     const statusText = document.getElementById("statusText");
@@ -1358,6 +1521,196 @@
     const annivListEl = document.getElementById("annivList");
 
     bgm.volume = CONFIG.bgmVolume;
+
+    // ====== 烟火系统 ======
+    let fwParticles = [];
+    let fwRockets = [];
+    let fwAnimId = null;
+    let fwStopTimer = null;
+    let fwBurstTimer = null;
+
+    const FW_COLORS = ["#f2a6c8", "#b8a9ff", "#ffd166", "#7ef9d4", "#ff7b9c", "#ffffff"];
+
+    function resizeFireworksCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fireworksCanvas.width = Math.floor(window.innerWidth * dpr);
+      fireworksCanvas.height = Math.floor(window.innerHeight * dpr);
+      fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createExplosion(x, y) {
+      const count = 34;
+      const baseColor = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+      const secondColor = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+        const speed = 1.6 + Math.random() * 4.2;
+        fwParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.014,
+          size: 2 + Math.random() * 2.4,
+          color: i % 2 === 0 ? baseColor : secondColor
+        });
+      }
+    }
+
+    function launchRocket() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const startX = w * (0.2 + Math.random() * 0.6);
+      const targetY = h * (0.16 + Math.random() * 0.34);
+      fwRockets.push({
+        x: startX,
+        y: h - 18,
+        targetY,
+        vy: -(6.5 + Math.random() * 2.8),
+        color: FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)]
+      });
+    }
+
+    function stepFireworks() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      fwCtx.clearRect(0, 0, w, h);
+
+      for (let i = fwRockets.length - 1; i >= 0; i--) {
+        const r = fwRockets[i];
+        r.y += r.vy;
+        fwCtx.beginPath();
+        fwCtx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+        fwCtx.fillStyle = r.color;
+        fwCtx.fill();
+
+        if (r.y <= r.targetY) {
+          createExplosion(r.x, r.y);
+          fwRockets.splice(i, 1);
+        }
+      }
+
+      for (let i = fwParticles.length - 1; i >= 0; i--) {
+        const p = fwParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.055;
+        p.vx *= 0.985;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          fwParticles.splice(i, 1);
+          continue;
+        }
+
+        fwCtx.save();
+        fwCtx.globalAlpha = Math.max(0, p.alpha);
+        fwCtx.beginPath();
+        fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        fwCtx.fillStyle = p.color;
+        fwCtx.fill();
+        fwCtx.restore();
+      }
+
+      if (fwRockets.length > 0 || fwParticles.length > 0 || fwBurstTimer !== null) {
+        fwAnimId = requestAnimationFrame(stepFireworks);
+      } else {
+        fwAnimId = null;
+        fireworksCanvas.classList.remove("active");
+      }
+    }
+
+    function startFireworks(durationMs = 2800) {
+      resizeFireworksCanvas();
+      fireworksCanvas.classList.add("active");
+      clearTimeout(fwStopTimer);
+      clearInterval(fwBurstTimer);
+
+      launchRocket();
+      setTimeout(() => {
+        if (fwBurstTimer !== null) launchRocket();
+      }, 360);
+
+      fwBurstTimer = setInterval(() => {
+        launchRocket();
+      }, 720);
+
+      fwStopTimer = setTimeout(() => {
+        clearInterval(fwBurstTimer);
+        fwBurstTimer = null;
+      }, durationMs);
+
+      if (!fwAnimId) {
+        fwAnimId = requestAnimationFrame(stepFireworks);
+      }
+    }
+
+    function openCelebrationModal({ pill, title, message, fireworksMs = 3000 }) {
+      celebrationPill.textContent = pill || "🎆 特别提醒";
+      celebrationTitle.textContent = title || "暖心纪念日跳窗";
+      celebrationBody.textContent = message || "";
+      celebrationBackdrop.classList.add("show");
+      startFireworks(fireworksMs);
+      spawnSparkles();
+    }
+
+    function closeCelebrationModal() {
+      celebrationBackdrop.classList.remove("show");
+    }
+
+    relaunchFireworksBtn.addEventListener("click", () => {
+      startFireworks(2600);
+      spawnSparkles();
+    });
+
+    closeCelebrationBtn.addEventListener("click", closeCelebrationModal);
+    celebrationBackdrop.addEventListener("click", (e) => {
+      if (e.target === celebrationBackdrop) {
+        closeCelebrationModal();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (fireworksCanvas.classList.contains("active")) {
+        resizeFireworksCanvas();
+      }
+    });
+
+    function formatMilestoneText(template, days) {
+      const hundreds = Math.floor(days / 100);
+      return String(template || "")
+        .replace(/\{days\}/g, String(days))
+        .replace(/\{hundreds\}/g, String(hundreds));
+    }
+
+    function getActiveMilestone(companionDays) {
+      if (companionDays === null || companionDays <= 0) return null;
+
+      if (Array.isArray(CONFIG.specialMilestones)) {
+        const customHit = CONFIG.specialMilestones.find((m) => m && Number(m.days) === companionDays);
+        if (customHit) {
+          return {
+            days: companionDays,
+            badge: formatMilestoneText(customHit.badge || `💯 陪伴${companionDays}天`, companionDays),
+            tag: formatMilestoneText(customHit.tag || `💯 陪伴第 ${companionDays} 天纪念日`, companionDays),
+            message: formatMilestoneText(customHit.message || `今天是陪伴第 ${companionDays} 天的纪念日呀！`, companionDays)
+          };
+        }
+      }
+
+      if (CONFIG.everyHundredDays && CONFIG.everyHundredDays.enabled && companionDays % 100 === 0) {
+        const tpl = CONFIG.everyHundredDays;
+        return {
+          days: companionDays,
+          badge: formatMilestoneText(tpl.badge || `💯 陪伴${companionDays}天`, companionDays),
+          tag: formatMilestoneText(tpl.tag || `💯 陪伴第 ${companionDays} 天纪念日`, companionDays),
+          message: formatMilestoneText(tpl.message || `今天是陪伴第 ${companionDays} 天的纪念日呀！`, companionDays)
+        };
+      }
+
+      return null;
+    }
 
     function normalizeMonthDay(raw) {
       if (!raw || typeof raw !== "string") return null;
@@ -1467,8 +1820,14 @@
 
     function triggerAnnivPreview(item) {
       switchView("main");
-      setChatMessage(`📅 纪念日提醒 · ${item.title}`, item.message, true, "");
-      spawnSparkles();
+      const tag = `📅 纪念日提醒 · ${item.title}`;
+      setChatMessage(tag, item.message, true, "");
+      openCelebrationModal({
+        pill: "🎆 纪念日预览",
+        title: item.title,
+        message: item.message,
+        fireworksMs: 2800
+      });
     }
 
     function renderAnnivList() {
@@ -1511,7 +1870,7 @@
         const previewBtn = document.createElement("button");
         previewBtn.type = "button";
         previewBtn.className = "note-mini-btn";
-        previewBtn.textContent = "预览提醒";
+        previewBtn.textContent = "预览跳窗";
         previewBtn.addEventListener("click", () => triggerAnnivPreview(item));
 
         const delBtn = document.createElement("button");
@@ -1551,6 +1910,9 @@
         : [];
       const matchedCustomAnnivs = customAnnivs.filter((item) => matchDateRule(item.date, year, month, day));
 
+      const companionDays = getCompanionDays();
+      const activeMilestone = getActiveMilestone(companionDays);
+
       if (isBirthdayToday) {
         birthdayBadge.textContent = CONFIG.birthdayTag || "🎂 生日快乐";
         birthdayBadge.classList.add("show");
@@ -1572,18 +1934,23 @@
         anniversaryBadge.classList.remove("show");
       }
 
+      if (activeMilestone) {
+        milestoneBadge.textContent = activeMilestone.badge;
+        milestoneBadge.classList.add("show");
+      } else {
+        milestoneBadge.classList.remove("show");
+      }
+
       const activeIds = [
         isBirthdayToday ? "BDAY" : "",
         ...matchedPresetAnnivs.map((a, idx) => `P_${a.date}_${idx}`),
-        ...matchedCustomAnnivs.map((a) => `C_${a.id}`)
+        ...matchedCustomAnnivs.map((a) => `C_${a.id}`),
+        activeMilestone ? `M_${activeMilestone.days}` : ""
       ].filter(Boolean).join("|");
 
       const signature = `${year}-${month}-${day}::${activeIds}`;
 
-      if (activeIds && (forceReevaluate || lastSpecialSignature !== signature)) {
-        const isNewDayOrEvent = lastSpecialSignature !== signature;
-        lastSpecialSignature = signature;
-
+      if (activeIds) {
         const blocks = [];
         if (isBirthdayToday) {
           blocks.push(CONFIG.birthdayMessage || "祝叙叙生日快乐，天天开心！");
@@ -1594,20 +1961,54 @@
         matchedCustomAnnivs.forEach((a) => {
           blocks.push(`【${a.title}】${a.message}`);
         });
+        if (activeMilestone) {
+          blocks.push(activeMilestone.message);
+        }
 
         const tagParts = [];
         if (isBirthdayToday) tagParts.push(CONFIG.birthdayTag || "🎂 生日快乐");
         if (totalAnnivMatches > 0) tagParts.push("📅 纪念日提醒");
+        if (activeMilestone) tagParts.push(activeMilestone.tag);
 
-        setChatMessage(tagParts.join(" · "), blocks.join("\n\n"), true, "");
-        if (isNewDayOrEvent) {
-          spawnSparkles();
+        const combinedTag = tagParts.join(" · ");
+        const combinedBody = blocks.join("\n\n");
+        const modalTitle = isBirthdayToday
+          ? (CONFIG.birthdayTag || "🎂 生日快乐")
+          : (activeMilestone ? activeMilestone.tag : "✨ 纪念日特别提醒");
+
+        latestSpecialPayload = {
+          pill: `🎆 ${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}`,
+          title: modalTitle,
+          message: combinedBody,
+          fireworksMs: 3200
+        };
+
+        if (forceReevaluate || lastSpecialSignature !== signature) {
+          const isNewEvent = lastSpecialSignature !== signature;
+          lastSpecialSignature = signature;
+          setChatMessage(combinedTag, combinedBody, true, "");
+          if (isNewEvent) {
+            openCelebrationModal(latestSpecialPayload);
+          }
         }
-      } else if (!activeIds) {
+      } else {
         lastSpecialSignature = "";
+        latestSpecialPayload = null;
         chatBox.classList.remove("special-mode");
       }
     }
+
+    function handleBadgeReopenModal() {
+      if (latestSpecialPayload) {
+        openCelebrationModal(latestSpecialPayload);
+      } else {
+        startFireworks(2200);
+      }
+    }
+
+    birthdayBadge.addEventListener("click", handleBadgeReopenModal);
+    anniversaryBadge.addEventListener("click", handleBadgeReopenModal);
+    milestoneBadge.addEventListener("click", handleBadgeReopenModal);
 
     function renderTagPicker() {
       tagPicker.innerHTML = "";
@@ -2034,7 +2435,7 @@
     }
 
     function spawnSparkles() {
-      const icons = ["✨", "🌸", "🎵", "🌙", "🎂"];
+      const icons = ["✨", "🌸", "🎵", "🌙", "🎂", "💯"];
       for (let i = 0; i < 6; i++) {
         const el = document.createElement("span");
         el.className = "sparkle";
@@ -2046,15 +2447,20 @@
       }
     }
 
-    function updateDays() {
-      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(CONFIG.startDate.trim());
-      if (!match) return;
+    function getCompanionDays() {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec((CONFIG.startDate || "").trim());
+      if (!match) return null;
 
       const startLocal = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
       const now = new Date();
       const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.max(0, Math.round((todayLocal - startLocal) / (1000 * 60 * 60 * 24)));
+    }
 
-      const diff = Math.max(0, Math.round((todayLocal - startLocal) / (1000 * 60 * 60 * 24)));
+    function updateDays() {
+      const diff = getCompanionDays();
+      if (diff === null) return;
+
       const companionName = (CONFIG.companionName || "").trim() || "月月";
       document.getElementById("stationTitle").textContent = CONFIG.stationTitle;
       document.getElementById("stationSub").textContent = `${companionName}已陪伴 ${diff} 天`;
@@ -2079,6 +2485,7 @@
       if (vinylClicks >= 3) {
         vinylClicks = 0;
         setChatMessage("隐藏彩蛋", CONFIG.secretReply, false, "");
+        startFireworks(2200);
         spawnSparkles();
         return;
       }
