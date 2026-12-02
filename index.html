@@ -1527,7 +1527,7 @@
       birthdayTag: "🎂 生日快乐",
       birthdayMessage: "叙叙生日快乐呀！愿往后的每一天都能被喜欢的事情与温柔包围，记得好好吃饭、早点休息，姐姐们永远爱你哒❤️",
 
-      // 你预设的特别纪念日清单：date 支援 "MM-DD"（每年提醒）或 "YYYY-MM-DD"（指定日期）
+      // 预设特别纪念日清单：date 支援 "MM-DD"（每年提醒）或 "YYYY-MM-DD"（指定日期）
       anniversaries: [
         {
           date: "11-10",
@@ -1542,7 +1542,7 @@
         enabled: true,
         badge: "💯 陪伴{days}天",
         tag: "💯 陪伴第 {days} 天纪念日",
-        message: "今天是我们一起走过的第 {days} 天（第 {hundreds} 个百天）啦！谢谢知叙哥哥的陪伴，下一个一百天也要继续开心顺心🫶让我们一起度过更多的百天吧"
+        message: "今天是我们一起走过的第 {days} 天（第 {hundreds} 个百天）啦！谢谢知叙哥哥这阵子的歌声与陪伴，下一个一百天也要继续开心顺心🫶月月会一直在你身边哒"
       },
 
       // 如果某几个特定百天想用专属文案，可写在这里覆盖上面的通用模板
@@ -1553,43 +1553,74 @@
 
       bgmVolume: 0.45,
       statuses: ["准备营业中", "深夜个播中", "休息时刻", "下播早点睡"],
+
+      // 状态按钮随机祝福语：每个按钮放多句 replies，点击时会随机抽一句
       moods: [
         {
           label: "🎙️ 准备开播啦",
           tag: "开播应援",
-          reply: "接知叙哥哥上班啦~为知叙哥哥痴，为知叙哥哥狂，为知叙哥哥哐哐撞大墙，祝知叙哥哥今天也是开心顺利的一天🫶"
+          replies: [
+            "接知叙哥哥上班啦~为知叙哥哥痴，为知叙哥哥狂，为知叙哥哥哐哐撞大墙，祝知叙哥哥今天也是开心顺利的一天🫶",
+            "开播顺顺利利！今晚的歌声也一定超级好听，月月会一直听哒🎶",
+            "知叙哥哥准备开播辛苦啦，状态拉满、开开心心营业吧🫶"
+          ]
         },
         {
           label: "😮‍💨 今天有点累",
           tag: "充电抱抱",
-          reply: "辛苦啦，记得要吃饭，多注意休息，不可以熬夜通宵，姐姐们都爱你哒❤️"
+          replies: [
+            "辛苦啦，记得要吃饭，多注意休息，不可以熬夜通宵，姐姐们都爱你哒❤️",
+            "今天辛苦了呀，先把紧绷的肩膀放轻松，别累到自己了，身体才是最重要哒🫶",
+            "累了就稍微喘口气吧，不用时时刻刻都撑着，你已经做得很好啦❤️"
+          ]
         },
         {
           label: "🌙 刚下播想放空",
           tag: "晚安叮咛",
-          reply: "接知叙哥哥下班~接档辛苦啦，早点休息，别累到自己了，下播了记得要吃饭哦"
+          replies: [
+            "接知叙哥哥下班~接档辛苦啦，早点休息，别累到自己了，下播了记得要吃饭哦",
+            "下播辛苦啦！今晚的知叙哥哥超棒，现在可以彻底放空、好好洗漱准备休息啦🌙",
+            "辛苦了一天，辛苦了呀知叙哥哥，祝你今晚有甜甜的好梦🫶"
+          ]
         },
         {
           label: "✨ 想要一点夸夸",
           tag: "今日好评",
-          reply: "最喜欢叙叙了，今天上班也棒棒哒，你是最棒哒，也是姐姐们最喜欢的小知叙"
+          replies: [
+            "最喜欢叙叙了，今天上班也棒棒哒，你是最棒哒，也是姐姐们最喜欢的小知叙",
+            "知叙哥哥今天表现满分！声音温柔又迷人，怎么看都超级耀眼✨",
+            "超棒的叙叙！不管是唱歌还是说话都让人好喜欢，今天也请继续自信发光吧🫶"
+          ]
         },
         {
           label: "🍵 嗓子有点哑",
           tag: "护嗓提醒",
-          reply: "快去休息，嗓子要好好爱护，要多喝温热水呀"
+          replies: [
+            "快去休息，嗓子要好好爱护，要多喝温热水呀",
+            "嗓子发出小抗议啦～先润润喉、少说话，让声带好好休息一下🍵",
+            "记得备好温水润喉，别太勉强用嗓子，健康平安最重要呀🫶"
+          ]
         },
         {
           label: "🎈 想随便聊聊",
           tag: "日常陪伴",
-          reply: "今天有什么好玩的小事或想唱的歌吗？就算什么都不想说，安静待着也很舒服哒"
+          replies: [
+            "今天有什么好玩的小事或想唱的歌吗？就算什么都不想说，安静待着也很舒服哒",
+            "随时想聊天都可以找月月，没话题也没关系，安静陪着你也很暖心🎈",
+            "今天有没有遇到什么小惊喜呀？慢慢说给月月听吧～"
+          ]
         },
         {
           label: "🍭 心中有愿望",
           tag: "许愿星",
-          reply: "叙叙想要，叙叙就可以得到！"
+          replies: [
+            "叙叙想要，叙叙就可以得到！",
+            "叙叙的愿望，月月来满足叙叙！",
+            "愿叙叙心里的每一个小愿望都能慢慢实现，一切顺心🫶"
+          ]
         }
       ],
+
       songs: [
         { title: "《动物世界》", url: "" },
         { title: "《情书》", url: "" },
@@ -1651,7 +1682,7 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 黑胶歌单、跳窗、烟火、纪念日、百天提醒与纸条管理 ======
+    // ====== 2. 黑胶歌单、随机祝福语、跳窗、烟火、纪念日与纸条管理 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
@@ -1673,6 +1704,7 @@
     let annivFeedbackTimer = null;
     let lastSpecialSignature = "";
     let latestSpecialPayload = null;
+    const lastMoodReplyByLabel = new Map();
 
     let currentTrackIndex = 0;
     let isShuffle = false;
@@ -2840,6 +2872,24 @@
       document.getElementById("stationSub").textContent = `${companionName}已陪伴 ${diff} 天`;
     }
 
+    function pickRandomMoodReply(item) {
+      const pool = Array.isArray(item.replies) && item.replies.length > 0
+        ? item.replies
+        : (typeof item.reply === "string" && item.reply.trim() ? [item.reply.trim()] : ["今天也要开心呀🫶"]);
+
+      if (pool.length === 1) {
+        lastMoodReplyByLabel.set(item.label, pool[0]);
+        return pool[0];
+      }
+
+      const prevText = lastMoodReplyByLabel.get(item.label);
+      const candidates = pool.filter((r) => r !== prevText);
+      const list = candidates.length > 0 ? candidates : pool;
+      const chosen = list[Math.floor(Math.random() * list.length)];
+      lastMoodReplyByLabel.set(item.label, chosen);
+      return chosen;
+    }
+
     statusBtn.addEventListener("click", () => {
       statusIndex = (statusIndex + 1) % CONFIG.statuses.length;
       statusText.textContent = CONFIG.statuses[statusIndex];
@@ -2875,7 +2925,7 @@
       btn.className = "mood-btn";
       btn.textContent = item.label;
       btn.addEventListener("click", () => {
-        setChatMessage(item.tag, item.reply, false, "");
+        setChatMessage(item.tag, pickRandomMoodReply(item), false, "");
       });
       moodGrid.appendChild(btn);
     });
