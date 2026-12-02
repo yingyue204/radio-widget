@@ -42,12 +42,21 @@
       position: relative;
       width: 100%;
       max-width: 400px;
+      min-height: 540px;
       border-radius: 28px;
       background: var(--card-bg);
       border: 1px solid var(--border);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
       padding: 20px 18px;
       overflow: hidden;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
     }
 
     .topbar {
@@ -291,7 +300,7 @@
       gap: 4px;
     }
 
-    /* 不限条数、不限字数的随手便签与历史记录 */
+    /* 随手便签撰写区与历史纸条入口 */
     .note-box {
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.035);
@@ -309,29 +318,32 @@
       color: var(--text-sub);
     }
 
-    .clear-btn {
-      background: none;
-      border: none;
-      color: var(--text-sub);
-      font-size: 11px;
-      text-decoration: underline;
+    .history-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(184, 169, 255, 0.16);
+      color: var(--accent-secondary);
+      border: 1px solid rgba(184, 169, 255, 0.34);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    .clear-btn:disabled {
-      opacity: 0.35;
-      text-decoration: none;
+    .history-jump-btn:active {
+      transform: scale(0.96);
     }
 
     .note-form {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 10px;
     }
 
     .note-input {
       width: 100%;
-      min-height: 64px;
+      min-height: 68px;
       max-height: 180px;
       resize: vertical;
       border-radius: 12px;
@@ -376,36 +388,101 @@
       transform: scale(0.96);
     }
 
+    .save-feedback {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--accent);
+      min-height: 16px;
+    }
+
+    /* 历史小纸条独立画面 */
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .back-btn:active {
+      transform: scale(0.96);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .history-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .clear-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 12px;
+      text-decoration: underline;
+    }
+
+    .clear-btn:disabled {
+      opacity: 0.35;
+      text-decoration: none;
+    }
+
+    .history-meta-bar {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
     .note-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 240px;
+      gap: 10px;
+      max-height: 410px;
       overflow-y: auto;
       padding-right: 2px;
     }
 
     .note-empty {
       text-align: center;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.38);
-      padding: 10px 6px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.42);
+      padding: 36px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed var(--border);
     }
 
     .note-item {
-      border-radius: 12px;
-      background: rgba(20, 16, 34, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 9px 11px;
+      border-radius: 14px;
+      background: rgba(20, 16, 34, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 11px 13px;
     }
 
     .note-item-text {
       font-size: 13px;
-      line-height: 1.55;
+      line-height: 1.6;
       color: var(--text-main);
       word-break: break-word;
       white-space: pre-wrap;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .note-item-meta {
@@ -420,19 +497,19 @@
     .note-actions {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .note-mini-btn {
       background: none;
       border: none;
       color: var(--accent-secondary);
-      font-size: 11px;
+      font-size: 12px;
       padding: 0;
     }
 
     .note-mini-btn.del {
-      color: var(--text-sub);
+      color: #f2a6c8;
     }
 
     .hint-footer {
@@ -474,64 +551,81 @@
   <div class="widget" id="widget">
     <audio id="bgm" src="bgm.mp3" loop preload="metadata"></audio>
 
-    <div class="topbar">
-      <button class="status-pill" id="statusBtn">
-        <span class="status-dot"></span>
-        <span id="statusText">准备营业中</span>
-      </button>
-      <button class="sound-btn" id="soundBtn">🎵 播放音乐</button>
-    </div>
-
-    <div class="stage" id="stage">
-      <div class="vinyl" id="vinyl" title="点一下暂停/播放音乐，连点三下有彩蛋">
-        <div class="vinyl-label">🍗</div>
+    <!-- 视图 1：主卡片 -->
+    <div class="view active" id="mainView">
+      <div class="topbar">
+        <button class="status-pill" id="statusBtn">
+          <span class="status-dot"></span>
+          <span id="statusText">准备营业中</span>
+        </button>
+        <button class="sound-btn" id="soundBtn">🎵 播放音乐</button>
       </div>
 
-      <div class="station-info">
-        <div class="station-title" id="stationTitle">专属叙叙的暖心小卡片</div>
-        <div class="station-sub" id="stationSub">月月已陪伴 0 天</div>
-        <div class="waves">
-          <span></span><span></span><span></span><span></span><span></span>
+      <div class="stage" id="stage">
+        <div class="vinyl" id="vinyl" title="点一下暂停/播放音乐，连点三下有彩蛋">
+          <div class="vinyl-label">🍗</div>
+        </div>
+
+        <div class="station-info">
+          <div class="station-title" id="stationTitle">专属叙叙的暖心小卡片</div>
+          <div class="station-sub" id="stationSub">月月已陪伴 0 天</div>
+          <div class="waves">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
         </div>
       </div>
+
+      <div class="section-header">
+        <span class="section-label">点一个当下状态，或抽一首推荐歌：</span>
+        <button class="song-btn" id="songBtn" type="button">🎵 随机点歌</button>
+      </div>
+
+      <div class="mood-grid" id="moodGrid"></div>
+
+      <div class="chat-box">
+        <div class="chat-tag" id="chatTag">悄悄话信箱</div>
+        <div class="chat-text" id="chatText">挑一个按钮点点看吧，今天也辛苦啦。</div>
+        <a class="song-link-btn" id="songLinkBtn" href="#" target="_blank" rel="noopener noreferrer">
+          前往听歌 ↗
+        </a>
+      </div>
+
+      <div class="note-box">
+        <div class="note-top">
+          <span>📝 写一张随手小纸条 / 自述</span>
+          <button class="history-jump-btn" id="openHistoryBtn" type="button">
+            📜 历史纸条（<span id="mainNoteCount">0</span>）→
+          </button>
+        </div>
+        <div class="note-form">
+          <textarea
+            class="note-input"
+            id="noteInput"
+            rows="2"
+            placeholder="写下想唱的歌、待办、自述或任何小心情（不限字数与条数）..."
+          ></textarea>
+          <div class="note-form-footer">
+            <span class="note-tip">支持多行换行 · 仅存本机</span>
+            <button class="note-add-btn" id="addNoteBtn" type="button">保存纸条</button>
+          </div>
+        </div>
+        <div class="save-feedback" id="saveFeedback"></div>
+      </div>
+
+      <div class="hint-footer">可添加到手机主屏幕 · 点黑胶可暂停/播放 · 连点三下有彩蛋</div>
     </div>
 
-    <div class="section-header">
-      <span class="section-label">点一个当下状态，或抽一首推荐歌：</span>
-      <button class="song-btn" id="songBtn" type="button">🎵 随机点歌</button>
-    </div>
-
-    <div class="mood-grid" id="moodGrid"></div>
-
-    <div class="chat-box">
-      <div class="chat-tag" id="chatTag">悄悄话信箱</div>
-      <div class="chat-text" id="chatText">挑一个按钮点点看吧，今天也辛苦啦。</div>
-      <a class="song-link-btn" id="songLinkBtn" href="#" target="_blank" rel="noopener noreferrer">
-        前往听歌 ↗
-      </a>
-    </div>
-
-    <div class="note-box">
-      <div class="note-top">
-        <span id="noteCountLabel">📝 他的随手小纸条（0 条 · 仅存本机）</span>
+    <!-- 视图 2：历史小纸条独立画面 -->
+    <div class="view" id="historyView">
+      <div class="history-header">
+        <button class="back-btn" id="backMainBtn" type="button">← 返回</button>
+        <div class="history-title">📜 历史小纸条</div>
         <button class="clear-btn" id="clearNoteBtn" type="button">全部清空</button>
       </div>
-      <div class="note-form">
-        <textarea
-          class="note-input"
-          id="noteInput"
-          rows="2"
-          placeholder="写下想唱的歌、待办、自述或任何小心情（不限字数与条数）..."
-        ></textarea>
-        <div class="note-form-footer">
-          <span class="note-tip">支持多行换行 · 仅保存在当前手机</span>
-          <button class="note-add-btn" id="addNoteBtn" type="button">保存纸条</button>
-        </div>
-      </div>
+
+      <div class="history-meta-bar" id="historyMetaBar">共 0 条记录 · 删除后会立即移除</div>
       <div class="note-list" id="noteList"></div>
     </div>
-
-    <div class="hint-footer">可添加到手机主屏幕 · 点黑胶可暂停/播放 · 连点三下有彩蛋</div>
   </div>
 
   <script>
@@ -640,7 +734,7 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 互动、背景音乐与不限条数/字数本地小纸条逻辑 ======
+    // ====== 2. 互动、背景音乐、视图切换与本地小纸条逻辑 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
 
@@ -649,9 +743,18 @@
     let vinylClicks = 0;
     let vinylTimer = null;
     let lastSongIndex = -1;
+    let feedbackTimer = null;
     let notes = [];
 
     const widget = document.getElementById("widget");
+    const mainView = document.getElementById("mainView");
+    const historyView = document.getElementById("historyView");
+    const openHistoryBtn = document.getElementById("openHistoryBtn");
+    const backMainBtn = document.getElementById("backMainBtn");
+    const mainNoteCount = document.getElementById("mainNoteCount");
+    const historyMetaBar = document.getElementById("historyMetaBar");
+    const saveFeedback = document.getElementById("saveFeedback");
+
     const bgm = document.getElementById("bgm");
     const statusBtn = document.getElementById("statusBtn");
     const statusText = document.getElementById("statusText");
@@ -667,9 +770,30 @@
     const addNoteBtn = document.getElementById("addNoteBtn");
     const clearNoteBtn = document.getElementById("clearNoteBtn");
     const noteListEl = document.getElementById("noteList");
-    const noteCountLabel = document.getElementById("noteCountLabel");
 
     bgm.volume = CONFIG.bgmVolume;
+
+    function switchView(viewName) {
+      if (viewName === "history") {
+        mainView.classList.remove("active");
+        historyView.classList.add("active");
+        renderNotes();
+      } else {
+        historyView.classList.remove("active");
+        mainView.classList.add("active");
+        updateNoteCountDisplay();
+      }
+      widget.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function showFeedback(msg) {
+      saveFeedback.textContent = msg;
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => {
+        saveFeedback.textContent = "";
+      }, 2000);
+    }
 
     function formatNow() {
       const d = new Date();
@@ -684,6 +808,13 @@
       try {
         localStorage.setItem(NOTE_LIST_KEY, JSON.stringify(notes));
       } catch (_) {}
+      updateNoteCountDisplay();
+    }
+
+    function updateNoteCountDisplay() {
+      mainNoteCount.textContent = String(notes.length);
+      historyMetaBar.textContent = `共 ${notes.length} 条记录 · 删除后会立即移除`;
+      clearNoteBtn.disabled = notes.length === 0;
     }
 
     function loadNotes() {
@@ -709,6 +840,7 @@
         }
       } catch (_) {}
       notes = loaded;
+      updateNoteCountDisplay();
     }
 
     function copyText(text, btnEl) {
@@ -740,15 +872,20 @@
       } catch (_) {}
     }
 
+    function deleteNoteById(id) {
+      notes = notes.filter((n) => n.id !== id);
+      saveNotes();
+      renderNotes();
+    }
+
     function renderNotes() {
-      noteCountLabel.textContent = `📝 他的随手小纸条（${notes.length} 条 · 不限字数）`;
-      clearNoteBtn.disabled = notes.length === 0;
+      updateNoteCountDisplay();
       noteListEl.innerHTML = "";
 
       if (notes.length === 0) {
         const empty = document.createElement("div");
         empty.className = "note-empty";
-        empty.textContent = "还没有小纸条，写下一段想记下来的话吧～";
+        empty.textContent = "还没有历史小纸条，点左上角「← 返回」去写下一段吧～";
         noteListEl.appendChild(empty);
         return;
       }
@@ -780,11 +917,7 @@
         delBtn.type = "button";
         delBtn.className = "note-mini-btn del";
         delBtn.textContent = "删除";
-        delBtn.addEventListener("click", () => {
-          notes = notes.filter((n) => n.id !== item.id);
-          saveNotes();
-          renderNotes();
-        });
+        delBtn.addEventListener("click", () => deleteNoteById(item.id));
 
         actionsDiv.appendChild(copyBtn);
         actionsDiv.appendChild(delBtn);
@@ -799,7 +932,10 @@
 
     function addCurrentNote() {
       const text = noteInput.value.trim();
-      if (!text) return;
+      if (!text) {
+        showFeedback("先写一点内容再保存吧～");
+        return;
+      }
 
       const newNote = {
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -809,9 +945,9 @@
 
       notes = [newNote, ...notes];
       saveNotes();
-      renderNotes();
       noteInput.value = "";
-      noteInput.style.height = "64px";
+      noteInput.style.height = "68px";
+      showFeedback("已保存到历史纸条 ✓");
     }
 
     function pickRandomSong() {
@@ -944,9 +1080,12 @@
       moodGrid.appendChild(btn);
     });
 
+    openHistoryBtn.addEventListener("click", () => switchView("history"));
+    backMainBtn.addEventListener("click", () => switchView("main"));
+
     addNoteBtn.addEventListener("click", addCurrentNote);
     noteInput.addEventListener("input", () => {
-      noteInput.style.height = "64px";
+      noteInput.style.height = "68px";
       noteInput.style.height = `${Math.min(noteInput.scrollHeight, 180)}px`;
     });
 
@@ -970,7 +1109,6 @@
     }, { once: true });
 
     loadNotes();
-    renderNotes();
     updateDays();
     setInterval(updateDays, 60 * 1000);
   </script>
