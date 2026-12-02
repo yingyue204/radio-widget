@@ -31,9 +31,9 @@
     body {
       min-height: 100dvh;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+      padding: max(14px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom));
       font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
       background: radial-gradient(circle at top, #362959 0%, var(--bg-dark) 75%);
       color: var(--text-main);
@@ -44,12 +44,12 @@
       position: relative;
       width: 100%;
       max-width: 400px;
-      min-height: 540px;
-      border-radius: 28px;
+      min-height: 520px;
+      border-radius: 24px;
       background: var(--card-bg);
       border: 1px solid var(--border);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
-      padding: 20px 18px;
+      padding: 16px 14px 18px;
       overflow: hidden;
     }
 
@@ -72,22 +72,25 @@
     .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 14px;
+      gap: 6px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       border: 1px solid rgba(242, 166, 200, 0.28);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent);
       animation: pulse 2s infinite;
+      flex-shrink: 0;
     }
 
     .sound-btn {
@@ -95,8 +98,10 @@
       color: var(--text-sub);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 12px;
+      padding: 6px 11px;
       font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .sound-btn.active {
@@ -111,7 +116,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 6px;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.07);
@@ -129,12 +134,13 @@
 
     .special-badge {
       display: none;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       color: #191528;
       font-size: 11px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .special-badge.show {
@@ -145,18 +151,18 @@
     .stage {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 16px;
-      border-radius: 22px;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 20px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .vinyl {
       position: relative;
-      width: 84px;
-      height: 84px;
+      width: 78px;
+      height: 78px;
       flex-shrink: 0;
       border-radius: 50%;
       background: repeating-radial-gradient(
@@ -179,12 +185,12 @@
     }
 
     .vinyl-label {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       color: #1c1829;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -198,25 +204,24 @@
     }
 
     .station-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
+      line-height: 1.35;
       margin-bottom: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      word-break: break-word;
     }
 
     .station-sub {
       font-size: 12px;
       color: var(--text-sub);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .waves {
       display: flex;
       align-items: flex-end;
       gap: 5px;
-      height: 20px;
+      height: 18px;
     }
 
     .waves span {
@@ -242,12 +247,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 9px;
     }
 
     .section-label {
       font-size: 12px;
       color: var(--text-sub);
+      line-height: 1.4;
     }
 
     .song-btn {
@@ -258,6 +265,8 @@
       padding: 5px 11px;
       font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .song-btn:active {
@@ -266,20 +275,22 @@
 
     .mood-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .mood-btn {
-      padding: 11px;
-      border-radius: 15px;
+      padding: 10px 10px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.045);
       color: var(--text-main);
       font-size: 13px;
+      line-height: 1.35;
       text-align: left;
       transition: transform 0.12s, background 0.2s;
+      overflow: hidden;
     }
 
     .mood-btn:last-child:nth-child(odd) {
@@ -295,16 +306,16 @@
 
     /* 回应气泡区 */
     .chat-box {
-      border-radius: 18px;
+      border-radius: 16px;
       background: rgba(255, 255, 255, 0.055);
       border: 1px solid var(--border);
-      padding: 14px;
-      min-height: 88px;
+      padding: 13px;
+      min-height: 82px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 5px;
+      margin-bottom: 12px;
     }
 
     .chat-box.special-mode {
@@ -320,9 +331,10 @@
 
     .chat-text {
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.55;
       color: var(--text-main);
       white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .song-link-btn {
@@ -346,39 +358,48 @@
 
     /* 随手便签撰写区与快捷入口 */
     .note-box {
-      border-radius: 18px;
+      border-radius: 16px;
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid var(--border);
-      padding: 12px 14px;
+      padding: 12px;
     }
 
     .note-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 9px;
       font-size: 12px;
       color: var(--text-sub);
     }
 
+    .note-label {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .nav-actions {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
 
     .sub-jump-btn {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       background: rgba(184, 169, 255, 0.16);
       color: var(--accent-secondary);
       border: 1px solid rgba(184, 169, 255, 0.34);
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 5px 9px;
       font-size: 11px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .sub-jump-btn.anniv {
@@ -403,8 +424,10 @@
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-sub);
-      padding: 4px 10px;
+      padding: 4px 9px;
       font-size: 11px;
+      line-height: 1.3;
+      white-space: nowrap;
     }
 
     .tag-chip.active {
@@ -422,14 +445,14 @@
 
     .note-input {
       width: 100%;
-      min-height: 68px;
+      min-height: 66px;
       max-height: 180px;
       resize: vertical;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(20, 16, 34, 0.7);
       color: var(--text-main);
-      padding: 10px 12px;
+      padding: 10px 11px;
       font-size: 13px;
       line-height: 1.5;
       font-family: inherit;
@@ -449,18 +472,19 @@
 
     .note-tip {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.42);
+      color: rgba(255, 255, 255, 0.45);
     }
 
     .note-add-btn {
       flex-shrink: 0;
       border: none;
-      border-radius: 12px;
-      padding: 8px 16px;
+      border-radius: 11px;
+      padding: 8px 14px;
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       color: #191528;
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .note-add-btn:active {
@@ -468,7 +492,7 @@
     }
 
     .save-feedback {
-      margin-top: 8px;
+      margin-top: 6px;
       font-size: 12px;
       color: var(--accent);
       min-height: 16px;
@@ -479,7 +503,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 12px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
@@ -493,9 +517,11 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 13px;
+      padding: 6px 11px;
       font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .back-btn:active {
@@ -505,9 +531,10 @@
     }
 
     .sub-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
+      white-space: nowrap;
     }
 
     .select-mode-btn {
@@ -515,9 +542,11 @@
       color: var(--accent-secondary);
       border: 1px solid rgba(184, 169, 255, 0.34);
       border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 12px;
+      padding: 6px 10px;
+      font-size: 11px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .select-mode-btn.active {
@@ -548,8 +577,9 @@
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text-sub);
-      padding: 5px 11px;
+      padding: 5px 10px;
       font-size: 11px;
+      white-space: nowrap;
     }
 
     .filter-chip.active {
@@ -573,7 +603,7 @@
       border: 1px solid var(--border);
       background: rgba(20, 16, 34, 0.72);
       color: var(--text-main);
-      padding: 8px 34px 8px 12px;
+      padding: 8px 34px 8px 11px;
       font-size: 12px;
       font-family: inherit;
       outline: none;
@@ -637,7 +667,7 @@
     .note-empty {
       text-align: center;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.42);
+      color: rgba(255, 255, 255, 0.45);
       padding: 28px 12px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.03);
@@ -651,7 +681,7 @@
       border-radius: 14px;
       background: rgba(20, 16, 34, 0.62);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      padding: 11px 13px;
+      padding: 11px 12px;
       transition: border-color 0.15s, background 0.15s;
     }
 
@@ -710,6 +740,7 @@
       color: var(--accent-secondary);
       font-size: 11px;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .pinned-badge {
@@ -720,6 +751,7 @@
       color: var(--star);
       font-size: 11px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .note-item-text {
@@ -744,6 +776,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .note-mini-btn {
@@ -752,6 +785,7 @@
       color: var(--accent-secondary);
       font-size: 12px;
       padding: 0;
+      white-space: nowrap;
     }
 
     .note-mini-btn.pin {
@@ -791,6 +825,7 @@
       color: #191528;
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .bulk-delete-btn:disabled {
@@ -832,7 +867,7 @@
     }
 
     .anniv-date-input {
-      width: 110px;
+      width: 104px;
       flex-shrink: 0;
     }
 
@@ -850,17 +885,18 @@
 
     .anniv-hint {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.42);
+      color: rgba(255, 255, 255, 0.45);
     }
 
     .anniv-add-btn {
       border: none;
       border-radius: 11px;
-      padding: 7px 14px;
+      padding: 7px 13px;
       background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
       color: #191528;
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
@@ -907,6 +943,7 @@
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .anniv-msg-text {
@@ -928,7 +965,8 @@
       margin-top: 12px;
       text-align: center;
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.36);
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.42);
     }
 
     .sparkle {
@@ -945,7 +983,7 @@
 
     @keyframes wave {
       0%, 100% { height: 6px; opacity: 0.55; }
-      50% { height: 20px; opacity: 1; }
+      50% { height: 18px; opacity: 1; }
     }
 
     @keyframes pulse {
@@ -966,11 +1004,11 @@
     <!-- 视图 1：主卡片 -->
     <div class="view active" id="mainView">
       <div class="topbar">
-        <button class="status-pill" id="statusBtn">
+        <button class="status-pill" id="statusBtn" type="button">
           <span class="status-dot"></span>
           <span id="statusText">准备营业中</span>
         </button>
-        <button class="sound-btn" id="soundBtn">🎵 播放音乐</button>
+        <button class="sound-btn" id="soundBtn" type="button">🎵 播放音乐</button>
       </div>
 
       <div class="date-strip">
@@ -1012,7 +1050,7 @@
 
       <div class="note-box">
         <div class="note-top">
-          <span>📝 写随手小纸条</span>
+          <span class="note-label">📝 写随手小纸条</span>
           <div class="nav-actions">
             <button class="sub-jump-btn anniv" id="openAnnivBtn" type="button">
               📅 纪念日（<span id="mainAnnivCount">0</span>）
@@ -1081,7 +1119,7 @@
       <div class="sub-header">
         <button class="back-btn" id="backFromAnnivBtn" type="button">← 返回</button>
         <div class="sub-title">📅 我的纪念日提醒</div>
-        <span style="width: 58px;"></span>
+        <span style="width: 52px;"></span>
       </div>
 
       <div class="anniv-form">
@@ -1933,7 +1971,7 @@
       notes = [newNote, ...notes];
       saveNotes();
       noteInput.value = "";
-      noteInput.style.height = "68px";
+      noteInput.style.height = "66px";
       showFeedback(`已保存到「${selectedWriteCategory}」✓`);
     }
 
@@ -2112,7 +2150,7 @@
 
     addNoteBtn.addEventListener("click", addCurrentNote);
     noteInput.addEventListener("input", () => {
-      noteInput.style.height = "68px";
+      noteInput.style.height = "66px";
       noteInput.style.height = `${Math.min(noteInput.scrollHeight, 180)}px`;
     });
 
