@@ -190,6 +190,16 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
+      transition: transform 0.15s, background 0.25s;
+    }
+
+    /* 7天内临近倒数高亮 */
+    .countdown-pill.urgent {
+      background: linear-gradient(135deg, rgba(242, 166, 200, 0.28), rgba(184, 169, 255, 0.28));
+      border-color: var(--accent);
+      color: var(--text-main);
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(242, 166, 200, 0.25);
     }
 
     .special-badge {
@@ -1228,7 +1238,7 @@
     }
 
     .anniv-date-input {
-      width: 104px;
+      width: 124px;
       flex-shrink: 0;
     }
 
@@ -1284,6 +1294,11 @@
       padding: 10px 12px;
     }
 
+    .anniv-card.soon {
+      border-color: rgba(242, 166, 200, 0.45);
+      background: rgba(242, 166, 200, 0.08);
+    }
+
     .anniv-card-top {
       display: flex;
       align-items: center;
@@ -1301,6 +1316,8 @@
     .anniv-tags-right {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 5px;
       flex-shrink: 0;
     }
@@ -1323,6 +1340,12 @@
       color: var(--accent-secondary);
       font-weight: 600;
       white-space: nowrap;
+    }
+
+    .anniv-remain-tag.soon {
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #191528;
+      font-weight: 700;
     }
 
     .anniv-msg-text {
@@ -1817,23 +1840,23 @@
             class="anniv-input"
             id="annivTitleInput"
             type="text"
-            placeholder="纪念日名称（如：重要约定、演出日）"
+            placeholder="纪念日名称（如：重要约定、初遇日）"
           />
           <input
             class="anniv-date-input"
             id="annivDateInput"
             type="text"
-            placeholder="MM-DD（如 08-15）"
+            placeholder="YYYY-MM-DD 或 MM-DD"
           />
         </div>
         <input
           class="anniv-input"
           id="annivMsgInput"
           type="text"
-          placeholder="当天跳出的提醒话语（可留空，会自动生成祝福）"
+          placeholder="当天跳出的提醒话语（可留空，会自动生成周年/纪念日祝福）"
         />
         <div class="anniv-form-foot">
-          <span class="anniv-hint">每年到那天自动跳窗放烟火 · 仅存本机</span>
+          <span class="anniv-hint">填完整年份可自动计算第几周年 · 提前 7 天暖心预告</span>
           <button class="anniv-add-btn" id="addAnnivBtn" type="button">添加纪念日</button>
         </div>
         <div class="anniv-feedback" id="annivFeedback"></div>
@@ -1851,22 +1874,30 @@
       enableSynthFallback: true,
       loadTimeoutMs: 4000,
 
+      // 提前几天开始显示「临近倒数暖心预告」
+      upcomingWarnDays: 7,
+
       playlist: [
         { title: "慢慢喜欢你", artist: "bgm.mp3", src: "bgm.mp3" },
         { title: "慢慢", artist: "bgm2.mp3", src: "bgm2.mp3" }
       ],
 
+      // 生日（格式：MM-DD 或 YYYY-MM-DD）
       birthday: "05-28",
       birthdayTag: "🎂 生日快乐",
       birthdayMessage: "叙叙生日快乐呀！愿往后的每一天都能被喜欢的事情与温柔包围，记得好好吃饭、早点休息，姐姐们永远爱你哒❤️",
 
+      // 预设纪念日（支持 "YYYY-MM-DD" 计算第几周年，也支持 "MM-DD" 每年提醒；支持 {years} 与 {year} 占位符）
       anniversaries: [
         {
-          date: "11-10",
+          date: "2026-11-10",
           title: "相识纪念日",
           badge: "✨ 相识纪念日",
+          anniversaryBadge: "✨ 相识{years}周年",
           tag: "✨ 特别纪念日",
-          message: "今天是我们相遇认识的日子呀！谢谢知叙哥哥一直以来的歌声与陪伴，往后的每一天也要继续开心走下去🫶月月会一直在你身边哒"
+          anniversaryTag: "✨ 相识 {years} 周年纪念日",
+          message: "今天是我们相遇认识的日子呀！谢谢知叙哥哥一直以来的歌声与陪伴，往后的每一天也要继续开心走下去🫶月月会一直在你身边哒",
+          anniversaryMessage: "今天是我们相识 {years} 周年（从 {year} 年相遇至今）的日子呀！谢谢知叙哥哥一直以来的歌声与陪伴，下一个周年也要继续开心顺心🫶月月会一直在你身边哒"
         }
       ],
 
@@ -2013,6 +2044,7 @@
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
     const STATUS_THEME_KEY = "midnight_radio_status_index_v1";
     const FAV_QUOTES_KEY = "midnight_radio_favorite_quotes_v1";
+    const UPCOMING_WARN_DATE_KEY = "midnight_radio_upcoming_warn_date_v1";
 
     const categories = (Array.isArray(CONFIG.noteCategories) && CONFIG.noteCategories.length > 0)
       ? CONFIG.noteCategories
@@ -2340,7 +2372,7 @@
       updateProgressFromAudio();
     });
 
-    // ====== 备援柔和音色（Web Audio API）与防反复跳歌保护 ======
+    // ====== 备援柔和音色与防反复跳歌保护 ======
     let audioCtx = null;
     let synthTimer = null;
     let synthStep = 0;
@@ -2363,26 +2395,21 @@
           audioCtx.resume().catch(() => {});
         }
         const now = audioCtx.currentTime;
-        const osc = ctxOsc(audioCtx, now, freq);
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+
+        const peak = Math.max(0.008, (CONFIG.bgmVolume || 0.45) * 0.08);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
         osc.stop(now + 0.9);
       } catch (_) {}
-    }
-
-    function ctxOsc(ctx, now, freq) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-
-      const peak = Math.max(0.008, (CONFIG.bgmVolume || 0.45) * 0.08);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      return osc;
     }
 
     function updateSynthProgress() {
@@ -2462,7 +2489,6 @@
       }
     }
 
-    // 处理单首音档失败/卡在 00:00：最多尝试一轮歌单，绝不两首歌反复互跳
     function handleTrackStallOrError(reasonLabel, expectedToken) {
       if (expectedToken !== playbackToken || !isPlayingState) return;
       clearLoadGuardTimer();
@@ -2475,7 +2501,6 @@
         return;
       }
 
-      // 整轮歌单都无法正常走时，停止自动切歌
       if (CONFIG.enableSynthFallback) {
         startSynthLoop();
         syncPlaybackUI(true);
@@ -2494,7 +2519,6 @@
       const track = getCurrentTrack();
       audioHintText.textContent = `正在载入：${track.src}`;
 
-      // 超过设定秒数仍卡在 00:00 未前进，视为卡住并走防互跳处理
       loadGuardTimer = setTimeout(() => {
         if (expectedToken === playbackToken && isPlayingState && !usingSynthFallback && (bgm.currentTime || 0) <= 0.05) {
           handleTrackStallOrError("逾时未走时", expectedToken);
@@ -2850,11 +2874,110 @@
       if (fireworksCanvas.classList.contains("active")) resizeFireworksCanvas();
     });
 
+    // ====== 日期解析、周年计算与临近倒数预告 ======
     function formatMilestoneText(template, days) {
       const hundreds = Math.floor(days / 100);
       return String(template || "")
         .replace(/\{days\}/g, String(days))
         .replace(/\{hundreds\}/g, String(hundreds));
+    }
+
+    function formatAnniversaryText(template, years, originYear) {
+      return String(template || "")
+        .replace(/\{years\}/g, String(years))
+        .replace(/\{year\}/g, originYear ? String(originYear) : "");
+    }
+
+    // 解析 "YYYY-MM-DD" 或 "MM-DD"
+    function parseAnnivDateInput(raw) {
+      if (!raw || typeof raw !== "string") return null;
+      const trimmed = raw.trim();
+
+      const ymd = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
+      if (ymd) {
+        const y = Number(ymd[1]);
+        const m = Number(ymd[2]);
+        const d = Number(ymd[3]);
+        if (y >= 1900 && y <= 2999 && m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+          return {
+            hasYear: true,
+            year: y,
+            month: m,
+            day: d,
+            formatted: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`
+          };
+        }
+      }
+
+      const mmdd = /^(\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
+      if (mmdd) {
+        const m = Number(mmdd[1]);
+        const d = Number(mmdd[2]);
+        if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+          return {
+            hasYear: false,
+            year: null,
+            month: m,
+            day: d,
+            formatted: `${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`
+          };
+        }
+      }
+
+      return null;
+    }
+
+    // 判断今天是否命中该纪念日，并计算如果是完整年份，今天是第几周年（同年起始日 years=0，次年起 years>=1）
+    function evaluateDateOccurrence(ruleStr, baseDate = new Date()) {
+      const parsed = parseAnnivDateInput(ruleStr);
+      if (!parsed) return { isToday: false, years: 0, originYear: null };
+
+      const curY = baseDate.getFullYear();
+      const curM = baseDate.getMonth() + 1;
+      const curD = baseDate.getDate();
+
+      if (parsed.month !== curM || parsed.day !== curD) {
+        return { isToday: false, years: 0, originYear: parsed.year };
+      }
+
+      if (parsed.hasYear) {
+        if (curY < parsed.year) {
+          return { isToday: false, years: 0, originYear: parsed.year };
+        }
+        return { isToday: true, years: curY - parsed.year, originYear: parsed.year };
+      }
+
+      return { isToday: true, years: 0, originYear: null };
+    }
+
+    // 计算距离下一次该纪念日还有几天，以及下一次到来时是第几周年（若有设定起始年份）
+    function getNextOccurrenceInfo(ruleStr, baseDate = new Date()) {
+      const parsed = parseAnnivDateInput(ruleStr);
+      if (!parsed) return null;
+
+      const todayLocal = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      const msPerDay = 1000 * 60 * 60 * 24;
+
+      let targetYear = todayLocal.getFullYear();
+      if (parsed.hasYear && targetYear < parsed.year) {
+        targetYear = parsed.year;
+      }
+
+      let target = new Date(targetYear, parsed.month - 1, parsed.day);
+      if (target < todayLocal) {
+        targetYear += 1;
+        target = new Date(targetYear, parsed.month - 1, parsed.day);
+      }
+
+      const daysLeft = Math.round((target - todayLocal) / msPerDay);
+      const upcomingYears = parsed.hasYear ? Math.max(0, targetYear - parsed.year) : 0;
+
+      return {
+        daysLeft,
+        upcomingYears,
+        originYear: parsed.year,
+        formattedDate: parsed.formatted
+      };
     }
 
     function getActiveMilestone(companionDays) {
@@ -2885,86 +3008,50 @@
       return null;
     }
 
-    function normalizeMonthDay(raw) {
-      if (!raw || typeof raw !== "string") return null;
-      const trimmed = raw.trim();
-      const mmdd = /^(\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
-      if (mmdd) {
-        const m = Number(mmdd[1]);
-        const d = Number(mmdd[2]);
-        if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
-          return { month: m, day: d, formatted: `${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` };
-        }
-      }
-      const ymd = /^\d{4}[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
-      if (ymd) {
-        const m = Number(ymd[2]);
-        const d = Number(ymd[3]);
-        if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
-          return { month: m, day: d, formatted: `${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` };
-        }
-      }
-      return null;
-    }
-
-    function matchDateRule(ruleStr, year, month, day) {
-      if (!ruleStr || typeof ruleStr !== "string") return false;
-      const trimmed = ruleStr.trim();
-      const mmdd = /^(\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
-      if (mmdd) return Number(mmdd[1]) === month && Number(mmdd[2]) === day;
-      const ymd = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
-      if (ymd) return Number(ymd[1]) === year && Number(ymd[2]) === month && Number(ymd[3]) === day;
-      return false;
-    }
-
-    function getDaysUntilRule(ruleStr, baseDate = new Date()) {
-      if (!ruleStr || typeof ruleStr !== "string") return null;
-      const trimmed = ruleStr.trim();
-      const todayLocal = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
-      const msPerDay = 1000 * 60 * 60 * 24;
-
-      const ymd = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
-      if (ymd) {
-        const target = new Date(Number(ymd[1]), Number(ymd[2]) - 1, Number(ymd[3]));
-        const diff = Math.round((target - todayLocal) / msPerDay);
-        return diff >= 0 ? diff : null;
-      }
-
-      const mmdd = /^(\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
-      if (mmdd) {
-        const m = Number(mmdd[1]);
-        const d = Number(mmdd[2]);
-        let target = new Date(todayLocal.getFullYear(), m - 1, d);
-        if (target < todayLocal) target = new Date(todayLocal.getFullYear() + 1, m - 1, d);
-        return Math.round((target - todayLocal) / msPerDay);
-      }
-
-      return null;
-    }
-
     function getUpcomingEvents(now = new Date()) {
       const events = [];
 
-      const bdayDays = getDaysUntilRule(CONFIG.birthday, now);
-      if (bdayDays !== null) events.push({ title: "叙叙生日", daysLeft: bdayDays, icon: "🎂" });
+      const bdayInfo = getNextOccurrenceInfo(CONFIG.birthday, now);
+      if (bdayInfo !== null) {
+        events.push({
+          title: "叙叙生日",
+          displayTitle: "叙叙生日",
+          daysLeft: bdayInfo.daysLeft,
+          upcomingYears: 0,
+          icon: "🎂"
+        });
+      }
 
       if (Array.isArray(CONFIG.anniversaries)) {
         CONFIG.anniversaries.forEach((a) => {
           if (!a || !a.date) return;
-          const d = getDaysUntilRule(a.date, now);
-          if (d !== null) {
+          const info = getNextOccurrenceInfo(a.date, now);
+          if (info !== null) {
+            const rawTitle = a.title || (a.badge || "特别纪念日").replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, "");
+            const displayTitle = info.upcomingYears >= 1 ? `${rawTitle}（${info.upcomingYears}周年）` : rawTitle;
             events.push({
-              title: a.title || (a.badge || "特别纪念日").replace(/^[^\u4e00-\u9fa5A-Za-z0-9]+/, ""),
-              daysLeft: d,
-              icon: "✨"
+              title: rawTitle,
+              displayTitle,
+              daysLeft: info.daysLeft,
+              upcomingYears: info.upcomingYears,
+              icon: info.upcomingYears >= 1 ? "🥂" : "✨"
             });
           }
         });
       }
 
       customAnnivs.forEach((a) => {
-        const d = getDaysUntilRule(a.date, now);
-        if (d !== null) events.push({ title: a.title, daysLeft: d, icon: "📅" });
+        const info = getNextOccurrenceInfo(a.date, now);
+        if (info !== null) {
+          const displayTitle = info.upcomingYears >= 1 ? `${a.title}（${info.upcomingYears}周年）` : a.title;
+          events.push({
+            title: a.title,
+            displayTitle,
+            daysLeft: info.daysLeft,
+            upcomingYears: info.upcomingYears,
+            icon: info.upcomingYears >= 1 ? "🥂" : "📅"
+          });
+        }
       });
 
       const companionDays = getCompanionDays();
@@ -2972,30 +3059,62 @@
         const nextHundred = companionDays > 0 && companionDays % 100 === 0
           ? companionDays
           : (Math.floor(companionDays / 100) + 1) * 100;
-        events.push({ title: `陪伴${nextHundred}天`, daysLeft: nextHundred - companionDays, icon: "💯" });
+        events.push({
+          title: `陪伴${nextHundred}天`,
+          displayTitle: `陪伴${nextHundred}天`,
+          daysLeft: nextHundred - companionDays,
+          upcomingYears: 0,
+          icon: "💯"
+        });
       }
 
       events.sort((a, b) => a.daysLeft - b.daysLeft);
       return events;
     }
 
-    function updateCountdownIndicators(now = new Date()) {
+    function updateCountdownIndicators(now = new Date(), hasTodaySpecial = false) {
       const upcoming = getUpcomingEvents(now);
+      const warnThreshold = typeof CONFIG.upcomingWarnDays === "number" ? CONFIG.upcomingWarnDays : 7;
+
       if (upcoming.length === 0) {
+        nextCountdownBadge.classList.remove("urgent");
         nextCountdownBadge.textContent = "📅 添加纪念日";
         annivCountdownBanner.textContent = "📅 还没有设定即将到来的纪念日，在下方添加就能开始倒数啦～";
         return;
       }
 
       const nearest = upcoming[0];
+      const isSoon = nearest.daysLeft > 0 && nearest.daysLeft <= warnThreshold;
+      nextCountdownBadge.classList.toggle("urgent", isSoon || nearest.daysLeft === 0);
+
       nextCountdownBadge.textContent = nearest.daysLeft === 0
-        ? `🎉 今天是${nearest.title}`
-        : `⏳ 距${nearest.title} ${nearest.daysLeft} 天`;
+        ? `🎉 今天是${nearest.displayTitle}`
+        : `⏳ 距${nearest.displayTitle} ${nearest.daysLeft} 天`;
 
       const topLines = upcoming.slice(0, 2).map((ev) => (
-        ev.daysLeft === 0 ? `${ev.icon} 今天就是「${ev.title}」啦！` : `${ev.icon} 距离「${ev.title}」还有 ${ev.daysLeft} 天`
+        ev.daysLeft === 0
+          ? `${ev.icon} 今天就是「${ev.displayTitle}」啦！`
+          : `${ev.icon} 距离「${ev.displayTitle}」还有 ${ev.daysLeft} 天`
       ));
       annivCountdownBanner.textContent = topLines.join(" ｜ ");
+
+      // 如果今天不是纪念日当天，但有「7天内即将到来的纪念日」（包含他自己添加的），每天自动在信箱暖心预告一次
+      if (!hasTodaySpecial && isSoon) {
+        const soonList = upcoming.filter((ev) => ev.daysLeft > 0 && ev.daysLeft <= warnThreshold);
+        const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+        const warnSig = `${todayKey}::${soonList.map((e) => `${e.displayTitle}:${e.daysLeft}`).join(",")}`;
+
+        let alreadyNotified = false;
+        try {
+          alreadyNotified = localStorage.getItem(UPCOMING_WARN_DATE_KEY) === warnSig;
+        } catch (_) {}
+
+        if (!alreadyNotified) {
+          try { localStorage.setItem(UPCOMING_WARN_DATE_KEY, warnSig); } catch (_) {}
+          const lines = soonList.map((ev) => `${ev.icon} 距离「${ev.displayTitle}」只剩 ${ev.daysLeft} 天啦！`);
+          setChatMessage("⏳ 纪念日临近预告", `${lines.join("\n")}\n记得提前留好期待的心情哦🫶`, true, "");
+        }
+      }
     }
 
     nextCountdownBadge.addEventListener("click", () => switchView("anniv"));
@@ -3030,22 +3149,22 @@
     function showAnnivFeedback(msg) {
       annivFeedback.textContent = msg;
       clearTimeout(annivFeedbackTimer);
-      annivFeedbackTimer = setTimeout(() => { annivFeedback.textContent = ""; }, 2200);
+      annivFeedbackTimer = setTimeout(() => { annivFeedback.textContent = ""; }, 2400);
     }
 
     function addCustomAnniversary() {
       const title = annivTitleInput.value.trim();
-      const parsedDate = normalizeMonthDay(annivDateInput.value);
+      const parsedDate = parseAnnivDateInput(annivDateInput.value);
       const customMsg = annivMsgInput.value.trim();
 
       if (!title) { showAnnivFeedback("请先填写纪念日名称～"); return; }
-      if (!parsedDate) { showAnnivFeedback("日期格式请填 月-日，例如 08-15"); return; }
+      if (!parsedDate) { showAnnivFeedback("日期请填 YYYY-MM-DD（如 2026-11-10）或 MM-DD（如 08-15）"); return; }
 
       const item = {
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         title,
         date: parsedDate.formatted,
-        message: customMsg || `今天是「${title}」（${parsedDate.formatted}）呀！祝叙叙这天开心顺心，一直被温柔包围🫶`
+        message: customMsg
       };
 
       customAnnivs = [item, ...customAnnivs];
@@ -3058,16 +3177,38 @@
       updateDateAndSpecialDays(true);
     }
 
+    function buildCustomAnnivDisplayMessage(item, occInfo) {
+      const years = occInfo ? occInfo.years : 0;
+      const originYear = occInfo ? occInfo.originYear : null;
+      if (item.message && item.message.trim()) {
+        return formatAnniversaryText(item.message.trim(), years, originYear);
+      }
+      if (years >= 1) {
+        return `今天是「${item.title}」${years} 周年纪念日（自 ${originYear} 年起）呀！祝叙叙这天开心顺心，下一个周年也要一直被温柔包围🫶`;
+      }
+      return `今天是「${item.title}」（${item.date}）呀！祝叙叙这天开心顺心，一直被温柔包围🫶`;
+    }
+
     function triggerAnnivPreview(item) {
+      const now = new Date();
+      const occ = evaluateDateOccurrence(item.date, now);
+      const nextInfo = getNextOccurrenceInfo(item.date, now);
+      const previewYears = occ.isToday ? occ.years : (nextInfo ? nextInfo.upcomingYears : 0);
+      const previewOriginYear = occ.originYear || (nextInfo ? nextInfo.originYear : null);
+      const msg = buildCustomAnnivDisplayMessage(item, { years: previewYears, originYear: previewOriginYear });
+      const titleText = previewYears >= 1 ? `${item.title} · ${previewYears} 周年` : item.title;
+
       switchView("main");
-      setChatMessage(`📅 纪念日提醒 · ${item.title}`, item.message, true, "");
-      openCelebrationModal({ pill: "🎆 纪念日预览", title: item.title, message: item.message, fireworksMs: 3600 });
+      setChatMessage(`📅 纪念日提醒 · ${titleText}`, msg, true, "");
+      openCelebrationModal({ pill: "🎆 纪念日预览", title: titleText, message: msg, fireworksMs: 3600 });
     }
 
     function renderAnnivList() {
       mainAnnivCount.textContent = String(customAnnivs.length);
-      updateCountdownIndicators(new Date());
+      const now = new Date();
+      updateCountdownIndicators(now, false);
       annivListEl.innerHTML = "";
+      const warnThreshold = typeof CONFIG.upcomingWarnDays === "number" ? CONFIG.upcomingWarnDays : 7;
 
       if (customAnnivs.length === 0) {
         const empty = document.createElement("div");
@@ -3078,24 +3219,28 @@
       }
 
       customAnnivs.forEach((item) => {
+        const nextInfo = getNextOccurrenceInfo(item.date, now);
+        const isSoon = nextInfo && nextInfo.daysLeft >= 0 && nextInfo.daysLeft <= warnThreshold;
+
         const card = document.createElement("div");
-        card.className = "anniv-card";
+        card.className = "anniv-card" + (isSoon ? " soon" : "");
 
         const top = document.createElement("div");
         top.className = "anniv-card-top";
 
         const nameEl = document.createElement("div");
         nameEl.className = "anniv-name";
-        nameEl.textContent = item.title;
+        nameEl.textContent = (nextInfo && nextInfo.upcomingYears >= 1)
+          ? `${item.title}（将满 ${nextInfo.upcomingYears} 周年）`
+          : item.title;
 
         const tagsRight = document.createElement("div");
         tagsRight.className = "anniv-tags-right";
 
-        const remainDays = getDaysUntilRule(item.date, new Date());
-        if (remainDays !== null) {
+        if (nextInfo !== null) {
           const remainTag = document.createElement("span");
-          remainTag.className = "anniv-remain-tag";
-          remainTag.textContent = remainDays === 0 ? "就是今天" : `还有 ${remainDays} 天`;
+          remainTag.className = "anniv-remain-tag" + (isSoon ? " soon" : "");
+          remainTag.textContent = nextInfo.daysLeft === 0 ? "🎉 就是今天" : `还有 ${nextInfo.daysLeft} 天`;
           tagsRight.appendChild(remainTag);
         }
 
@@ -3107,9 +3252,11 @@
         top.appendChild(nameEl);
         top.appendChild(tagsRight);
 
+        const previewYears = nextInfo ? nextInfo.upcomingYears : 0;
+        const previewOriginYear = nextInfo ? nextInfo.originYear : null;
         const msgEl = document.createElement("div");
         msgEl.className = "anniv-msg-text";
-        msgEl.textContent = item.message;
+        msgEl.textContent = buildCustomAnnivDisplayMessage(item, { years: previewYears, originYear: previewOriginYear });
 
         const actions = document.createElement("div");
         actions.className = "anniv-card-actions";
@@ -3148,13 +3295,28 @@
       const weekNames = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
       todayDateText.textContent = `今天 · ${year}年${month}月${day}日 ${weekNames[now.getDay()]}`;
-      updateCountdownIndicators(now);
 
-      const isBirthdayToday = matchDateRule(CONFIG.birthday, year, month, day);
-      const matchedPresetAnnivs = Array.isArray(CONFIG.anniversaries)
-        ? CONFIG.anniversaries.filter((item) => item && matchDateRule(item.date, year, month, day))
-        : [];
-      const matchedCustomAnnivs = customAnnivs.filter((item) => matchDateRule(item.date, year, month, day));
+      const bdayOcc = evaluateDateOccurrence(CONFIG.birthday, now);
+      const isBirthdayToday = bdayOcc.isToday;
+
+      const matchedPresetAnnivs = [];
+      if (Array.isArray(CONFIG.anniversaries)) {
+        CONFIG.anniversaries.forEach((item, idx) => {
+          if (!item || !item.date) return;
+          const occ = evaluateDateOccurrence(item.date, now);
+          if (occ.isToday) {
+            matchedPresetAnnivs.push({ item, occ, idx });
+          }
+        });
+      }
+
+      const matchedCustomAnnivs = [];
+      customAnnivs.forEach((item) => {
+        const occ = evaluateDateOccurrence(item.date, now);
+        if (occ.isToday) {
+          matchedCustomAnnivs.push({ item, occ });
+        }
+      });
 
       const companionDays = getCompanionDays();
       const activeMilestone = getActiveMilestone(companionDays);
@@ -3166,9 +3328,19 @@
       anniversaryBadge.classList.toggle("show", totalAnnivMatches > 0);
       if (totalAnnivMatches > 0) {
         if (matchedCustomAnnivs.length === 1 && matchedPresetAnnivs.length === 0) {
-          anniversaryBadge.textContent = `📅 ${matchedCustomAnnivs[0].title}`;
+          const { item, occ } = matchedCustomAnnivs[0];
+          anniversaryBadge.textContent = occ.years >= 1 ? `🥂 ${item.title}${occ.years}周年` : `📅 ${item.title}`;
         } else if (matchedPresetAnnivs.length === 1 && matchedCustomAnnivs.length === 0) {
-          anniversaryBadge.textContent = matchedPresetAnnivs[0].badge || "✨ 特别纪念日";
+          const { item, occ } = matchedPresetAnnivs[0];
+          if (occ.years >= 1) {
+            anniversaryBadge.textContent = formatAnniversaryText(
+              item.anniversaryBadge || `🥂 ${item.title || "纪念日"}${occ.years}周年`,
+              occ.years,
+              occ.originYear
+            );
+          } else {
+            anniversaryBadge.textContent = item.badge || "✨ 特别纪念日";
+          }
         } else {
           anniversaryBadge.textContent = `✨ 纪念日 (${totalAnnivMatches})`;
         }
@@ -3179,28 +3351,56 @@
 
       const activeIds = [
         isBirthdayToday ? "BDAY" : "",
-        ...matchedPresetAnnivs.map((a, idx) => `P_${a.date}_${idx}`),
-        ...matchedCustomAnnivs.map((a) => `C_${a.id}`),
+        ...matchedPresetAnnivs.map(({ item, occ, idx }) => `P_${item.date}_${idx}_Y${occ.years}`),
+        ...matchedCustomAnnivs.map(({ item, occ }) => `C_${item.id}_Y${occ.years}`),
         activeMilestone ? `M_${activeMilestone.days}` : ""
       ].filter(Boolean).join("|");
 
+      const hasTodaySpecial = Boolean(activeIds);
+      updateCountdownIndicators(now, hasTodaySpecial);
+
       const signature = `${year}-${month}-${day}::${activeIds}`;
 
-      if (activeIds) {
+      if (hasTodaySpecial) {
         const blocks = [];
         if (isBirthdayToday) blocks.push(CONFIG.birthdayMessage || "祝叙叙生日快乐，天天开心！");
-        matchedPresetAnnivs.forEach((a) => blocks.push(a.message || "今天是属于我们的特别纪念日呀！"));
-        matchedCustomAnnivs.forEach((a) => blocks.push(`【${a.title}】${a.message}`));
+
+        matchedPresetAnnivs.forEach(({ item, occ }) => {
+          if (occ.years >= 1 && item.anniversaryMessage) {
+            blocks.push(formatAnniversaryText(item.anniversaryMessage, occ.years, occ.originYear));
+          } else {
+            const baseMsg = item.message || "今天是属于我们的特别纪念日呀！";
+            blocks.push(occ.years >= 1 ? `【${item.title || "特别纪念日"} · ${occ.years} 周年】${formatAnniversaryText(baseMsg, occ.years, occ.originYear)}` : baseMsg);
+          }
+        });
+
+        matchedCustomAnnivs.forEach(({ item, occ }) => {
+          const titleLabel = occ.years >= 1 ? `${item.title} · ${occ.years} 周年` : item.title;
+          blocks.push(`【${titleLabel}】${buildCustomAnnivDisplayMessage(item, occ)}`);
+        });
+
         if (activeMilestone) blocks.push(activeMilestone.message);
 
         const tagParts = [];
         if (isBirthdayToday) tagParts.push(CONFIG.birthdayTag || "🎂 生日快乐");
-        if (totalAnnivMatches > 0) tagParts.push("📅 纪念日提醒");
+        if (totalAnnivMatches > 0) {
+          const hasYearAnniv = matchedPresetAnnivs.some((m) => m.occ.years >= 1) || matchedCustomAnnivs.some((m) => m.occ.years >= 1);
+          tagParts.push(hasYearAnniv ? "🥂 周年纪念日提醒" : "📅 纪念日提醒");
+        }
         if (activeMilestone) tagParts.push(activeMilestone.tag);
 
-        const modalTitle = isBirthdayToday
-          ? (CONFIG.birthdayTag || "🎂 生日快乐")
-          : (activeMilestone ? activeMilestone.tag : "✨ 纪念日特别提醒");
+        let modalTitle = "✨ 纪念日特别提醒";
+        if (isBirthdayToday) {
+          modalTitle = CONFIG.birthdayTag || "🎂 生日快乐";
+        } else if (matchedPresetAnnivs.length === 1 && matchedPresetAnnivs[0].occ.years >= 1) {
+          const { item, occ } = matchedPresetAnnivs[0];
+          modalTitle = formatAnniversaryText(item.anniversaryTag || `🥂 ${item.title || "纪念日"} ${occ.years} 周年`, occ.years, occ.originYear);
+        } else if (matchedCustomAnnivs.length === 1 && matchedCustomAnnivs[0].occ.years >= 1) {
+          const { item, occ } = matchedCustomAnnivs[0];
+          modalTitle = `🥂 ${item.title} ${occ.years} 周年纪念日`;
+        } else if (activeMilestone) {
+          modalTitle = activeMilestone.tag;
+        }
 
         latestSpecialPayload = {
           pill: `🎆 ${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}`,
@@ -3218,7 +3418,6 @@
       } else {
         lastSpecialSignature = "";
         latestSpecialPayload = null;
-        chatBox.classList.remove("special-mode");
       }
     }
 
