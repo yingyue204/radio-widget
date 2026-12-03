@@ -23,7 +23,6 @@
       --star: #ffd166;
     }
 
-    /* 状态按钮对应的不同氛围主题 */
     body[data-theme="prep"] {
       --bg-top: #3a295e;
       --bg-dark: #191528;
@@ -339,7 +338,7 @@
       opacity: 0.4;
     }
 
-    /* 黑胶播放进度条 */
+    /* 黑胶播放进度条与音量微调 */
     .progress-row {
       display: flex;
       align-items: center;
@@ -355,10 +354,10 @@
       flex-shrink: 0;
     }
 
-    .progress-range {
+    .progress-range,
+    .volume-range {
       -webkit-appearance: none;
       appearance: none;
-      flex: 1;
       height: 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
@@ -366,7 +365,12 @@
       cursor: pointer;
     }
 
-    .progress-range::-webkit-slider-thumb {
+    .progress-range {
+      flex: 1;
+    }
+
+    .progress-range::-webkit-slider-thumb,
+    .volume-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 11px;
@@ -377,7 +381,8 @@
       cursor: pointer;
     }
 
-    .progress-range::-moz-range-thumb {
+    .progress-range::-moz-range-thumb,
+    .volume-range::-moz-range-thumb {
       width: 11px;
       height: 11px;
       border: none;
@@ -386,7 +391,45 @@
       cursor: pointer;
     }
 
-    /* 黑胶播放器控制列：选歌、切歌、随机、单曲循环 */
+    .volume-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding-top: 2px;
+    }
+
+    .mute-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-sub);
+      padding: 3px 7px;
+      font-size: 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .mute-btn.muted {
+      color: var(--danger);
+      border-color: rgba(255, 123, 156, 0.4);
+    }
+
+    .volume-range {
+      flex: 1;
+    }
+
+    .volume-pct {
+      font-size: 10px;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+      text-align: right;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 黑胶播放器控制列 */
     .player-controls {
       display: flex;
       align-items: center;
@@ -497,7 +540,7 @@
       border-color: var(--accent);
     }
 
-    /* 回应气泡区 */
+    /* 回应气泡区 + 收藏最爱 */
     .chat-box {
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.055);
@@ -507,7 +550,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       margin-bottom: 12px;
     }
 
@@ -516,10 +559,43 @@
       border-color: var(--accent);
     }
 
+    .chat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .chat-tag {
       font-size: 12px;
       color: var(--accent);
       font-weight: 600;
+    }
+
+    .chat-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .fav-quote-btn,
+    .fav-drawer-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .fav-quote-btn.saved {
+      color: var(--star);
+      border-color: rgba(255, 209, 102, 0.45);
+      background: rgba(255, 209, 102, 0.14);
     }
 
     .chat-text {
@@ -528,6 +604,49 @@
       color: var(--text-main);
       white-space: pre-wrap;
       word-break: break-word;
+    }
+
+    .fav-panel {
+      display: none;
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.12);
+      flex-direction: column;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .fav-panel.show {
+      display: flex;
+    }
+
+    .fav-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(20, 16, 34, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .fav-item-text {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .fav-item-del {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 11px;
+      white-space: nowrap;
+      cursor: pointer;
     }
 
     .song-link-btn {
@@ -788,7 +907,6 @@
       font-weight: 600;
     }
 
-    /* 关键词搜寻列 */
     .search-row {
       position: relative;
       display: flex;
@@ -962,6 +1080,79 @@
       word-break: break-word;
       white-space: pre-wrap;
       margin-bottom: 8px;
+    }
+
+    /* 纸条行内编辑区 */
+    .note-edit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .note-edit-cat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .note-edit-cat-chip {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-sub);
+      padding: 2px 8px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .note-edit-cat-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .note-edit-textarea {
+      width: 100%;
+      min-height: 64px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: rgba(15, 11, 26, 0.85);
+      color: var(--text-main);
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .note-edit-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .note-edit-save,
+    .note-edit-cancel {
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .note-edit-save {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #191528;
+    }
+
+    .note-edit-cancel {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
     }
 
     .note-item-meta {
@@ -1546,7 +1737,7 @@
                 <span></span><span></span><span></span><span></span><span></span>
               </div>
             </div>
-            <div class="audio-hint-text" id="audioHintText">点黑胶播/停 · 拖动下方进度条可快进</div>
+            <div class="audio-hint-text" id="audioHintText">点黑胶播/停 · 音量与装置输出同步联动</div>
           </div>
         </div>
 
@@ -1555,6 +1746,13 @@
           <span class="time-label" id="currentTimeText">00:00</span>
           <input class="progress-range" id="progressSlider" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" />
           <span class="time-label" id="durationTimeText">00:00</span>
+        </div>
+
+        <!-- 黑胶音量微调（与装置/手机静音与输出增益联动） -->
+        <div class="volume-row">
+          <button class="mute-btn" id="muteBtn" type="button" title="静音 / 取消静音">🔊</button>
+          <input class="volume-range" id="volumeSlider" type="range" min="0" max="100" step="1" value="45" aria-label="音量微调" />
+          <span class="volume-pct" id="volumePctText">45%</span>
         </div>
 
         <div class="player-controls">
@@ -1574,11 +1772,18 @@
       <div class="mood-grid" id="moodGrid"></div>
 
       <div class="chat-box" id="chatBox">
-        <div class="chat-tag" id="chatTag">悄悄话信箱</div>
+        <div class="chat-top">
+          <div class="chat-tag" id="chatTag">悄悄话信箱</div>
+          <div class="chat-actions">
+            <button class="fav-quote-btn" id="favQuoteBtn" type="button" title="收藏当前祝福语">☆ 收藏</button>
+            <button class="fav-drawer-btn" id="toggleFavPanelBtn" type="button">⭐ 最爱（<span id="favCountText">0</span>）</button>
+          </div>
+        </div>
         <div class="chat-text" id="chatText">挑一个按钮点点看吧，今天也辛苦啦。</div>
         <a class="song-link-btn" id="songLinkBtn" href="#" target="_blank" rel="noopener noreferrer">
           前往听歌 ↗
         </a>
+        <div class="fav-panel" id="favPanel"></div>
       </div>
 
       <div class="note-box">
@@ -1690,35 +1895,21 @@
   </div>
 
   <script>
-    // ====== 1. 在这里修改你的客制化文案、黑胶歌单、生日、纪念日与分类 ======
     const CONFIG = {
       stationTitle: "专属叙叙的暖心小卡片",
       companionName: "月月",
       startDate: "2026-11-10",
-
-      // 当 mp3 找不到或尚未准备好时，是否启用内建柔和音色当备援（true = 有柔和旋律，false = 只播真实音档）
       enableSynthFallback: true,
 
-      // 黑胶自选歌单：可在阵列里新增多首音档（src 填仓库音档路径或外部音档直连网址）
       playlist: [
-        {
-          title: "慢慢喜欢你",
-          artist: "bgm.mp3",
-          src: "bgm.mp3"
-        },
-        {
-          title: "慢慢",
-          artist: "bgm2.mp3",
-          src: "bgm2.mp3"
-        }
+        { title: "慢慢喜欢你", artist: "bgm.mp3", src: "bgm.mp3" },
+        { title: "慢慢", artist: "bgm2.mp3", src: "bgm2.mp3" }
       ],
 
-      // 知叙的生日：05-28
       birthday: "05-28",
       birthdayTag: "🎂 生日快乐",
       birthdayMessage: "叙叙生日快乐呀！愿往后的每一天都能被喜欢的事情与温柔包围，记得好好吃饭、早点休息，姐姐们永远爱你哒❤️",
 
-      // 预设特别纪念日清单：date 支援 "MM-DD"（每年提醒）或 "YYYY-MM-DD"（指定日期）
       anniversaries: [
         {
           date: "11-10",
@@ -1729,7 +1920,6 @@
         }
       ],
 
-      // 每满 100 天自动提醒规则（100、200、300、400……都会自动触发）
       everyHundredDays: {
         enabled: true,
         badge: "💯 陪伴{days}天",
@@ -1737,15 +1927,10 @@
         message: "今天是我们一起走过的第 {days} 天（第 {hundreds} 个百天）啦！谢谢知叙哥哥这阵子的歌声与陪伴，下一个一百天也要继续开心顺心🫶月月会一直在你身边哒"
       },
 
-      // 如果某几个特定百天想用专属文案，可写在这里覆盖上面的通用模板
       specialMilestones: [],
-
-      // 小纸条可选分类标签
       noteCategories: ["🎵 想唱的歌", "💭 碎碎念", "📌 待办", "✨ 灵感", "❤️ 小心情"],
-
       bgmVolume: 0.45,
 
-      // 状态按钮对应不同氛围主题（label = 按钮文字, theme = 主题色, icon = 黑胶中心图标, hint = 氛围小提示）
       statuses: [
         {
           label: "准备营业中",
@@ -1781,7 +1966,6 @@
         }
       ],
 
-      // 状态按钮随机祝福语：每个按钮放多句 replies，点击时会随机抽一句
       moods: [
         {
           label: "🎙️ 准备开播啦",
@@ -1851,71 +2035,35 @@
       ],
 
       songs: [
-        { title: "《动物世界》", url: "" },
-        { title: "《情书》", url: "" },
-        { title: "《演员》", url: "" },
-        { title: "《其实》", url: "" },
-        { title: "《认真的雪》", url: "" },
-        { title: "《刚刚好》", url: "" },
-        { title: "《我好像在哪里见过你》", url: "" },
-        { title: "《绅士》", url: "" },
-        { title: "《像风一样》", url: "" },
-        { title: "《怪咖》", url: "" },
-        { title: "《陪你去流浪》", url: "" },
-        { title: "《丑八怪》", url: "" },
-        { title: "《天后》", url: "" },
-        { title: "《哑巴》", url: "" },
-        { title: "《木偶人》", url: "" },
-        { title: "《笑场》", url: "" },
-        { title: "《AI》", url: "" },
-        { title: "《慢半拍》", url: "" },
-        { title: "《十年》", url: "" },
-        { title: "《好久不见》", url: "" },
-        { title: "《孤独患者》", url: "" },
-        { title: "《我们俩》", url: "" },
-        { title: "《水星记》", url: "" },
-        { title: "《爸爸妈妈》", url: "" },
-        { title: "《不遗憾》", url: "" },
-        { title: "《戒烟》", url: "" },
-        { title: "《年少有为》", url: "" },
-        { title: "《我只能离开》", url: "" },
-        { title: "《夏夜最后的烟火》", url: "" },
-        { title: "《瞬》", url: "" },
-        { title: "《于是》", url: "" },
-        { title: "《如果呢》", url: "" },
-        { title: "《嘉宾》", url: "" },
-        { title: "《无名的人》", url: "" },
-        { title: "《给我的快乐》", url: "" },
-        { title: "《那些年》", url: "" },
-        { title: "《同桌的你》", url: "" },
-        { title: "《我爱你不问归期》", url: "" },
-        { title: "《带你去旅行》", url: "" },
-        { title: "《哪里都是你》", url: "" },
-        { title: "《在你的身边》", url: "" },
-        { title: "《请先说你好》", url: "" },
-        { title: "《只是太爱你》", url: "" },
-        { title: "《迷途的孤岛》", url: "" },
-        { title: "《指纹》", url: "" },
-        { title: "《满目星河皆是你》", url: "" },
-        { title: "《雨》", url: "" },
-        { title: "《寂寞的季节》", url: "" },
-        { title: "《你从未离去》", url: "" },
-        { title: "《时间都去哪了》", url: "" },
-        { title: "《南山南》", url: "" },
-        { title: "《安和桥》", url: "" },
-        { title: "《来不及爱你》", url: "" },
-        { title: "《成都》", url: "" },
-        { title: "《慢慢喜欢你》", url: "" },
-        { title: "《风月吻眉梢》", url: "" }
+        { title: "《动物世界》", url: "" }, { title: "《情书》", url: "" }, { title: "《演员》", url: "" },
+        { title: "《其实》", url: "" }, { title: "《认真的雪》", url: "" }, { title: "《刚刚好》", url: "" },
+        { title: "《我好像在哪里见过你》", url: "" }, { title: "《绅士》", url: "" }, { title: "《像风一样》", url: "" },
+        { title: "《怪咖》", url: "" }, { title: "《陪你去流浪》", url: "" }, { title: "《丑八怪》", url: "" },
+        { title: "《天后》", url: "" }, { title: "《哑巴》", url: "" }, { title: "《木偶人》", url: "" },
+        { title: "《笑场》", url: "" }, { title: "《AI》", url: "" }, { title: "《慢半拍》", url: "" },
+        { title: "《十年》", url: "" }, { title: "《好久不见》", url: "" }, { title: "《孤独患者》", url: "" },
+        { title: "《我们俩》", url: "" }, { title: "《水星记》", url: "" }, { title: "《爸爸妈妈》", url: "" },
+        { title: "《不遗憾》", url: "" }, { title: "《戒烟》", url: "" }, { title: "《年少有为》", url: "" },
+        { title: "《我只能离开》", url: "" }, { title: "《夏夜最后的烟火》", url: "" }, { title: "《瞬》", url: "" },
+        { title: "《于是》", url: "" }, { title: "《如果呢》", url: "" }, { title: "《嘉宾》", url: "" },
+        { title: "《无名的人》", url: "" }, { title: "《给我的快乐》", url: "" }, { title: "《那些年》", url: "" },
+        { title: "《同桌的你》", url: "" }, { title: "《我爱你不问归期》", url: "" }, { title: "《带你去旅行》", url: "" },
+        { title: "《哪里都是你》", url: "" }, { title: "《在你的身边》", url: "" }, { title: "《请先说你好》", url: "" },
+        { title: "《只是太爱你》", url: "" }, { title: "《迷途的孤岛》", url: "" }, { title: "《指纹》", url: "" },
+        { title: "《满目星河皆是你》", url: "" }, { title: "《雨》", url: "" }, { title: "《寂寞的季节》", url: "" },
+        { title: "《你从未离去》", url: "" }, { title: "《时间都去哪了》", url: "" }, { title: "《南山南》", url: "" },
+        { title: "《安和桥》", url: "" }, { title: "《来不及爱你》", url: "" }, { title: "《成都》", url: "" },
+        { title: "《慢慢喜欢你》", url: "" }, { title: "《风月吻眉梢》", url: "" }
       ],
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    // ====== 2. 黑胶歌单与进度条、氛围主题、倒数提醒、跳窗内烟火、纪念日与纸条管理 ======
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
     const STATUS_THEME_KEY = "midnight_radio_status_index_v1";
+    const FAV_QUOTES_KEY = "midnight_radio_favorite_quotes_v1";
+    const VOLUME_PREF_KEY = "midnight_radio_volume_pref_v1";
 
     const categories = (Array.isArray(CONFIG.noteCategories) && CONFIG.noteCategories.length > 0)
       ? CONFIG.noteCategories
@@ -1929,6 +2077,9 @@
     let isPlayingState = false;
     let usingSynthFallback = false;
     let isSeekingProgress = false;
+    let volumeLevel = typeof CONFIG.bgmVolume === "number" ? CONFIG.bgmVolume : 0.45;
+    let isMuted = false;
+
     let vinylClicks = 0;
     let vinylTimer = null;
     let lastSongIndex = -1;
@@ -1947,8 +2098,13 @@
     let searchKeyword = "";
     let isSelectMode = false;
     let selectedNoteIds = new Set();
+    let editingNoteId = null;
+    let editingDraftText = "";
+    let editingDraftCategory = categories[0];
     let notes = [];
     let customAnnivs = [];
+    let favoriteQuotes = [];
+    let isFavPanelOpen = false;
 
     const widget = document.getElementById("widget");
     const mainView = document.getElementById("mainView");
@@ -1996,6 +2152,9 @@
     const currentTimeText = document.getElementById("currentTimeText");
     const durationTimeText = document.getElementById("durationTimeText");
     const progressSlider = document.getElementById("progressSlider");
+    const muteBtn = document.getElementById("muteBtn");
+    const volumeSlider = document.getElementById("volumeSlider");
+    const volumePctText = document.getElementById("volumePctText");
     const openSongPickerBtn = document.getElementById("openSongPickerBtn");
     const prevSongBtn = document.getElementById("prevSongBtn");
     const nextSongBtn = document.getElementById("nextSongBtn");
@@ -2005,6 +2164,10 @@
     const chatBox = document.getElementById("chatBox");
     const chatTag = document.getElementById("chatTag");
     const chatText = document.getElementById("chatText");
+    const favQuoteBtn = document.getElementById("favQuoteBtn");
+    const toggleFavPanelBtn = document.getElementById("toggleFavPanelBtn");
+    const favCountText = document.getElementById("favCountText");
+    const favPanel = document.getElementById("favPanel");
     const songLinkBtn = document.getElementById("songLinkBtn");
 
     const tagPicker = document.getElementById("tagPicker");
@@ -2030,8 +2193,221 @@
     const annivFeedback = document.getElementById("annivFeedback");
     const annivListEl = document.getElementById("annivList");
 
-    bgm.volume = CONFIG.bgmVolume;
-    bgm.loop = false;
+    let audioCtx = null;
+    let masterGainNode = null;
+    let synthTimer = null;
+    let synthStep = 0;
+    const CALM_NOTES = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+
+    // ====== 音量微调与装置输出/静音联动 ======
+    function getEffectiveVolume() {
+      if (isMuted || bgm.muted) return 0;
+      return Math.max(0, Math.min(1, volumeLevel));
+    }
+
+    function paintVolumeFill(pct) {
+      const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+      volumeSlider.style.background = `linear-gradient(90deg, var(--accent) ${clamped}%, rgba(255, 255, 255, 0.14) ${clamped}%)`;
+    }
+
+    function syncAudioOutputGain() {
+      const eff = getEffectiveVolume();
+      bgm.volume = eff;
+      bgm.muted = isMuted || eff === 0;
+      if (masterGainNode && audioCtx) {
+        try {
+          masterGainNode.gain.setTargetAtTime(eff, audioCtx.currentTime, 0.02);
+        } catch (_) {}
+      }
+    }
+
+    function syncVolumeUI() {
+      const pct = Math.round(volumeLevel * 100);
+      volumeSlider.value = String(pct);
+      paintVolumeFill(pct);
+
+      if (isMuted || pct === 0) {
+        muteBtn.textContent = "🔇";
+        muteBtn.classList.add("muted");
+        volumePctText.textContent = "静音";
+      } else {
+        muteBtn.textContent = pct < 45 ? "🔉" : "🔊";
+        muteBtn.classList.remove("muted");
+        volumePctText.textContent = `${pct}%`;
+      }
+      syncAudioOutputGain();
+    }
+
+    function loadSavedVolume() {
+      try {
+        const raw = localStorage.getItem(VOLUME_PREF_KEY);
+        if (raw !== null) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.volume === "number" && Number.isFinite(parsed.volume)) {
+            volumeLevel = Math.max(0, Math.min(1, parsed.volume));
+          }
+          if (typeof parsed.muted === "boolean") {
+            isMuted = parsed.muted;
+          }
+        }
+      } catch (_) {}
+      syncVolumeUI();
+    }
+
+    function saveVolumePref() {
+      try {
+        localStorage.setItem(VOLUME_PREF_KEY, JSON.stringify({ volume: volumeLevel, muted: isMuted }));
+      } catch (_) {}
+    }
+
+    volumeSlider.addEventListener("input", () => {
+      const pct = Number(volumeSlider.value) || 0;
+      volumeLevel = pct / 100;
+      if (pct > 0 && isMuted) {
+        isMuted = false;
+      }
+      syncVolumeUI();
+      saveVolumePref();
+    });
+
+    muteBtn.addEventListener("click", () => {
+      if (!isMuted && volumeLevel === 0) {
+        volumeLevel = 0.45;
+        isMuted = false;
+      } else {
+        isMuted = !isMuted;
+      }
+      syncVolumeUI();
+      saveVolumePref();
+    });
+
+    // 同步装置或浏览器端的音量/静音变动
+    bgm.addEventListener("volumechange", () => {
+      if (Math.abs(bgm.volume - getEffectiveVolume()) > 0.02) {
+        volumeLevel = bgm.volume;
+      }
+      if (bgm.muted !== isMuted) {
+        isMuted = bgm.muted;
+      }
+      const pct = Math.round(volumeLevel * 100);
+      volumeSlider.value = String(pct);
+      paintVolumeFill(pct);
+      if (isMuted || pct === 0) {
+        muteBtn.textContent = "🔇";
+        muteBtn.classList.add("muted");
+        volumePctText.textContent = "静音";
+      } else {
+        muteBtn.textContent = pct < 45 ? "🔉" : "🔊";
+        muteBtn.classList.remove("muted");
+        volumePctText.textContent = `${pct}%`;
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && audioCtx && audioCtx.state === "suspended" && isPlayingState) {
+        audioCtx.resume().catch(() => {});
+      }
+      syncAudioOutputGain();
+    });
+
+    // ====== 祝福语「收藏最爱」 ======
+    function loadFavoriteQuotes() {
+      try {
+        const raw = localStorage.getItem(FAV_QUOTES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            favoriteQuotes = parsed.filter((q) => q && typeof q.text === "string" && q.text.trim());
+          }
+        }
+      } catch (_) {}
+      refreshFavoriteUI();
+    }
+
+    function saveFavoriteQuotes() {
+      try {
+        localStorage.setItem(FAV_QUOTES_KEY, JSON.stringify(favoriteQuotes));
+      } catch (_) {}
+      refreshFavoriteUI();
+    }
+
+    function isCurrentQuoteFavorited() {
+      const curText = (chatText.textContent || "").trim();
+      if (!curText) return false;
+      return favoriteQuotes.some((q) => q.text === curText);
+    }
+
+    function refreshFavoriteUI() {
+      favCountText.textContent = String(favoriteQuotes.length);
+      const saved = isCurrentQuoteFavorited();
+      favQuoteBtn.classList.toggle("saved", saved);
+      favQuoteBtn.textContent = saved ? "★ 已收藏" : "☆ 收藏";
+
+      favPanel.innerHTML = "";
+      if (favoriteQuotes.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.fontSize = "11px";
+        empty.style.color = "var(--text-sub)";
+        empty.style.textAlign = "center";
+        empty.style.padding = "6px";
+        empty.textContent = "还没有收藏的祝福语，点「☆ 收藏」就能存下来～";
+        favPanel.appendChild(empty);
+        return;
+      }
+
+      favoriteQuotes.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "fav-item";
+
+        const txt = document.createElement("div");
+        txt.className = "fav-item-text";
+        txt.textContent = item.tag ? `【${item.tag}】${item.text}` : item.text;
+        txt.style.cursor = "pointer";
+        txt.title = "点一下显示在上方信箱";
+        txt.addEventListener("click", () => {
+          setChatMessage(item.tag || "收藏最爱", item.text, false, "");
+        });
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "fav-item-del";
+        del.textContent = "移除";
+        del.addEventListener("click", () => {
+          favoriteQuotes = favoriteQuotes.filter((q) => q.id !== item.id);
+          saveFavoriteQuotes();
+        });
+
+        row.appendChild(txt);
+        row.appendChild(del);
+        favPanel.appendChild(row);
+      });
+    }
+
+    favQuoteBtn.addEventListener("click", () => {
+      const curText = (chatText.textContent || "").trim();
+      const curTag = (chatTag.textContent || "悄悄话信箱").trim();
+      if (!curText) return;
+
+      const idx = favoriteQuotes.findIndex((q) => q.text === curText);
+      if (idx >= 0) {
+        favoriteQuotes.splice(idx, 1);
+      } else {
+        favoriteQuotes.unshift({
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          tag: curTag,
+          text: curText
+        });
+      }
+      saveFavoriteQuotes();
+    });
+
+    toggleFavPanelBtn.addEventListener("click", () => {
+      isFavPanelOpen = !isFavPanelOpen;
+      favPanel.classList.toggle("show", isFavPanelOpen);
+      if (isFavPanelOpen) {
+        refreshFavoriteUI();
+      }
+    });
 
     // ====== 状态按钮氛围主题切换 ======
     function applyStatusAtmosphere(idx, announceInChat = false) {
@@ -2131,34 +2507,47 @@
     bgm.addEventListener("loadedmetadata", updateProgressFromAudio);
     bgm.addEventListener("timeupdate", updateProgressFromAudio);
 
-    // ====== 备援柔和音色（Web Audio API）：当 MP3 缺失或载入失败时可正常发声 ======
-    let audioCtx = null;
-    let synthTimer = null;
-    let synthStep = 0;
-    const CALM_NOTES = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+    // ====== 备援柔和音色（经由 masterGainNode 跟随音量滑桿/静音联动） ======
+    function ensureAudioGainGraph() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) {
+          audioCtx = new Ctx();
+          masterGainNode = audioCtx.createGain();
+          masterGainNode.connect(audioCtx.destination);
+        }
+        if (masterGainNode) {
+          masterGainNode.gain.setValueAtTime(getEffectiveVolume(), audioCtx.currentTime);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
 
     function playCalmTone(freq) {
       if (!CONFIG.enableSynthFallback) return;
       try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const ctx = ensureAudioGainGraph();
+        if (!ctx || !masterGainNode) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const noteGain = ctx.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(freq, now);
 
-        const peak = Math.max(0.008, (CONFIG.bgmVolume || 0.45) * 0.08);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+        const eff = getEffectiveVolume();
+        const peak = eff <= 0 ? 0.00001 : Math.max(0.006, eff * 0.16);
+        noteGain.gain.setValueAtTime(0.00001, now);
+        noteGain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
+        noteGain.gain.exponentialRampToValueAtTime(0.00001, now + 0.85);
 
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        osc.connect(noteGain);
+        noteGain.connect(masterGainNode);
         osc.start(now);
         osc.stop(now + 0.9);
       } catch (_) {}
@@ -2178,7 +2567,7 @@
       stopSynthLoop();
       if (!CONFIG.enableSynthFallback) return;
       usingSynthFallback = true;
-      audioHintText.textContent = "目前使用柔和内建音色（放好 mp3 后自动切回音档）";
+      audioHintText.textContent = "柔和内建音色播放中 · 音量与静音同步联动";
       playCalmTone(CALM_NOTES[synthStep % CALM_NOTES.length]);
       updateSynthProgress();
       synthStep += 1;
@@ -2202,7 +2591,6 @@
       }
     }
 
-    // ====== 黑胶歌单与互斥播放控制 ======
     function getCurrentTrack() {
       return playlist[currentTrackIndex] || playlist[0];
     }
@@ -2243,6 +2631,7 @@
 
     function startPlayback() {
       stopSynthLoop();
+      syncAudioOutputGain();
       syncPlaybackUI(true);
 
       const p = bgm.play();
@@ -2285,6 +2674,7 @@
       const track = getCurrentTrack();
       resetProgressUI();
       bgm.src = track.src;
+      syncAudioOutputGain();
       bgm.load();
       updateNowPlayingLabel();
       if (autoPlay) {
@@ -2387,18 +2777,14 @@
     shuffleToggleBtn.addEventListener("click", () => {
       if (isSingleRepeat) return;
       isShuffle = !isShuffle;
-      if (isShuffle) {
-        isSingleRepeat = false;
-      }
+      if (isShuffle) isSingleRepeat = false;
       syncModeButtonsUI();
     });
 
     repeatToggleBtn.addEventListener("click", () => {
       if (isShuffle) return;
       isSingleRepeat = !isSingleRepeat;
-      if (isSingleRepeat) {
-        isShuffle = false;
-      }
+      if (isSingleRepeat) isShuffle = false;
       syncModeButtonsUI();
     });
 
@@ -2406,7 +2792,7 @@
       playNextTrack(true);
     });
 
-    // ====== 跳窗内部烟火系统（直接绘制在 .celebration-modal 框框里面） ======
+    // ====== 跳窗内部烟火系统 ======
     let fwParticles = [];
     let fwRockets = [];
     let fwAnimId = null;
@@ -2435,8 +2821,7 @@
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
         const speed = 1.2 + Math.random() * 2.9;
         fwParticles.push({
-          x,
-          y,
+          x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           alpha: 1,
@@ -2522,10 +2907,7 @@
         if (fwBurstTimer !== null) launchRocket();
       }, 280);
 
-      fwBurstTimer = setInterval(() => {
-        launchRocket();
-      }, 560);
-
+      fwBurstTimer = setInterval(() => launchRocket(), 560);
       fwStopTimer = setTimeout(() => {
         clearInterval(fwBurstTimer);
         fwBurstTimer = null;
@@ -2541,9 +2923,7 @@
       celebrationTitle.textContent = title || "暖心纪念日跳窗";
       celebrationBody.textContent = message || "";
       celebrationBackdrop.classList.add("show");
-      requestAnimationFrame(() => {
-        startFireworks(fireworksMs);
-      });
+      requestAnimationFrame(() => startFireworks(fireworksMs));
       spawnSparkles();
     }
 
@@ -2565,15 +2945,11 @@
 
     closeCelebrationBtn.addEventListener("click", closeCelebrationModal);
     celebrationBackdrop.addEventListener("click", (e) => {
-      if (e.target === celebrationBackdrop) {
-        closeCelebrationModal();
-      }
+      if (e.target === celebrationBackdrop) closeCelebrationModal();
     });
 
     window.addEventListener("resize", () => {
-      if (fireworksCanvas.classList.contains("active")) {
-        resizeFireworksCanvas();
-      }
+      if (fireworksCanvas.classList.contains("active")) resizeFireworksCanvas();
     });
 
     function formatMilestoneText(template, days) {
@@ -2637,17 +3013,12 @@
       if (!ruleStr || typeof ruleStr !== "string") return false;
       const trimmed = ruleStr.trim();
       const mmdd = /^(\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
-      if (mmdd) {
-        return Number(mmdd[1]) === month && Number(mmdd[2]) === day;
-      }
+      if (mmdd) return Number(mmdd[1]) === month && Number(mmdd[2]) === day;
       const ymd = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(trimmed);
-      if (ymd) {
-        return Number(ymd[1]) === year && Number(ymd[2]) === month && Number(ymd[3]) === day;
-      }
+      if (ymd) return Number(ymd[1]) === year && Number(ymd[2]) === month && Number(ymd[3]) === day;
       return false;
     }
 
-    // 计算某条日期规则距离今天还有几天（今天 = 0，已过期的指定年份日期回传 null）
     function getDaysUntilRule(ruleStr, baseDate = new Date()) {
       if (!ruleStr || typeof ruleStr !== "string") return null;
       const trimmed = ruleStr.trim();
@@ -2666,27 +3037,18 @@
         const m = Number(mmdd[1]);
         const d = Number(mmdd[2]);
         let target = new Date(todayLocal.getFullYear(), m - 1, d);
-        if (target < todayLocal) {
-          target = new Date(todayLocal.getFullYear() + 1, m - 1, d);
-        }
+        if (target < todayLocal) target = new Date(todayLocal.getFullYear() + 1, m - 1, d);
         return Math.round((target - todayLocal) / msPerDay);
       }
 
       return null;
     }
 
-    // 汇整所有未来纪念日／生日／百天里程碑，找出最近的一个
     function getUpcomingEvents(now = new Date()) {
       const events = [];
 
       const bdayDays = getDaysUntilRule(CONFIG.birthday, now);
-      if (bdayDays !== null) {
-        events.push({
-          title: "叙叙生日",
-          daysLeft: bdayDays,
-          icon: "🎂"
-        });
-      }
+      if (bdayDays !== null) events.push({ title: "叙叙生日", daysLeft: bdayDays, icon: "🎂" });
 
       if (Array.isArray(CONFIG.anniversaries)) {
         CONFIG.anniversaries.forEach((a) => {
@@ -2704,13 +3066,7 @@
 
       customAnnivs.forEach((a) => {
         const d = getDaysUntilRule(a.date, now);
-        if (d !== null) {
-          events.push({
-            title: a.title,
-            daysLeft: d,
-            icon: "📅"
-          });
-        }
+        if (d !== null) events.push({ title: a.title, daysLeft: d, icon: "📅" });
       });
 
       const companionDays = getCompanionDays();
@@ -2718,12 +3074,7 @@
         const nextHundred = companionDays > 0 && companionDays % 100 === 0
           ? companionDays
           : (Math.floor(companionDays / 100) + 1) * 100;
-        const remainHundred = nextHundred - companionDays;
-        events.push({
-          title: `陪伴${nextHundred}天`,
-          daysLeft: remainHundred,
-          icon: "💯"
-        });
+        events.push({ title: `陪伴${nextHundred}天`, daysLeft: nextHundred - companionDays, icon: "💯" });
       }
 
       events.sort((a, b) => a.daysLeft - b.daysLeft);
@@ -2739,16 +3090,13 @@
       }
 
       const nearest = upcoming[0];
-      if (nearest.daysLeft === 0) {
-        nextCountdownBadge.textContent = `🎉 今天是${nearest.title}`;
-      } else {
-        nextCountdownBadge.textContent = `⏳ 距${nearest.title} ${nearest.daysLeft} 天`;
-      }
+      nextCountdownBadge.textContent = nearest.daysLeft === 0
+        ? `🎉 今天是${nearest.title}`
+        : `⏳ 距${nearest.title} ${nearest.daysLeft} 天`;
 
-      const topLines = upcoming.slice(0, 2).map((ev) => {
-        if (ev.daysLeft === 0) return `${ev.icon} 今天就是「${ev.title}」啦！`;
-        return `${ev.icon} 距离「${ev.title}」还有 ${ev.daysLeft} 天`;
-      });
+      const topLines = upcoming.slice(0, 2).map((ev) => (
+        ev.daysLeft === 0 ? `${ev.icon} 今天就是「${ev.title}」啦！` : `${ev.icon} 距离「${ev.title}」还有 ${ev.daysLeft} 天`
+      ));
       annivCountdownBanner.textContent = topLines.join(" ｜ ");
     }
 
@@ -2757,18 +3105,14 @@
     function setChatMessage(tag, text, isSpecial = false, songUrl = "") {
       chatTag.textContent = tag;
       chatText.textContent = text;
-      if (isSpecial) {
-        chatBox.classList.add("special-mode");
-      } else {
-        chatBox.classList.remove("special-mode");
-      }
+      if (isSpecial) chatBox.classList.add("special-mode");
+      else chatBox.classList.remove("special-mode");
       setSongLink(songUrl);
+      refreshFavoriteUI();
     }
 
     function saveCustomAnnivs() {
-      try {
-        localStorage.setItem(CUSTOM_ANNIV_KEY, JSON.stringify(customAnnivs));
-      } catch (_) {}
+      try { localStorage.setItem(CUSTOM_ANNIV_KEY, JSON.stringify(customAnnivs)); } catch (_) {}
       mainAnnivCount.textContent = String(customAnnivs.length);
     }
 
@@ -2788,9 +3132,7 @@
     function showAnnivFeedback(msg) {
       annivFeedback.textContent = msg;
       clearTimeout(annivFeedbackTimer);
-      annivFeedbackTimer = setTimeout(() => {
-        annivFeedback.textContent = "";
-      }, 2200);
+      annivFeedbackTimer = setTimeout(() => { annivFeedback.textContent = ""; }, 2200);
     }
 
     function addCustomAnniversary() {
@@ -2798,14 +3140,8 @@
       const parsedDate = normalizeMonthDay(annivDateInput.value);
       const customMsg = annivMsgInput.value.trim();
 
-      if (!title) {
-        showAnnivFeedback("请先填写纪念日名称～");
-        return;
-      }
-      if (!parsedDate) {
-        showAnnivFeedback("日期格式请填 月-日，例如 08-15");
-        return;
-      }
+      if (!title) { showAnnivFeedback("请先填写纪念日名称～"); return; }
+      if (!parsedDate) { showAnnivFeedback("日期格式请填 月-日，例如 08-15"); return; }
 
       const item = {
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -2826,14 +3162,8 @@
 
     function triggerAnnivPreview(item) {
       switchView("main");
-      const tag = `📅 纪念日提醒 · ${item.title}`;
-      setChatMessage(tag, item.message, true, "");
-      openCelebrationModal({
-        pill: "🎆 纪念日预览",
-        title: item.title,
-        message: item.message,
-        fireworksMs: 3600
-      });
+      setChatMessage(`📅 纪念日提醒 · ${item.title}`, item.message, true, "");
+      openCelebrationModal({ pill: "🎆 纪念日预览", title: item.title, message: item.message, fireworksMs: 3600 });
     }
 
     function renderAnnivList() {
@@ -2905,7 +3235,6 @@
 
         actions.appendChild(previewBtn);
         actions.appendChild(delBtn);
-
         card.appendChild(top);
         card.appendChild(msgEl);
         card.appendChild(actions);
@@ -2919,9 +3248,8 @@
       const month = now.getMonth() + 1;
       const day = now.getDate();
       const weekNames = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
-      const weekStr = weekNames[now.getDay()];
 
-      todayDateText.textContent = `今天 · ${year}年${month}月${day}日 ${weekStr}`;
+      todayDateText.textContent = `今天 · ${year}年${month}月${day}日 ${weekNames[now.getDay()]}`;
       updateCountdownIndicators(now);
 
       const isBirthdayToday = matchDateRule(CONFIG.birthday, year, month, day);
@@ -2933,14 +3261,11 @@
       const companionDays = getCompanionDays();
       const activeMilestone = getActiveMilestone(companionDays);
 
-      if (isBirthdayToday) {
-        birthdayBadge.textContent = CONFIG.birthdayTag || "🎂 生日快乐";
-        birthdayBadge.classList.add("show");
-      } else {
-        birthdayBadge.classList.remove("show");
-      }
+      birthdayBadge.classList.toggle("show", isBirthdayToday);
+      if (isBirthdayToday) birthdayBadge.textContent = CONFIG.birthdayTag || "🎂 生日快乐";
 
       const totalAnnivMatches = matchedPresetAnnivs.length + matchedCustomAnnivs.length;
+      anniversaryBadge.classList.toggle("show", totalAnnivMatches > 0);
       if (totalAnnivMatches > 0) {
         if (matchedCustomAnnivs.length === 1 && matchedPresetAnnivs.length === 0) {
           anniversaryBadge.textContent = `📅 ${matchedCustomAnnivs[0].title}`;
@@ -2949,17 +3274,10 @@
         } else {
           anniversaryBadge.textContent = `✨ 纪念日 (${totalAnnivMatches})`;
         }
-        anniversaryBadge.classList.add("show");
-      } else {
-        anniversaryBadge.classList.remove("show");
       }
 
-      if (activeMilestone) {
-        milestoneBadge.textContent = activeMilestone.badge;
-        milestoneBadge.classList.add("show");
-      } else {
-        milestoneBadge.classList.remove("show");
-      }
+      milestoneBadge.classList.toggle("show", Boolean(activeMilestone));
+      if (activeMilestone) milestoneBadge.textContent = activeMilestone.badge;
 
       const activeIds = [
         isBirthdayToday ? "BDAY" : "",
@@ -2972,26 +3290,16 @@
 
       if (activeIds) {
         const blocks = [];
-        if (isBirthdayToday) {
-          blocks.push(CONFIG.birthdayMessage || "祝叙叙生日快乐，天天开心！");
-        }
-        matchedPresetAnnivs.forEach((a) => {
-          blocks.push(a.message || "今天是属于我们的特别纪念日呀！");
-        });
-        matchedCustomAnnivs.forEach((a) => {
-          blocks.push(`【${a.title}】${a.message}`);
-        });
-        if (activeMilestone) {
-          blocks.push(activeMilestone.message);
-        }
+        if (isBirthdayToday) blocks.push(CONFIG.birthdayMessage || "祝叙叙生日快乐，天天开心！");
+        matchedPresetAnnivs.forEach((a) => blocks.push(a.message || "今天是属于我们的特别纪念日呀！"));
+        matchedCustomAnnivs.forEach((a) => blocks.push(`【${a.title}】${a.message}`));
+        if (activeMilestone) blocks.push(activeMilestone.message);
 
         const tagParts = [];
         if (isBirthdayToday) tagParts.push(CONFIG.birthdayTag || "🎂 生日快乐");
         if (totalAnnivMatches > 0) tagParts.push("📅 纪念日提醒");
         if (activeMilestone) tagParts.push(activeMilestone.tag);
 
-        const combinedTag = tagParts.join(" · ");
-        const combinedBody = blocks.join("\n\n");
         const modalTitle = isBirthdayToday
           ? (CONFIG.birthdayTag || "🎂 生日快乐")
           : (activeMilestone ? activeMilestone.tag : "✨ 纪念日特别提醒");
@@ -2999,17 +3307,15 @@
         latestSpecialPayload = {
           pill: `🎆 ${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}`,
           title: modalTitle,
-          message: combinedBody,
+          message: blocks.join("\n\n"),
           fireworksMs: 4000
         };
 
         if (forceReevaluate || lastSpecialSignature !== signature) {
           const isNewEvent = lastSpecialSignature !== signature;
           lastSpecialSignature = signature;
-          setChatMessage(combinedTag, combinedBody, true, "");
-          if (isNewEvent) {
-            openCelebrationModal(latestSpecialPayload);
-          }
+          setChatMessage(tagParts.join(" · "), latestSpecialPayload.message, true, "");
+          if (isNewEvent) openCelebrationModal(latestSpecialPayload);
         }
       } else {
         lastSpecialSignature = "";
@@ -3052,6 +3358,7 @@
 
     function switchView(viewName) {
       isSelectMode = false;
+      editingNoteId = null;
       selectedNoteIds.clear();
       mainView.classList.remove("active");
       historyView.classList.remove("active");
@@ -3076,9 +3383,7 @@
     function showFeedback(msg) {
       saveFeedback.textContent = msg;
       clearTimeout(feedbackTimer);
-      feedbackTimer = setTimeout(() => {
-        saveFeedback.textContent = "";
-      }, 2000);
+      feedbackTimer = setTimeout(() => { saveFeedback.textContent = ""; }, 2000);
     }
 
     function formatNow() {
@@ -3091,9 +3396,7 @@
     }
 
     function saveNotes() {
-      try {
-        localStorage.setItem(NOTE_LIST_KEY, JSON.stringify(notes));
-      } catch (_) {}
+      try { localStorage.setItem(NOTE_LIST_KEY, JSON.stringify(notes)); } catch (_) {}
       mainNoteCount.textContent = String(notes.length);
     }
 
@@ -3171,11 +3474,7 @@
         return (n.text || "").toLowerCase().includes(kw);
       });
 
-      return filtered.slice().sort((a, b) => {
-        const pinDiff = (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
-        if (pinDiff !== 0) return pinDiff;
-        return 0;
-      });
+      return filtered.slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
     }
 
     function renderFilterBar() {
@@ -3186,6 +3485,7 @@
       allBtn.textContent = `全部 (${notes.length})`;
       allBtn.addEventListener("click", () => {
         activeFilterCategory = "ALL";
+        editingNoteId = null;
         selectedNoteIds.clear();
         renderHistoryView();
       });
@@ -3199,6 +3499,7 @@
         btn.textContent = `${cat} (${count})`;
         btn.addEventListener("click", () => {
           activeFilterCategory = cat;
+          editingNoteId = null;
           selectedNoteIds.clear();
           renderHistoryView();
         });
@@ -3228,7 +3529,28 @@
     }
 
     function togglePinById(id) {
-      notes = notes.map((n) => n.id === id ? { ...n, pinned: !n.pinned } : n);
+      notes = notes.map((n) => (n.id === id ? { ...n, pinned: !n.pinned } : n));
+      saveNotes();
+      renderHistoryView();
+    }
+
+    function startInlineEdit(item) {
+      editingNoteId = item.id;
+      editingDraftText = item.text;
+      editingDraftCategory = item.category || categories[0];
+      renderHistoryView();
+    }
+
+    function saveInlineEdit(id) {
+      const trimmed = (editingDraftText || "").trim();
+      if (!trimmed) return;
+      notes = notes.map((n) => (n.id === id ? {
+        ...n,
+        text: trimmed,
+        category: editingDraftCategory || categories[0],
+        time: `${formatNow()} 已改`
+      } : n));
+      editingNoteId = null;
       saveNotes();
       renderHistoryView();
     }
@@ -3263,6 +3585,8 @@
 
       filteredList.forEach((item) => {
         const isChecked = selectedNoteIds.has(item.id);
+        const isEditing = !isSelectMode && editingNoteId === item.id;
+
         const card = document.createElement("div");
         card.className = "note-item"
           + (item.pinned ? " pinned" : "")
@@ -3275,11 +3599,8 @@
         checkbox.checked = isChecked;
 
         const toggleItemSelect = () => {
-          if (selectedNoteIds.has(item.id)) {
-            selectedNoteIds.delete(item.id);
-          } else {
-            selectedNoteIds.add(item.id);
-          }
+          if (selectedNoteIds.has(item.id)) selectedNoteIds.delete(item.id);
+          else selectedNoteIds.add(item.id);
           renderHistoryView();
         };
 
@@ -3288,9 +3609,7 @@
           toggleItemSelect();
         });
 
-        if (isSelectMode) {
-          card.addEventListener("click", toggleItemSelect);
-        }
+        if (isSelectMode) card.addEventListener("click", toggleItemSelect);
 
         const bodyDiv = document.createElement("div");
         bodyDiv.className = "note-item-body";
@@ -3320,21 +3639,85 @@
 
         topDiv.appendChild(badgeGroup);
         topDiv.appendChild(timeSpan);
-
-        const textDiv = document.createElement("div");
-        textDiv.className = "note-item-text";
-        textDiv.textContent = item.text;
-
         bodyDiv.appendChild(topDiv);
-        bodyDiv.appendChild(textDiv);
 
-        if (!isSelectMode) {
+        if (isEditing) {
+          const editBox = document.createElement("div");
+          editBox.className = "note-edit-box";
+
+          const catRow = document.createElement("div");
+          catRow.className = "note-edit-cat-row";
+          categories.forEach((cat) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "note-edit-cat-chip" + (editingDraftCategory === cat ? " active" : "");
+            chip.textContent = cat;
+            chip.addEventListener("click", (e) => {
+              e.stopPropagation();
+              editingDraftCategory = cat;
+              renderHistoryView();
+            });
+            catRow.appendChild(chip);
+          });
+
+          const ta = document.createElement("textarea");
+          ta.className = "note-edit-textarea";
+          ta.value = editingDraftText;
+          ta.addEventListener("input", (e) => {
+            editingDraftText = e.target.value;
+          });
+
+          const actRow = document.createElement("div");
+          actRow.className = "note-edit-actions";
+
+          const cancelBtn = document.createElement("button");
+          cancelBtn.type = "button";
+          cancelBtn.className = "note-edit-cancel";
+          cancelBtn.textContent = "取消";
+          cancelBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            editingNoteId = null;
+            renderHistoryView();
+          });
+
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "note-edit-save";
+          saveBtn.textContent = "存档";
+          saveBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            saveInlineEdit(item.id);
+          });
+
+          actRow.appendChild(cancelBtn);
+          actRow.appendChild(saveBtn);
+          editBox.appendChild(catRow);
+          editBox.appendChild(ta);
+          editBox.appendChild(actRow);
+          bodyDiv.appendChild(editBox);
+        } else {
+          const textDiv = document.createElement("div");
+          textDiv.className = "note-item-text";
+          textDiv.textContent = item.text;
+          bodyDiv.appendChild(textDiv);
+        }
+
+        if (!isSelectMode && !isEditing) {
           const metaDiv = document.createElement("div");
           metaDiv.className = "note-item-meta";
 
           const spacer = document.createElement("span");
           const actionsDiv = document.createElement("div");
           actionsDiv.className = "note-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "note-mini-btn";
+          editBtn.textContent = "✏️ 编辑";
+          editBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            startInlineEdit(item);
+          });
 
           const pinBtn = document.createElement("button");
           pinBtn.type = "button";
@@ -3365,6 +3748,7 @@
             renderHistoryView();
           });
 
+          actionsDiv.appendChild(editBtn);
           actionsDiv.appendChild(pinBtn);
           actionsDiv.appendChild(copyBtn);
           actionsDiv.appendChild(delBtn);
@@ -3494,10 +3878,7 @@
       spawnSparkles();
     });
 
-    soundBtn.addEventListener("click", () => {
-      togglePlayback();
-    });
-
+    soundBtn.addEventListener("click", () => togglePlayback());
     songBtn.addEventListener("click", pickRandomSong);
 
     vinyl.addEventListener("click", (e) => {
@@ -3532,6 +3913,7 @@
 
     noteSearchInput.addEventListener("input", () => {
       searchKeyword = noteSearchInput.value;
+      editingNoteId = null;
       selectedNoteIds.clear();
       renderHistoryView();
     });
@@ -3539,6 +3921,7 @@
     clearSearchBtn.addEventListener("click", () => {
       searchKeyword = "";
       noteSearchInput.value = "";
+      editingNoteId = null;
       selectedNoteIds.clear();
       renderHistoryView();
     });
@@ -3546,6 +3929,7 @@
     toggleSelectBtn.addEventListener("click", () => {
       if (notes.length === 0) return;
       isSelectMode = !isSelectMode;
+      editingNoteId = null;
       selectedNoteIds.clear();
       renderHistoryView();
     });
@@ -3565,9 +3949,7 @@
       if (selectedNoteIds.size === 0) return;
       notes = notes.filter((n) => !selectedNoteIds.has(n.id));
       selectedNoteIds.clear();
-      if (notes.length === 0) {
-        isSelectMode = false;
-      }
+      if (notes.length === 0) isSelectMode = false;
       saveNotes();
       renderHistoryView();
     });
@@ -3578,12 +3960,14 @@
       noteInput.style.height = `${Math.min(noteInput.scrollHeight, 180)}px`;
     });
 
+    loadSavedVolume();
     loadSavedStatusIndex();
     loadTrack(0, false);
     syncModeButtonsUI();
     syncPlaybackUI(false);
     renderTagPicker();
     loadNotes();
+    loadFavoriteQuotes();
     loadCustomAnnivs();
     updateDays();
     updateDateAndSpecialDays();
