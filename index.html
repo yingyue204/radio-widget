@@ -193,7 +193,6 @@
       transition: transform 0.15s, background 0.25s;
     }
 
-    /* 7天内临近倒数高亮 */
     .countdown-pill.urgent {
       background: linear-gradient(135deg, rgba(242, 166, 200, 0.28), rgba(184, 169, 255, 0.28));
       border-color: var(--accent);
@@ -1192,16 +1191,33 @@
       opacity: 0.4;
     }
 
-    /* 自订纪念日表单与列表 */
+    /* 自订纪念日表单与列表（一个一行纵向排列） */
     .anniv-countdown-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       border-radius: 14px;
       background: var(--accent-soft);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 9px 12px;
+      padding: 10px 12px;
       margin-bottom: 10px;
       font-size: 12px;
       color: var(--text-main);
-      line-height: 1.5;
+      line-height: 1.45;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    .anniv-banner-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .anniv-banner-line.urgent {
+      color: var(--accent);
+      font-weight: 700;
     }
 
     .anniv-form {
@@ -1238,7 +1254,7 @@
     }
 
     .anniv-date-input {
-      width: 124px;
+      width: 148px;
       flex-shrink: 0;
     }
 
@@ -1282,7 +1298,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 225px;
+      max-height: 215px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -1846,7 +1862,7 @@
             class="anniv-date-input"
             id="annivDateInput"
             type="text"
-            placeholder="YYYY-MM-DD 或 MM-DD"
+            placeholder="YYYY-MM-DD / MM-DD"
           />
         </div>
         <input
@@ -1856,7 +1872,7 @@
           placeholder="当天跳出的提醒话语（可留空，会自动生成周年/纪念日祝福）"
         />
         <div class="anniv-form-foot">
-          <span class="anniv-hint">填完整年份可自动计算第几周年 · 提前 7 天暖心预告</span>
+          <span class="anniv-hint">填完整年份自动算第几周年 · 提前 7 天暖心预告</span>
           <button class="anniv-add-btn" id="addAnnivBtn" type="button">添加纪念日</button>
         </div>
         <div class="anniv-feedback" id="annivFeedback"></div>
@@ -2888,7 +2904,6 @@
         .replace(/\{year\}/g, originYear ? String(originYear) : "");
     }
 
-    // 解析 "YYYY-MM-DD" 或 "MM-DD"
     function parseAnnivDateInput(raw) {
       if (!raw || typeof raw !== "string") return null;
       const trimmed = raw.trim();
@@ -2927,7 +2942,6 @@
       return null;
     }
 
-    // 判断今天是否命中该纪念日，并计算如果是完整年份，今天是第几周年（同年起始日 years=0，次年起 years>=1）
     function evaluateDateOccurrence(ruleStr, baseDate = new Date()) {
       const parsed = parseAnnivDateInput(ruleStr);
       if (!parsed) return { isToday: false, years: 0, originYear: null };
@@ -2950,7 +2964,6 @@
       return { isToday: true, years: 0, originYear: null };
     }
 
-    // 计算距离下一次该纪念日还有几天，以及下一次到来时是第几周年（若有设定起始年份）
     function getNextOccurrenceInfo(ruleStr, baseDate = new Date()) {
       const parsed = parseAnnivDateInput(ruleStr);
       if (!parsed) return null;
@@ -3076,10 +3089,14 @@
       const upcoming = getUpcomingEvents(now);
       const warnThreshold = typeof CONFIG.upcomingWarnDays === "number" ? CONFIG.upcomingWarnDays : 7;
 
+      annivCountdownBanner.innerHTML = "";
+
       if (upcoming.length === 0) {
         nextCountdownBadge.classList.remove("urgent");
         nextCountdownBadge.textContent = "📅 添加纪念日";
-        annivCountdownBanner.textContent = "📅 还没有设定即将到来的纪念日，在下方添加就能开始倒数啦～";
+        const emptyLine = document.createElement("div");
+        emptyLine.textContent = "📅 还没有设定即将到来的纪念日，在下方添加就能开始倒数啦～";
+        annivCountdownBanner.appendChild(emptyLine);
         return;
       }
 
@@ -3091,14 +3108,28 @@
         ? `🎉 今天是${nearest.displayTitle}`
         : `⏳ 距${nearest.displayTitle} ${nearest.daysLeft} 天`;
 
-      const topLines = upcoming.slice(0, 2).map((ev) => (
-        ev.daysLeft === 0
-          ? `${ev.icon} 今天就是「${ev.displayTitle}」啦！`
-          : `${ev.icon} 距离「${ev.displayTitle}」还有 ${ev.daysLeft} 天`
-      ));
-      annivCountdownBanner.textContent = topLines.join(" ｜ ");
+      // 上方横幅框框：每个纪念日独立一行，完整列出（含周年纪念日）
+      upcoming.forEach((ev) => {
+        const line = document.createElement("div");
+        const evSoon = ev.daysLeft >= 0 && ev.daysLeft <= warnThreshold;
+        line.className = "anniv-banner-line" + (evSoon ? " urgent" : "");
 
-      // 如果今天不是纪念日当天，但有「7天内即将到来的纪念日」（包含他自己添加的），每天自动在信箱暖心预告一次
+        const leftSpan = document.createElement("span");
+        leftSpan.textContent = ev.daysLeft === 0
+          ? `${ev.icon} 今天就是「${ev.displayTitle}」啦！`
+          : `${ev.icon} 距离「${ev.displayTitle}」`;
+
+        const rightSpan = document.createElement("span");
+        rightSpan.style.flexShrink = "0";
+        rightSpan.style.fontWeight = "700";
+        rightSpan.textContent = ev.daysLeft === 0 ? "就是今天" : `还有 ${ev.daysLeft} 天`;
+
+        line.appendChild(leftSpan);
+        line.appendChild(rightSpan);
+        annivCountdownBanner.appendChild(line);
+      });
+
+      // 若有 7 天内即将到来的纪念日，每天打开时自动在信箱暖心预告一次
       if (!hasTodaySpecial && isSoon) {
         const soonList = upcoming.filter((ev) => ev.daysLeft > 0 && ev.daysLeft <= warnThreshold);
         const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
