@@ -338,7 +338,7 @@
       opacity: 0.4;
     }
 
-    /* 黑胶播放进度条与音量微调 */
+    /* 黑胶播放进度条与时间 */
     .progress-row {
       display: flex;
       align-items: center;
@@ -354,10 +354,10 @@
       flex-shrink: 0;
     }
 
-    .progress-range,
-    .volume-range {
+    .progress-range {
       -webkit-appearance: none;
       appearance: none;
+      flex: 1;
       height: 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
@@ -365,12 +365,7 @@
       cursor: pointer;
     }
 
-    .progress-range {
-      flex: 1;
-    }
-
-    .progress-range::-webkit-slider-thumb,
-    .volume-range::-webkit-slider-thumb {
+    .progress-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 11px;
@@ -381,52 +376,13 @@
       cursor: pointer;
     }
 
-    .progress-range::-moz-range-thumb,
-    .volume-range::-moz-range-thumb {
+    .progress-range::-moz-range-thumb {
       width: 11px;
       height: 11px;
       border: none;
       border-radius: 50%;
       background: var(--accent);
       cursor: pointer;
-    }
-
-    .volume-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding-top: 2px;
-    }
-
-    .mute-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text-sub);
-      padding: 3px 7px;
-      font-size: 11px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .mute-btn.muted {
-      color: var(--danger);
-      border-color: rgba(255, 123, 156, 0.4);
-    }
-
-    .volume-range {
-      flex: 1;
-    }
-
-    .volume-pct {
-      font-size: 10px;
-      color: var(--text-sub);
-      font-variant-numeric: tabular-nums;
-      min-width: 44px;
-      text-align: right;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     /* 黑胶播放器控制列 */
@@ -1737,7 +1693,7 @@
                 <span></span><span></span><span></span><span></span><span></span>
               </div>
             </div>
-            <div class="audio-hint-text" id="audioHintText">点黑胶播/停 · 音量与装置输出同步联动</div>
+            <div class="audio-hint-text" id="audioHintText">点黑胶播/停 · 拖动下方进度条可快进</div>
           </div>
         </div>
 
@@ -1746,13 +1702,6 @@
           <span class="time-label" id="currentTimeText">00:00</span>
           <input class="progress-range" id="progressSlider" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" />
           <span class="time-label" id="durationTimeText">00:00</span>
-        </div>
-
-        <!-- 黑胶音量微调（与装置/手机静音与输出增益联动） -->
-        <div class="volume-row">
-          <button class="mute-btn" id="muteBtn" type="button" title="静音 / 取消静音">🔊</button>
-          <input class="volume-range" id="volumeSlider" type="range" min="0" max="100" step="1" value="45" aria-label="音量微调" />
-          <span class="volume-pct" id="volumePctText">45%</span>
         </div>
 
         <div class="player-controls">
@@ -1900,6 +1849,7 @@
       companionName: "月月",
       startDate: "2026-11-10",
       enableSynthFallback: true,
+      loadTimeoutMs: 4000,
 
       playlist: [
         { title: "慢慢喜欢你", artist: "bgm.mp3", src: "bgm.mp3" },
@@ -2063,7 +2013,6 @@
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
     const STATUS_THEME_KEY = "midnight_radio_status_index_v1";
     const FAV_QUOTES_KEY = "midnight_radio_favorite_quotes_v1";
-    const VOLUME_PREF_KEY = "midnight_radio_volume_pref_v1";
 
     const categories = (Array.isArray(CONFIG.noteCategories) && CONFIG.noteCategories.length > 0)
       ? CONFIG.noteCategories
@@ -2077,8 +2026,9 @@
     let isPlayingState = false;
     let usingSynthFallback = false;
     let isSeekingProgress = false;
-    let volumeLevel = typeof CONFIG.bgmVolume === "number" ? CONFIG.bgmVolume : 0.45;
-    let isMuted = false;
+    let consecutiveFailCount = 0;
+    let loadGuardTimer = null;
+    let playbackToken = 0;
 
     let vinylClicks = 0;
     let vinylTimer = null;
@@ -2152,9 +2102,6 @@
     const currentTimeText = document.getElementById("currentTimeText");
     const durationTimeText = document.getElementById("durationTimeText");
     const progressSlider = document.getElementById("progressSlider");
-    const muteBtn = document.getElementById("muteBtn");
-    const volumeSlider = document.getElementById("volumeSlider");
-    const volumePctText = document.getElementById("volumePctText");
     const openSongPickerBtn = document.getElementById("openSongPickerBtn");
     const prevSongBtn = document.getElementById("prevSongBtn");
     const nextSongBtn = document.getElementById("nextSongBtn");
@@ -2193,122 +2140,8 @@
     const annivFeedback = document.getElementById("annivFeedback");
     const annivListEl = document.getElementById("annivList");
 
-    let audioCtx = null;
-    let masterGainNode = null;
-    let synthTimer = null;
-    let synthStep = 0;
-    const CALM_NOTES = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
-
-    // ====== 音量微调与装置输出/静音联动 ======
-    function getEffectiveVolume() {
-      if (isMuted || bgm.muted) return 0;
-      return Math.max(0, Math.min(1, volumeLevel));
-    }
-
-    function paintVolumeFill(pct) {
-      const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
-      volumeSlider.style.background = `linear-gradient(90deg, var(--accent) ${clamped}%, rgba(255, 255, 255, 0.14) ${clamped}%)`;
-    }
-
-    function syncAudioOutputGain() {
-      const eff = getEffectiveVolume();
-      bgm.volume = eff;
-      bgm.muted = isMuted || eff === 0;
-      if (masterGainNode && audioCtx) {
-        try {
-          masterGainNode.gain.setTargetAtTime(eff, audioCtx.currentTime, 0.02);
-        } catch (_) {}
-      }
-    }
-
-    function syncVolumeUI() {
-      const pct = Math.round(volumeLevel * 100);
-      volumeSlider.value = String(pct);
-      paintVolumeFill(pct);
-
-      if (isMuted || pct === 0) {
-        muteBtn.textContent = "🔇";
-        muteBtn.classList.add("muted");
-        volumePctText.textContent = "静音";
-      } else {
-        muteBtn.textContent = pct < 45 ? "🔉" : "🔊";
-        muteBtn.classList.remove("muted");
-        volumePctText.textContent = `${pct}%`;
-      }
-      syncAudioOutputGain();
-    }
-
-    function loadSavedVolume() {
-      try {
-        const raw = localStorage.getItem(VOLUME_PREF_KEY);
-        if (raw !== null) {
-          const parsed = JSON.parse(raw);
-          if (typeof parsed.volume === "number" && Number.isFinite(parsed.volume)) {
-            volumeLevel = Math.max(0, Math.min(1, parsed.volume));
-          }
-          if (typeof parsed.muted === "boolean") {
-            isMuted = parsed.muted;
-          }
-        }
-      } catch (_) {}
-      syncVolumeUI();
-    }
-
-    function saveVolumePref() {
-      try {
-        localStorage.setItem(VOLUME_PREF_KEY, JSON.stringify({ volume: volumeLevel, muted: isMuted }));
-      } catch (_) {}
-    }
-
-    volumeSlider.addEventListener("input", () => {
-      const pct = Number(volumeSlider.value) || 0;
-      volumeLevel = pct / 100;
-      if (pct > 0 && isMuted) {
-        isMuted = false;
-      }
-      syncVolumeUI();
-      saveVolumePref();
-    });
-
-    muteBtn.addEventListener("click", () => {
-      if (!isMuted && volumeLevel === 0) {
-        volumeLevel = 0.45;
-        isMuted = false;
-      } else {
-        isMuted = !isMuted;
-      }
-      syncVolumeUI();
-      saveVolumePref();
-    });
-
-    // 同步装置或浏览器端的音量/静音变动
-    bgm.addEventListener("volumechange", () => {
-      if (Math.abs(bgm.volume - getEffectiveVolume()) > 0.02) {
-        volumeLevel = bgm.volume;
-      }
-      if (bgm.muted !== isMuted) {
-        isMuted = bgm.muted;
-      }
-      const pct = Math.round(volumeLevel * 100);
-      volumeSlider.value = String(pct);
-      paintVolumeFill(pct);
-      if (isMuted || pct === 0) {
-        muteBtn.textContent = "🔇";
-        muteBtn.classList.add("muted");
-        volumePctText.textContent = "静音";
-      } else {
-        muteBtn.textContent = pct < 45 ? "🔉" : "🔊";
-        muteBtn.classList.remove("muted");
-        volumePctText.textContent = `${pct}%`;
-      }
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && audioCtx && audioCtx.state === "suspended" && isPlayingState) {
-        audioCtx.resume().catch(() => {});
-      }
-      syncAudioOutputGain();
-    });
+    bgm.volume = typeof CONFIG.bgmVolume === "number" ? CONFIG.bgmVolume : 0.45;
+    bgm.loop = false;
 
     // ====== 祝福语「收藏最爱」 ======
     function loadFavoriteQuotes() {
@@ -2325,9 +2158,7 @@
     }
 
     function saveFavoriteQuotes() {
-      try {
-        localStorage.setItem(FAV_QUOTES_KEY, JSON.stringify(favoriteQuotes));
-      } catch (_) {}
+      try { localStorage.setItem(FAV_QUOTES_KEY, JSON.stringify(favoriteQuotes)); } catch (_) {}
       refreshFavoriteUI();
     }
 
@@ -2404,9 +2235,7 @@
     toggleFavPanelBtn.addEventListener("click", () => {
       isFavPanelOpen = !isFavPanelOpen;
       favPanel.classList.toggle("show", isFavPanelOpen);
-      if (isFavPanelOpen) {
-        refreshFavoriteUI();
-      }
+      if (isFavPanelOpen) refreshFavoriteUI();
     });
 
     // ====== 状态按钮氛围主题切换 ======
@@ -2426,9 +2255,7 @@
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute("content", themeColor);
 
-      try {
-        localStorage.setItem(STATUS_THEME_KEY, String(statusIndex));
-      } catch (_) {}
+      try { localStorage.setItem(STATUS_THEME_KEY, String(statusIndex)); } catch (_) {}
 
       if (announceInChat && typeof item === "object" && item.hint) {
         setChatMessage(`氛围切换 · ${item.tag || label}`, item.hint, false, "");
@@ -2505,52 +2332,57 @@
     });
 
     bgm.addEventListener("loadedmetadata", updateProgressFromAudio);
-    bgm.addEventListener("timeupdate", updateProgressFromAudio);
+    bgm.addEventListener("timeupdate", () => {
+      if ((bgm.currentTime || 0) > 0.05) {
+        clearLoadGuardTimer();
+        consecutiveFailCount = 0;
+      }
+      updateProgressFromAudio();
+    });
 
-    // ====== 备援柔和音色（经由 masterGainNode 跟随音量滑桿/静音联动） ======
-    function ensureAudioGainGraph() {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return null;
-        if (!audioCtx) {
-          audioCtx = new Ctx();
-          masterGainNode = audioCtx.createGain();
-          masterGainNode.connect(audioCtx.destination);
-        }
-        if (masterGainNode) {
-          masterGainNode.gain.setValueAtTime(getEffectiveVolume(), audioCtx.currentTime);
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
-        return audioCtx;
-      } catch (_) {
-        return null;
+    // ====== 备援柔和音色（Web Audio API）与防反复跳歌保护 ======
+    let audioCtx = null;
+    let synthTimer = null;
+    let synthStep = 0;
+    const CALM_NOTES = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+
+    function clearLoadGuardTimer() {
+      if (loadGuardTimer !== null) {
+        clearTimeout(loadGuardTimer);
+        loadGuardTimer = null;
       }
     }
 
     function playCalmTone(freq) {
       if (!CONFIG.enableSynthFallback) return;
       try {
-        const ctx = ensureAudioGainGraph();
-        if (!ctx || !masterGainNode) return;
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const noteGain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-
-        const eff = getEffectiveVolume();
-        const peak = eff <= 0 ? 0.00001 : Math.max(0.006, eff * 0.16);
-        noteGain.gain.setValueAtTime(0.00001, now);
-        noteGain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
-        noteGain.gain.exponentialRampToValueAtTime(0.00001, now + 0.85);
-
-        osc.connect(noteGain);
-        noteGain.connect(masterGainNode);
-        osc.start(now);
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        const now = audioCtx.currentTime;
+        const osc = ctxOsc(audioCtx, now, freq);
         osc.stop(now + 0.9);
       } catch (_) {}
+    }
+
+    function ctxOsc(ctx, now, freq) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      const peak = Math.max(0.008, (CONFIG.bgmVolume || 0.45) * 0.08);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      return osc;
     }
 
     function updateSynthProgress() {
@@ -2565,9 +2397,10 @@
 
     function startSynthLoop() {
       stopSynthLoop();
+      clearLoadGuardTimer();
       if (!CONFIG.enableSynthFallback) return;
       usingSynthFallback = true;
-      audioHintText.textContent = "柔和内建音色播放中 · 音量与静音同步联动";
+      audioHintText.textContent = "音档不可用，已切至柔和内建音色（不跳歌）";
       playCalmTone(CALM_NOTES[synthStep % CALM_NOTES.length]);
       updateSynthProgress();
       synthStep += 1;
@@ -2629,31 +2462,64 @@
       }
     }
 
-    function startPlayback() {
+    // 处理单首音档失败/卡在 00:00：最多尝试一轮歌单，绝不两首歌反复互跳
+    function handleTrackStallOrError(reasonLabel, expectedToken) {
+      if (expectedToken !== playbackToken || !isPlayingState) return;
+      clearLoadGuardTimer();
+      consecutiveFailCount += 1;
+
+      if (consecutiveFailCount < playlist.length) {
+        const nextIdx = (currentTrackIndex + 1) % playlist.length;
+        audioHintText.textContent = `${getCurrentTrack().src}${reasonLabel}，尝试下一首...`;
+        loadTrack(nextIdx, true, { resetFailCounter: false });
+        return;
+      }
+
+      // 整轮歌单都无法正常走时，停止自动切歌
+      if (CONFIG.enableSynthFallback) {
+        startSynthLoop();
+        syncPlaybackUI(true);
+      } else {
+        pausePlayback();
+        audioHintText.textContent = "两首音档均无法载入，已停止切歌";
+      }
+    }
+
+    function startPlayback(expectedToken = playbackToken) {
+      if (expectedToken !== playbackToken) return;
       stopSynthLoop();
-      syncAudioOutputGain();
+      clearLoadGuardTimer();
       syncPlaybackUI(true);
+
+      const track = getCurrentTrack();
+      audioHintText.textContent = `正在载入：${track.src}`;
+
+      // 超过设定秒数仍卡在 00:00 未前进，视为卡住并走防互跳处理
+      loadGuardTimer = setTimeout(() => {
+        if (expectedToken === playbackToken && isPlayingState && !usingSynthFallback && (bgm.currentTime || 0) <= 0.05) {
+          handleTrackStallOrError("逾时未走时", expectedToken);
+        }
+      }, CONFIG.loadTimeoutMs || 4000);
 
       const p = bgm.play();
       if (p && typeof p.then === "function") {
         p.then(() => {
+          if (expectedToken !== playbackToken) return;
           usingSynthFallback = false;
-          audioHintText.textContent = `正在播放音档：${getCurrentTrack().src}`;
+          audioHintText.textContent = `正在播放音档：${track.src}`;
           syncPlaybackUI(true);
           updateProgressFromAudio();
         }).catch(() => {
-          if (CONFIG.enableSynthFallback) {
-            startSynthLoop();
-            syncPlaybackUI(true);
-          } else {
-            audioHintText.textContent = `找不到音档 ${getCurrentTrack().src} 或浏览器阻挡播放`;
-            syncPlaybackUI(false);
-          }
+          if (expectedToken !== playbackToken) return;
+          handleTrackStallOrError("播放失败", expectedToken);
         });
       }
     }
 
     function pausePlayback() {
+      playbackToken += 1;
+      consecutiveFailCount = 0;
+      clearLoadGuardTimer();
       stopSynthLoop();
       try { bgm.pause(); } catch (_) {}
       audioHintText.textContent = "已暂停 · 点黑胶可继续播放";
@@ -2664,21 +2530,36 @@
       if (isPlayingState) {
         pausePlayback();
       } else {
-        startPlayback();
+        playbackToken += 1;
+        consecutiveFailCount = 0;
+        startPlayback(playbackToken);
       }
     }
 
-    function loadTrack(index, autoPlay = false) {
+    function loadTrack(index, autoPlay = false, { resetFailCounter = true } = {}) {
       if (playlist.length === 0) return;
+      playbackToken += 1;
+      const myToken = playbackToken;
+      clearLoadGuardTimer();
+      stopSynthLoop();
+      if (resetFailCounter) {
+        consecutiveFailCount = 0;
+      }
+
       currentTrackIndex = ((index % playlist.length) + playlist.length) % playlist.length;
       const track = getCurrentTrack();
       resetProgressUI();
+      try { bgm.pause(); } catch (_) {}
       bgm.src = track.src;
-      syncAudioOutputGain();
+      try { bgm.currentTime = 0; } catch (_) {}
       bgm.load();
       updateNowPlayingLabel();
+
       if (autoPlay) {
-        startPlayback();
+        startPlayback(myToken);
+      } else {
+        audioHintText.textContent = "点黑胶播/停 · 拖动下方进度条可快进";
+        syncPlaybackUI(false);
       }
     }
 
@@ -2704,7 +2585,7 @@
       if (playlist.length === 0) return;
       if (fromEndedEvent && isSingleRepeat) {
         bgm.currentTime = 0;
-        startPlayback();
+        startPlayback(playbackToken);
         return;
       }
       if (isShuffle) {
@@ -2713,6 +2594,19 @@
         loadTrack(currentTrackIndex + 1, true);
       }
     }
+
+    bgm.addEventListener("error", () => {
+      if (isPlayingState && !usingSynthFallback) {
+        handleTrackStallOrError("载入错误", playbackToken);
+      }
+    });
+
+    bgm.addEventListener("playing", () => {
+      clearLoadGuardTimer();
+      consecutiveFailCount = 0;
+      usingSynthFallback = false;
+      audioHintText.textContent = `正在播放音档：${getCurrentTrack().src}`;
+    });
 
     function openSongPicker() {
       renderSongPickerList();
@@ -2766,9 +2660,7 @@
     openSongPickerBtn.addEventListener("click", openSongPicker);
     closeSongPickerBtn.addEventListener("click", closeSongPicker);
     songPickerBackdrop.addEventListener("click", (e) => {
-      if (e.target === songPickerBackdrop) {
-        closeSongPicker();
-      }
+      if (e.target === songPickerBackdrop) closeSongPicker();
     });
 
     prevSongBtn.addEventListener("click", playPrevTrack);
@@ -2789,6 +2681,12 @@
     });
 
     bgm.addEventListener("ended", () => {
+      if (!isPlayingState) return;
+      if ((bgm.currentTime || 0) <= 0.05) {
+        handleTrackStallOrError("未播放即结束", playbackToken);
+        return;
+      }
+      consecutiveFailCount = 0;
       playNextTrack(true);
     });
 
@@ -3960,7 +3858,6 @@
       noteInput.style.height = `${Math.min(noteInput.scrollHeight, 180)}px`;
     });
 
-    loadSavedVolume();
     loadSavedStatusIndex();
     loadTrack(0, false);
     syncModeButtonsUI();
