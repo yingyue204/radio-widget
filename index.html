@@ -2020,6 +2020,16 @@
           ]
         },
         {
+          label: "🌙 深夜emo",
+          tag: "想要一点小安慰",
+          replies: [
+            "叙叙怎么啦？给你摸摸头、抱抱~ 别心情不好啦",
+            "我希望知叙能天天开心、健康平安，抱抱你🤗",
+            "让眼睛和脑子都休息一下，晚安，愿你今晚有个不被打扰的好梦",
+            "别太要求自己，叙叙你是最棒哒，要适当的给自己放松，姐姐们爱你呦"
+          ]
+        },
+        {
           label: "🍭 心中有愿望",
           tag: "许愿星",
           replies: [
@@ -2027,6 +2037,16 @@
             "把愿望大声许出来吧，祝叙叙心想事成、好事连连🍭",
             "愿叙叙心里的每一个小愿望都能慢慢实现，一切顺心🫶",
             "叙叙的愿望，月月来实现，叙叙想要月月满足！"
+          ]
+        },
+        {
+          label: "💌 想姐姐们了",
+          tag: "姐姐们也想你了",
+          unlockDate: "2027-12-25",
+          replies: [
+            "姐姐们也都想你啦，姐姐们都会乖乖等你回来哒",
+            "月月每天都有乖乖吃饭好好休息哒，叙叙别担心，月月不会被写走更不会被欺负哒",
+            "今天又是想叙叙的一天，等你回来看我把灯牌升到16级哦~"
           ]
         }
       ],
@@ -2055,7 +2075,7 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-    const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
+const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
     const STATUS_THEME_KEY = "midnight_radio_status_index_v1";
@@ -2085,6 +2105,7 @@
     let annivFeedbackTimer = null;
     let lastSpecialSignature = "";
     let latestSpecialPayload = null;
+    let lastUnlockedMoodSig = "";
     const lastMoodReplyByLabel = new Map();
 
     let currentTrackIndex = 0;
@@ -3108,7 +3129,6 @@
         ? `🎉 今天是${nearest.displayTitle}`
         : `⏳ 距${nearest.displayTitle} ${nearest.daysLeft} 天`;
 
-      // 上方横幅框框：每个纪念日独立一行，完整列出（含周年纪念日）
       upcoming.forEach((ev) => {
         const line = document.createElement("div");
         const evSoon = ev.daysLeft >= 0 && ev.daysLeft <= warnThreshold;
@@ -3129,7 +3149,6 @@
         annivCountdownBanner.appendChild(line);
       });
 
-      // 若有 7 天内即将到来的纪念日，每天打开时自动在信箱暖心预告一次
       if (!hasTodaySpecial && isSoon) {
         const soonList = upcoming.filter((ev) => ev.daysLeft > 0 && ev.daysLeft <= warnThreshold);
         const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
@@ -4021,16 +4040,38 @@
       }
     });
 
-    CONFIG.moods.forEach((item) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "mood-btn";
-      btn.textContent = item.label;
-      btn.addEventListener("click", () => {
-        setChatMessage(item.tag, pickRandomMoodReply(item), false, "");
+    // ====== 心情按钮（支持按 unlockDate 隐藏与到期自动解锁） ======
+    function isMoodUnlocked(item, baseDate = new Date()) {
+      if (!item || !item.unlockDate) return true;
+      const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(item.unlockDate).trim());
+      if (!match) return true;
+
+      const unlockTime = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])).getTime();
+      const todayTime = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate()).getTime();
+      return todayTime >= unlockTime;
+    }
+
+    function renderMoodButtons(force = false) {
+      if (!Array.isArray(CONFIG.moods)) return;
+      const now = new Date();
+      const unlockedList = CONFIG.moods.filter((item) => isMoodUnlocked(item, now));
+      const sig = unlockedList.map((item) => item.label).join("|");
+
+      if (!force && sig === lastUnlockedMoodSig) return;
+      lastUnlockedMoodSig = sig;
+
+      moodGrid.innerHTML = "";
+      unlockedList.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mood-btn";
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          setChatMessage(item.tag, pickRandomMoodReply(item), false, "");
+        });
+        moodGrid.appendChild(btn);
       });
-      moodGrid.appendChild(btn);
-    });
+    }
 
     openHistoryBtn.addEventListener("click", () => switchView("history"));
     openAnnivBtn.addEventListener("click", () => switchView("anniv"));
@@ -4093,6 +4134,7 @@
     syncModeButtonsUI();
     syncPlaybackUI(false);
     renderTagPicker();
+    renderMoodButtons(true);
     loadNotes();
     loadFavoriteQuotes();
     loadCustomAnnivs();
@@ -4101,6 +4143,7 @@
     setInterval(() => {
       updateDays();
       updateDateAndSpecialDays();
+      renderMoodButtons();
     }, 60 * 1000);
   </script>
 </body>
