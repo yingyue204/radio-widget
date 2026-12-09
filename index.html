@@ -232,7 +232,6 @@
       box-shadow: 0 0 10px rgba(255, 209, 102, 0.32);
     }
 
-    /* 黑胶与音波区 */
     .stage {
       display: flex;
       flex-direction: column;
@@ -1512,7 +1511,6 @@
       flex-shrink: 0;
     }
 
-    /* 庆祝跳窗与烟火 */
     .celebration-backdrop {
       position: fixed;
       inset: 0;
@@ -1558,7 +1556,6 @@
       display: block;
     }
 
-    /* 全屏特效舞台（圣诞树 & 跨年烟花共用全屏布局） */
     .fullscreen-fx-overlay {
       position: fixed;
       inset: 0;
@@ -1809,7 +1806,6 @@
   </style>
 </head>
 <body data-theme="prep">
-  <!-- 选歌小弹窗 -->
   <div class="song-picker-backdrop" id="songPickerBackdrop" role="dialog" aria-modal="true">
     <div class="song-picker-modal" id="songPickerModal">
       <div class="song-picker-head">
@@ -1820,7 +1816,6 @@
     </div>
   </div>
 
-  <!-- 全屏圣诞树特效层 -->
   <div class="fullscreen-fx-overlay" id="xmasFullscreenOverlay" role="dialog" aria-modal="true" aria-label="全屏圣诞树祝福">
     <canvas class="fullscreen-fx-canvas" id="xmasTreeCanvas"></canvas>
 
@@ -1838,7 +1833,7 @@
     </div>
   </div>
 
-  <!-- 全屏跨年烟花特效层（还原影片多点星芒、漩涡光束与深空代码感） -->
+  <!-- 全屏跨年烟花特效层（仅在 1/1 触发与重播） -->
   <div class="fullscreen-fx-overlay" id="nyFireworksOverlay" role="dialog" aria-modal="true" aria-label="全屏跨年烟花">
     <canvas class="fullscreen-fx-canvas" id="nyFireworksCanvas"></canvas>
 
@@ -1856,7 +1851,6 @@
     </div>
   </div>
 
-  <!-- 生日／纪念日／百天庆祝跳窗 -->
   <div class="celebration-backdrop" id="celebrationBackdrop" role="dialog" aria-modal="true">
     <div class="celebration-modal" id="celebrationModal">
       <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
@@ -1873,7 +1867,6 @@
   <div class="widget" id="widget">
     <audio id="bgm" preload="metadata"></audio>
 
-    <!-- 视图 1：主卡片 -->
     <div class="view active" id="mainView">
       <div class="topbar">
         <button class="status-pill" id="statusBtn" type="button" title="点一下切换当下状态与氛围">
@@ -1886,7 +1879,7 @@
       <div class="date-strip">
         <span id="todayDateText">今天 · --月--日</span>
         <div class="special-badges">
-          <button class="ny-fireworks-pill show" id="nyFireworksReplayBtn" type="button" title="点一下全屏重播跨年烟花">🎆 重播跨年烟花</button>
+          <button class="ny-fireworks-pill" id="nyFireworksReplayBtn" type="button" title="点一下全屏重播跨年烟花">🎆 重播跨年烟花</button>
           <button class="xmas-replay-pill" id="xmasReplayBtn" type="button" title="点一下全屏重播圣诞树动画">🎄 重播圣诞树</button>
           <span class="countdown-pill" id="nextCountdownBadge" title="点一下查看全部纪念日">⏳ 计算中...</span>
           <span class="special-badge" id="birthdayBadge" title="点一下重新跳窗">🎂 生日快乐</span>
@@ -1984,7 +1977,6 @@
       <div class="hint-footer">可添加到手机主屏幕 · 点顶部状态可切换卡片氛围 · 点黑胶可播/停</div>
     </div>
 
-    <!-- 视图 2：历史小纸条独立画面 -->
     <div class="view" id="historyView">
       <div class="sub-header">
         <button class="back-btn" id="backFromHistoryBtn" type="button">← 返回</button>
@@ -2017,7 +2009,6 @@
       </div>
     </div>
 
-    <!-- 视图 3：自订纪念日独立画面 -->
     <div class="view" id="annivView">
       <div class="sub-header">
         <button class="back-btn" id="backFromAnnivBtn" type="button">← 返回</button>
@@ -2492,7 +2483,6 @@
     bgm.volume = typeof CONFIG.bgmVolume === "number" ? CONFIG.bgmVolume : 0.45;
     bgm.loop = false;
 
-    // ====== 祝福语「收藏最爱」 ======
     function loadFavoriteQuotes() {
       try {
         const raw = localStorage.getItem(FAV_QUOTES_KEY);
@@ -2587,7 +2577,6 @@
       if (isFavPanelOpen) refreshFavoriteUI();
     });
 
-    // ====== 状态按钮氛围主题切换 ======
     function applyStatusAtmosphere(idx, announceInChat = false) {
       if (!Array.isArray(CONFIG.statuses) || CONFIG.statuses.length === 0) return;
       statusIndex = ((idx % CONFIG.statuses.length) + CONFIG.statuses.length) % CONFIG.statuses.length;
@@ -2624,7 +2613,6 @@
       applyStatusAtmosphere(statusIndex, false);
     }
 
-    // ====== 黑胶进度条与时间格式化 ======
     function formatSeconds(sec) {
       if (!Number.isFinite(sec) || sec < 0) return "00:00";
       const total = Math.floor(sec);
@@ -3030,7 +3018,6 @@
       playNextTrack(true);
     });
 
-    // ====== 全屏粒子圣诞树 ======
     let xtAnimId = null;
     let xtStartTime = 0;
     let xtWidth = 360;
@@ -3573,7 +3560,6 @@
       spawnSparkles();
     }
 
-    // ====== 全屏跨年烟花（还原影片放射星芒、螺旋光点与深空代码感） ======
     let nyAnimId = null;
     let nyStartTime = 0;
     let nyLastFrameTime = 0;
@@ -3641,7 +3627,6 @@
     }
 
     function buildNyTimelineSchedule() {
-      // 对应影片前 13 秒的高潮演出节奏：先单发璀璨星芒，再多点绽放与斜向升空拖尾
       return [
         { at: 0.25, xRatio: 0.54, yRatio: 0.40, rays: 150, speedScale: 1.05, swirl: false, kind: "starburst" },
         { at: 1.55, xRatio: 0.36, yRatio: 0.34, rays: 95, speedScale: 0.85, swirl: true, kind: "swirl" },
@@ -3663,7 +3648,6 @@
       const speedScale = opts.speedScale || 1;
       const swirl = Boolean(opts.swirl);
 
-      // 中心强光闪耀核心
       nySparks.push({
         type: "core",
         x: bx,
@@ -3766,13 +3750,10 @@
       const dt = Math.min(0.05, Math.max(0.001, (now - nyLastFrameTime) / 1000));
       nyLastFrameTime = now;
       const elapsedSec = (now - nyStartTime) / 1000;
-      const theme = getActiveNyTheme();
 
-      // 轻微拖尾残影，保留尾迹而不糊成一片
       nyCtx.fillStyle = "rgba(4, 5, 12, 0.24)";
       nyCtx.fillRect(0, 0, nyWidth, nyHeight);
 
-      // 背景星尘
       nyStars.forEach((s) => {
         s.phase += s.speed;
         const a = 0.16 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
@@ -3787,7 +3768,6 @@
 
       drawSubtleCodeOverlay(nyCtx, elapsedSec, nyWidth, nyHeight, NY_CODE_LINES);
 
-      // 每 13 秒循环一轮完整烟花秀
       const cycleSec = elapsedSec % 13.0;
       if (cycleSec < dt * 1.5) {
         nyScheduledBursts.forEach((b) => { b.triggered = false; });
@@ -3806,7 +3786,6 @@
         }
       });
 
-      // 升空烟花尾跡
       for (let i = nyRockets.length - 1; i >= 0; i--) {
         const r = nyRockets[i];
         r.prevX = r.x;
@@ -3831,7 +3810,6 @@
         }
       }
 
-      // 绽放星芒与光点
       for (let i = nySparks.length - 1; i >= 0; i--) {
         const p = nySparks[i];
         p.alpha -= p.decay * (dt * 60);
@@ -3918,6 +3896,7 @@
     }
 
     function openNewYearFullscreen({ badgeText, message } = {}) {
+      if (!isNewYearTodayFlag) return;
       const now = new Date();
       const year = now.getFullYear();
       const month = now.getMonth() + 1;
@@ -3928,7 +3907,6 @@
       spawnSparkles();
     }
 
-    // ====== 跳窗内部烟火系统 ======
     let fwParticles = [];
     let fwRockets = [];
     let fwAnimId = null;
@@ -4062,7 +4040,7 @@
       requestAnimationFrame(() => startFireworks(fireworksMs));
       spawnSparkles();
 
-      if (openFullscreenNy) {
+      if (openFullscreenNy && isNewYearTodayFlag) {
         setTimeout(() => {
           openNewYearFullscreen({
             badgeText: `${pill || "🎆"} · ${title || CONFIG.newYearBadge || "新年快乐"}`,
@@ -4101,8 +4079,14 @@
       });
     }
 
-    nyFireworksReplayBtn.addEventListener("click", () => openNewYearFullscreen());
+    nyFireworksReplayBtn.addEventListener("click", () => {
+      if (isNewYearTodayFlag) openNewYearFullscreen();
+    });
     replayNyFireworksBtn.addEventListener("click", () => {
+      if (!isNewYearTodayFlag) {
+        stopFullscreenNewYearFireworks();
+        return;
+      }
       startFullscreenNewYearFireworks();
       spawnSparkles();
     });
@@ -4134,10 +4118,15 @@
     window.addEventListener("resize", () => {
       if (fireworksCanvas.classList.contains("active")) resizeFireworksCanvas();
       if (xmasFullscreenOverlay.classList.contains("show")) initFullscreenChristmasScene();
-      if (nyFireworksOverlay.classList.contains("show")) initFullscreenNewYearScene();
+      if (nyFireworksOverlay.classList.contains("show")) {
+        if (!isNewYearTodayFlag) {
+          stopFullscreenNewYearFireworks();
+        } else {
+          initFullscreenNewYearScene();
+        }
+      }
     });
 
-    // ====== 日期解析、周年计算与临近倒数预告 ======
     function formatMilestoneText(template, days) {
       const hundreds = Math.floor(days / 100);
       return String(template || "")
@@ -4596,7 +4585,10 @@
 
       const nyOcc = evaluateDateOccurrence(CONFIG.newYearDate || "01-01", now);
       isNewYearTodayFlag = nyOcc.isToday;
-      nyFireworksReplayBtn.classList.add("show");
+      nyFireworksReplayBtn.classList.toggle("show", isNewYearTodayFlag);
+      if (!isNewYearTodayFlag && nyFireworksOverlay.classList.contains("show")) {
+        stopFullscreenNewYearFireworks();
+      }
 
       const xmasOcc = evaluateDateOccurrence(CONFIG.christmasDate || "12-25", now);
       isChristmasTodayFlag = xmasOcc.isToday;
