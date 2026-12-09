@@ -1561,8 +1561,8 @@
       display: none;
       flex-direction: column;
       justify-content: space-between;
-      padding: max(18px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
-      background: radial-gradient(circle at 50% 45%, rgba(45, 32, 78, 0.65), rgba(5, 6, 14, 0.98));
+      padding: max(16px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+      background: radial-gradient(circle at 50% 45%, rgba(28, 22, 48, 0.65), rgba(4, 5, 11, 0.99));
       overflow: hidden;
       transition: background 0.35s ease;
     }
@@ -1587,7 +1587,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       text-align: center;
       pointer-events: auto;
     }
@@ -1596,15 +1596,14 @@
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--text-main);
       font-size: 12px;
       font-weight: 700;
       backdrop-filter: blur(6px);
     }
 
-    /* 圣诞树颜色选择器 */
     .xmas-theme-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1618,10 +1617,10 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 12, 28, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(12, 10, 22, 0.65);
       color: var(--text-sub);
       font-size: 11px;
       font-weight: 600;
@@ -1635,15 +1634,15 @@
     }
 
     .xmas-theme-chip.active {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.18);
       border-color: var(--accent);
       color: var(--text-main);
-      box-shadow: 0 0 12px rgba(242, 166, 200, 0.3);
+      box-shadow: 0 0 12px rgba(242, 166, 200, 0.25);
     }
 
     .xmas-theme-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -1654,22 +1653,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       margin: 0 auto;
       pointer-events: auto;
     }
 
     .xmas-fs-caption {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 16px;
-      background: rgba(13, 10, 24, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 8, 20, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(8px);
       font-size: 13px;
-      line-height: 1.55;
+      line-height: 1.5;
       color: var(--text-main);
       text-align: center;
       white-space: pre-wrap;
@@ -2213,37 +2212,41 @@
         id: "violetRose",
         label: "🌸 紫罗兰玫瑰",
         dot: "#d8b4fe",
-        stageBg: "radial-gradient(circle at 50% 45%, rgba(48, 34, 84, 0.62), rgba(5, 6, 14, 0.98))",
-        treePalette: ["#e9d5ff", "#f9a8d4", "#ddd6fe", "#fde68a", "#ffffff"],
-        garlandColors: ["#f5d0fe", "#fbcfe8", "#fef08a"],
+        stageBg: "radial-gradient(circle at 50% 45%, rgba(30, 22, 54, 0.58), rgba(4, 5, 11, 0.99))",
+        treePalette: ["#f3e8ff", "#fbcfe8", "#e9d5ff", "#fde68a", "#ffffff"],
+        garlandColors: ["#f9a8d4", "#e9d5ff", "#fef08a"],
         ornamentColors: ["#f472b6", "#c084fc", "#fde047", "#ffffff"],
-        auroraColors: ["rgba(110, 231, 183, 0.22)", "rgba(167, 139, 250, 0.24)", "rgba(244, 114, 182, 0.16)"],
-        starColor: "#fff7ed",
+        auroraColors: [
+          "rgba(52, 211, 153, 0.24)",
+          "rgba(167, 139, 250, 0.26)",
+          "rgba(244, 114, 182, 0.16)"
+        ],
+        starColor: "#fffbeb",
         haloColor: "#e9d5ff",
-        trunkColor: "#a17c6b",
+        trunkColor: "#8c6249",
         scriptColor: "#f8fafc",
-        scriptGlow: "rgba(233, 213, 255, 0.88)"
+        scriptGlow: "rgba(233, 213, 255, 0.9)"
       },
       {
         id: "classic",
         label: "🎄 经典红绿",
         dot: "#38b000",
-        stageBg: "radial-gradient(circle at 50% 45%, rgba(20, 56, 40, 0.68), rgba(6, 14, 12, 0.98))",
+        stageBg: "radial-gradient(circle at 50% 45%, rgba(16, 46, 32, 0.62), rgba(4, 10, 9, 0.99))",
         treePalette: ["#4ade80", "#86efac", "#bbf7d0", "#fde047", "#ffffff"],
         garlandColors: ["#fde047", "#fb7185", "#ffffff"],
         ornamentColors: ["#f43f5e", "#facc15", "#ffffff", "#34d399"],
-        auroraColors: ["rgba(74, 222, 128, 0.22)", "rgba(45, 212, 191, 0.18)", "rgba(250, 204, 21, 0.14)"],
+        auroraColors: ["rgba(74, 222, 128, 0.24)", "rgba(45, 212, 191, 0.20)", "rgba(250, 204, 21, 0.14)"],
         starColor: "#fef08a",
         haloColor: "#86efac",
         trunkColor: "#854d27",
         scriptColor: "#fffbeb",
-        scriptGlow: "rgba(250, 204, 21, 0.82)"
+        scriptGlow: "rgba(250, 204, 21, 0.85)"
       },
       {
         id: "ice",
         label: "❄️ 冰雪蓝银",
         dot: "#7dd3fc",
-        stageBg: "radial-gradient(circle at 50% 45%, rgba(24, 58, 98, 0.68), rgba(6, 13, 28, 0.98))",
+        stageBg: "radial-gradient(circle at 50% 45%, rgba(18, 46, 82, 0.62), rgba(4, 9, 20, 0.99))",
         treePalette: ["#bae6fd", "#e0f2fe", "#7dd3fc", "#f0f9ff", "#ffffff"],
         garlandColors: ["#e0f2fe", "#99f6e4", "#ffffff"],
         ornamentColors: ["#38bdf8", "#e0f2fe", "#c4b5fd", "#ffffff"],
@@ -2258,11 +2261,11 @@
         id: "gold",
         label: "✨ 暖金香槟",
         dot: "#fbbf24",
-        stageBg: "radial-gradient(circle at 50% 45%, rgba(68, 46, 28, 0.68), rgba(16, 11, 12, 0.98))",
+        stageBg: "radial-gradient(circle at 50% 45%, rgba(56, 36, 20, 0.62), rgba(10, 7, 8, 0.99))",
         treePalette: ["#fde68a", "#fcd34d", "#fed7aa", "#fecdd3", "#ffffff"],
         garlandColors: ["#fef3c7", "#fbcfe8", "#fde68a"],
         ornamentColors: ["#fbbf24", "#fb7185", "#fed7aa", "#ffffff"],
-        auroraColors: ["rgba(251, 191, 36, 0.22)", "rgba(251, 113, 133, 0.16)", "rgba(253, 230, 138, 0.15)"],
+        auroraColors: ["rgba(251, 191, 36, 0.24)", "rgba(251, 113, 133, 0.16)", "rgba(253, 230, 138, 0.15)"],
         starColor: "#fef9c3",
         haloColor: "#fde68a",
         trunkColor: "#92400e",
@@ -2960,16 +2963,35 @@
       playNextTrack(true);
     });
 
-    // ====== 全螢幕粒子圣诞树 + 极光 + 连笔手写 Merry Christmas ======
+    // ====== 全螢幕粒子圣诞树（还原影片节奏与画面构图） ======
     let xtAnimId = null;
     let xtStartTime = 0;
     let xtWidth = 360;
     let xtHeight = 640;
     let xtBgStars = [];
-    let xtRisingStream = [];
+    let xtWindParticles = [];
     let xtTreeNodes = [];
     let xtGarlandNodes = [];
+    let xtOrbs = [];
     let xtOrnaments = [];
+
+    const VIDEO_CODE_LINES = [
+      "xmas.js —",
+      "",
+      "// Christmas Eve",
+      "const tree = new Pine();",
+      "",
+      "const wind = dust.drift();",
+      "await wind.rise();",
+      "violet.growTree();",
+      "rosegold.weaveGarland();",
+      "pearl.lightOrbs();",
+      "lavender.hangOrnaments();",
+      "copper.growTrunk();",
+      "tree.tip = star;",
+      "sky.wakeAurora();",
+      "moth.writeGreeting();"
+    ];
 
     function getActiveXmasTheme() {
       return XMAS_TREE_THEMES.find((t) => t.id === selectedXmasThemeId) || XMAS_TREE_THEMES[0];
@@ -3015,13 +3037,13 @@
     }
 
     function getTreeGeometry() {
-      const isWide = xtWidth >= 560;
-      const treeCx = isWide ? xtWidth * 0.36 : xtWidth * 0.34;
-      const treeTop = Math.max(105, xtHeight * 0.24);
-      const treeBottom = Math.min(xtHeight - 135, xtHeight * 0.78);
-      const treeHeight = Math.max(160, treeBottom - treeTop);
-      const maxHalfW = Math.min(xtWidth * 0.28, treeHeight * 0.44);
-      return { treeCx, treeTop, treeBottom, treeHeight, maxHalfW };
+      const isLandscape = xtWidth > xtHeight * 1.1;
+      const treeCx = isLandscape ? xtWidth * 0.44 : xtWidth * 0.46;
+      const treeTop = Math.max(92, xtHeight * 0.21);
+      const treeBottom = Math.min(xtHeight - 120, xtHeight * 0.79);
+      const treeHeight = Math.max(170, treeBottom - treeTop);
+      const maxHalfW = Math.min(xtWidth * 0.30, treeHeight * 0.47);
+      return { treeCx, treeTop, treeBottom, treeHeight, maxHalfW, isLandscape };
     }
 
     function initFullscreenChristmasScene() {
@@ -3035,78 +3057,131 @@
       xmasTreeCanvas.height = Math.floor(xtHeight * dpr);
       xtCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      xtBgStars = Array.from({ length: 120 }, () => ({
+      // 细碎夜空星点
+      xtBgStars = Array.from({ length: 180 }, () => ({
         x: Math.random() * xtWidth,
         y: Math.random() * xtHeight,
-        r: 0.6 + Math.random() * 1.5,
+        r: 0.45 + Math.random() * 1.3,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.02 + Math.random() * 0.035
+        speed: 0.015 + Math.random() * 0.035
       }));
 
-      xtRisingStream = Array.from({ length: 180 }, (_, i) => ({
-        u: i / 180,
-        jitterX: (Math.random() - 0.5) * 34,
-        jitterY: (Math.random() - 0.5) * 18,
-        r: 0.9 + Math.random() * 1.8,
-        color: theme.treePalette[i % theme.treePalette.length],
-        phase: Math.random() * Math.PI * 2
-      }));
+      // 風吹星塵流（先在左下/中下盤旋上升並匯聚成樹）
+      xtWindParticles = Array.from({ length: 240 }, (_, i) => {
+        const u = i / 240;
+        return {
+          u,
+          swirl: (Math.random() - 0.5) * 46,
+          vertJitter: (Math.random() - 0.5) * 26,
+          r: 0.7 + Math.random() * 1.8,
+          color: theme.treePalette[i % theme.treePalette.length],
+          phase: Math.random() * Math.PI * 2
+        };
+      });
 
       const { treeCx, treeTop, treeHeight, maxHalfW } = getTreeGeometry();
 
+      // 樹身粒子群（分層枝葉感，從樹頂往下生長或由星塵聚攏）
       xtTreeNodes = [];
-      const nodeCount = 460;
+      const nodeCount = 620;
+      const tierCount = 9;
       for (let i = 0; i < nodeCount; i++) {
-        const hRatio = Math.pow(i / nodeCount, 0.85);
+        const hRatio = Math.pow(i / nodeCount, 0.92);
+        const tierPos = (hRatio * tierCount) % 1;
+        const skirtBoost = 0.84 + 0.24 * Math.pow(tierPos, 1.4);
         const y = treeTop + hRatio * treeHeight;
-        const halfW = Math.max(3, hRatio * maxHalfW);
-        const angle = i * 0.78;
-        const radial = (Math.random() * 0.9 + 0.1) * Math.cos(angle);
+        const halfW = Math.max(2.5, hRatio * maxHalfW * skirtBoost);
+        const angle = i * 2.39996; // 黃金角均勻分布
+        const radial = Math.sqrt(Math.random()) * Math.cos(angle);
         const x = treeCx + radial * halfW;
         const frontBias = (Math.sin(angle) + 1) * 0.5;
         xtTreeNodes.push({
           x,
           y,
           hRatio,
-          r: 1.0 + frontBias * 1.5 + Math.random() * 0.6,
-          alpha: 0.4 + frontBias * 0.58,
+          r: 0.85 + frontBias * 1.45 + Math.random() * 0.65,
+          alpha: 0.35 + frontBias * 0.6,
           color: theme.treePalette[i % theme.treePalette.length],
           twinkle: Math.random() * Math.PI * 2
         });
       }
 
+      // 玫瑰金／暖色螺旋燈串（weaveGarland）
       xtGarlandNodes = [];
-      const garlandCount = 140;
+      const garlandCount = 190;
       for (let i = 0; i < garlandCount; i++) {
         const t = i / garlandCount;
         const y = treeTop + t * treeHeight;
-        const halfW = Math.max(2.5, t * maxHalfW * 0.96);
-        const angle = t * Math.PI * 9.5;
+        const halfW = Math.max(2, t * maxHalfW * 0.96);
+        const angle = t * Math.PI * 11;
         const x = treeCx + Math.sin(angle) * halfW;
         xtGarlandNodes.push({
           x,
           y,
           t,
-          r: 1.5 + Math.random() * 1.2,
+          r: 1.2 + Math.random() * 1.1,
           color: theme.garlandColors[i % theme.garlandColors.length],
-          phase: i * 0.32
+          phase: i * 0.35
         });
       }
 
-      xtOrnaments = Array.from({ length: 36 }, (_, idx) => {
-        const t = 0.14 + ((idx * 41) % 80) / 100;
+      // 珍珠光球（lightOrbs）
+      xtOrbs = Array.from({ length: 28 }, (_, idx) => {
+        const t = 0.16 + ((idx * 37) % 78) / 100;
         const y = treeTop + t * treeHeight;
-        const halfW = Math.max(4, t * maxHalfW * 0.88);
-        const x = treeCx + ((idx % 2 === 0 ? 1 : -1) * ((idx * 31) % 100) / 100) * halfW;
+        const halfW = Math.max(3, t * maxHalfW * 0.85);
+        const offsetRatio = (((idx * 53) % 100) / 100) * 2 - 1;
+        const x = treeCx + offsetRatio * halfW;
         return {
           x,
           y,
           t,
-          r: 2.4 + (idx % 3) * 0.8,
-          color: theme.ornamentColors[idx % theme.ornamentColors.length],
-          phase: idx * 0.7
+          r: 2.2 + (idx % 3) * 0.9,
+          color: "#ffffff",
+          glow: theme.ornamentColors[idx % theme.ornamentColors.length],
+          phase: idx * 0.65
         };
       });
+
+      // 懸掛彩球飾品（hangOrnaments）
+      xtOrnaments = Array.from({ length: 34 }, (_, idx) => {
+        const t = 0.2 + ((idx * 43) % 75) / 100;
+        const y = treeTop + t * treeHeight;
+        const halfW = Math.max(4, t * maxHalfW * 0.9);
+        const side = idx % 2 === 0 ? 1 : -1;
+        const mag = ((idx * 29) % 90) / 100;
+        const x = treeCx + side * mag * halfW;
+        return {
+          x,
+          y,
+          t,
+          r: 2.3 + (idx % 3) * 0.75,
+          color: theme.ornamentColors[idx % theme.ornamentColors.length],
+          phase: idx * 0.55
+        };
+      });
+    }
+
+    function drawSubtleCodeOverlay(ctx, elapsedSec) {
+      if (xtWidth < 420) return;
+      const startX = Math.max(18, xtWidth * 0.035);
+      const startY = Math.max(104, xtHeight * 0.22);
+      const lineH = 17;
+      const visibleCount = Math.min(
+        VIDEO_CODE_LINES.length,
+        Math.floor(Math.max(0, elapsedSec - 0.4) / 0.65) + 2
+      );
+
+      ctx.save();
+      ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "rgba(180, 174, 212, 0.26)";
+
+      for (let i = 0; i < visibleCount; i++) {
+        ctx.fillText(VIDEO_CODE_LINES[i], startX, startY + i * lineH);
+      }
+      ctx.restore();
     }
 
     function drawStarShape(ctx, cx, cy, spikes, outerR, innerR, color, alpha, rotAngle = 0) {
@@ -3115,6 +3190,16 @@
       ctx.translate(cx, cy);
       ctx.rotate(rotAngle);
       ctx.globalAlpha = Math.min(1, alpha);
+
+      // 柔和星芒光暈
+      const radGrad = ctx.createRadialGradient(0, 0, 1, 0, 0, outerR * 2.4);
+      radGrad.addColorStop(0, color);
+      radGrad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = radGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, outerR * 2.4, 0, Math.PI * 2);
+      ctx.fill();
+
       ctx.beginPath();
       let rot = (Math.PI / 2) * 3;
       const step = Math.PI / spikes;
@@ -3135,16 +3220,16 @@
 
     function drawApexHalo(ctx, cx, cy, progress, theme) {
       if (progress <= 0 || progress >= 1) return;
-      const radius = 10 + progress * 68;
-      const alpha = (1 - progress) * 0.7;
+      const radius = 8 + progress * 72;
+      const alpha = (1 - progress) * 0.65;
       ctx.save();
       ctx.globalAlpha = Math.max(0, alpha);
       ctx.beginPath();
-      ctx.ellipse(cx, cy + 5, radius * 1.3, radius * 0.45, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy + 4, radius * 1.35, radius * 0.42, 0, 0, Math.PI * 2);
       ctx.strokeStyle = theme.haloColor;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.4;
       ctx.shadowColor = theme.haloColor;
-      ctx.shadowBlur = 12;
+      ctx.shadowBlur = 10;
       ctx.stroke();
       ctx.restore();
     }
@@ -3152,20 +3237,20 @@
     function drawAuroraWaves(ctx, elapsedSec, progress, theme) {
       if (progress <= 0) return;
       const bands = [
-        { baseY: xtHeight * 0.14, amp: 18, freq: 0.015, speed: 1.35, color: theme.auroraColors[0] },
-        { baseY: xtHeight * 0.22, amp: 22, freq: 0.012, speed: 0.95, color: theme.auroraColors[1] },
-        { baseY: xtHeight * 0.10, amp: 14, freq: 0.02, speed: 1.65, color: theme.auroraColors[2] }
+        { baseY: xtHeight * 0.14, amp: 20, freq: 0.011, speed: 1.1, color: theme.auroraColors[0] },
+        { baseY: xtHeight * 0.21, amp: 24, freq: 0.009, speed: 0.8, color: theme.auroraColors[1] },
+        { baseY: xtHeight * 0.10, amp: 15, freq: 0.015, speed: 1.35, color: theme.auroraColors[2] }
       ];
 
       ctx.save();
-      ctx.globalAlpha = Math.min(1, progress);
+      ctx.globalAlpha = Math.min(1, progress * 1.15);
       bands.forEach((b) => {
         ctx.beginPath();
         ctx.moveTo(0, b.baseY);
-        for (let x = 0; x <= xtWidth; x += 10) {
+        for (let x = 0; x <= xtWidth; x += 12) {
           const y = b.baseY
             + Math.sin(x * b.freq + elapsedSec * b.speed) * b.amp
-            + Math.cos(x * b.freq * 0.55 - elapsedSec * 0.65) * (b.amp * 0.55);
+            + Math.cos(x * b.freq * 0.55 - elapsedSec * 0.55) * (b.amp * 0.6);
           ctx.lineTo(x, y);
         }
         ctx.lineTo(xtWidth, 0);
@@ -3181,12 +3266,12 @@
     let scriptOffCtx = null;
 
     function getGreetingLayout() {
-      const { treeCx, treeTop, treeHeight } = getTreeGeometry();
-      const fontSize1 = Math.max(24, Math.min(38, Math.floor(xtWidth * 0.072)));
-      const fontSize2 = Math.max(26, Math.min(42, Math.floor(xtWidth * 0.078)));
-      const xPos = Math.min(xtWidth * 0.72, treeCx + Math.max(110, xtWidth * 0.34));
+      const { treeCx, treeTop, treeHeight, maxHalfW } = getTreeGeometry();
+      const fontSize = Math.max(26, Math.min(44, Math.floor(xtWidth * 0.052)));
+      const idealX = treeCx + maxHalfW + fontSize * 2.35;
+      const xPos = Math.min(xtWidth - fontSize * 2.2, Math.max(xtWidth * 0.58, idealX));
       const yPos = treeTop + treeHeight * 0.44;
-      return { xPos, yPos, fontSize1, fontSize2 };
+      return { xPos, yPos, fontSize };
     }
 
     function renderScriptTemplate(theme) {
@@ -3200,7 +3285,7 @@
       scriptOffCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       scriptOffCtx.clearRect(0, 0, xtWidth, xtHeight);
 
-      const { xPos, yPos, fontSize1, fontSize2 } = getGreetingLayout();
+      const { xPos, yPos, fontSize } = getGreetingLayout();
 
       scriptOffCtx.save();
       scriptOffCtx.textAlign = "center";
@@ -3208,12 +3293,8 @@
       scriptOffCtx.fillStyle = theme.scriptColor;
       scriptOffCtx.shadowColor = theme.scriptGlow;
       scriptOffCtx.shadowBlur = 14;
-
-      scriptOffCtx.font = `italic 700 ${fontSize1}px "Brush Script MT", "Snell Roundhand", "Segoe Script", cursive`;
-      scriptOffCtx.fillText("Merry", xPos, yPos - fontSize1 * 0.58);
-
-      scriptOffCtx.font = `italic 700 ${fontSize2}px "Brush Script MT", "Snell Roundhand", "Segoe Script", cursive`;
-      scriptOffCtx.fillText("Christmas", xPos, yPos + fontSize2 * 0.56);
+      scriptOffCtx.font = `italic 700 ${fontSize}px "Brush Script MT", "Snell Roundhand", "Segoe Script", "Apple Chancery", cursive`;
+      scriptOffCtx.fillText("Merry Christmas", xPos, yPos);
       scriptOffCtx.restore();
     }
 
@@ -3221,32 +3302,36 @@
       if (progress <= 0) return;
       renderScriptTemplate(theme);
 
-      const { xPos, yPos, fontSize2 } = getGreetingLayout();
-      const boxWidth = Math.max(140, fontSize2 * 5.4);
-      const boxHeight = Math.max(90, fontSize2 * 2.8);
-      const boxLeft = Math.max(12, xPos - boxWidth * 0.52);
-      const boxTop = Math.max(60, yPos - boxHeight * 0.52);
+      const { xPos, yPos, fontSize } = getGreetingLayout();
+      const boxWidth = Math.max(180, fontSize * 7.8);
+      const boxHeight = Math.max(64, fontSize * 2.1);
+      const boxLeft = xPos - boxWidth * 0.52;
+      const boxTop = yPos - boxHeight * 0.52;
 
-      const sweepX = boxLeft + boxWidth * Math.min(1, progress * 1.15);
-      const waveY = boxTop + boxHeight * (0.25 + 0.5 * ((progress * 2.2) % 1)) + Math.sin(elapsedSec * 9) * 6;
+      const clampedP = Math.min(1, progress);
+      const sweepX = boxLeft + boxWidth * clampedP;
+      const tipY = yPos + Math.sin(clampedP * Math.PI * 5 + elapsedSec * 6) * (fontSize * 0.22);
 
       ctx.save();
-      ctx.globalAlpha = Math.min(0.22, progress * 0.25);
+      // 淡淡底稿
+      ctx.globalAlpha = Math.min(0.18, clampedP * 0.2);
       ctx.drawImage(scriptOffscreen, 0, 0, xtWidth, xtHeight);
 
+      // 由左向右手寫顯現
       ctx.beginPath();
       ctx.rect(boxLeft, boxTop, Math.max(0, sweepX - boxLeft), boxHeight);
       ctx.clip();
 
-      ctx.globalAlpha = Math.min(1, progress * 1.25);
+      ctx.globalAlpha = Math.min(1, clampedP * 1.25);
       ctx.drawImage(scriptOffscreen, 0, 0, xtWidth, xtHeight);
       ctx.restore();
 
-      if (progress < 1) {
+      // 手寫光點（moth）
+      if (clampedP < 1) {
         ctx.save();
-        ctx.globalAlpha = 0.92;
+        ctx.globalAlpha = 0.95;
         ctx.beginPath();
-        ctx.arc(sweepX, waveY, 3, 0, Math.PI * 2);
+        ctx.arc(sweepX, tipY, 2.8, 0, Math.PI * 2);
         ctx.fillStyle = theme.scriptColor;
         ctx.shadowColor = theme.scriptGlow;
         ctx.shadowBlur = 14;
@@ -3262,9 +3347,10 @@
 
       xtCtx.clearRect(0, 0, xtWidth, xtHeight);
 
+      // 背景星海
       xtBgStars.forEach((s) => {
         s.phase += s.speed;
-        const a = 0.2 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+        const a = 0.18 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
         xtCtx.save();
         xtCtx.globalAlpha = a;
         xtCtx.beginPath();
@@ -3274,22 +3360,25 @@
         xtCtx.restore();
       });
 
-      const cycleSec = elapsedSec % 13.5;
+      drawSubtleCodeOverlay(xtCtx, elapsedSec);
+
+      // 完整演出循環約 19.5 秒（與影片節奏一致）
+      const cycleSec = elapsedSec % 19.5;
       const { treeCx, treeTop, treeBottom, treeHeight } = getTreeGeometry();
 
-      const streamProgress = Math.max(0, Math.min(1, (cycleSec - 0.7) / 3.0));
-      if (streamProgress > 0 && cycleSec < 4.5) {
-        const fadeOut = cycleSec > 3.5 ? Math.max(0, 1 - (cycleSec - 3.5) / 1.0) : 1;
-        xtRisingStream.forEach((p) => {
-          if (p.u <= streamProgress) {
-            p.phase += 0.06;
-            const curveX = xtWidth * 0.52
-              + Math.sin(p.u * Math.PI * 3.2 - elapsedSec * 1.4) * (xtWidth * 0.16)
-              + (treeCx - xtWidth * 0.52) * Math.pow(p.u, 1.4)
-              + p.jitterX;
-            const curveY = (treeBottom + 24 - p.u * (treeHeight + 24)) + p.jitterY;
+      // 1. 風起星塵盤旋上升（0.6s ~ 4.2s）
+      const windP = Math.max(0, Math.min(1, (cycleSec - 0.6) / 3.2));
+      if (windP > 0 && cycleSec < 5.0) {
+        const fadeOut = cycleSec > 3.8 ? Math.max(0, 1 - (cycleSec - 3.8) / 1.2) : 1;
+        xtWindParticles.forEach((p) => {
+          if (p.u <= windP) {
+            p.phase += 0.055;
+            const curveX = treeCx
+              + Math.sin(p.u * Math.PI * 3.4 - elapsedSec * 1.25) * (xtWidth * 0.14) * (1 - p.u * 0.55)
+              + p.swirl * (1 - p.u * 0.45);
+            const curveY = (treeBottom + 28 - p.u * (treeHeight + 28)) + p.vertJitter * (1 - p.u * 0.5);
             xtCtx.save();
-            xtCtx.globalAlpha = fadeOut * (0.45 + 0.5 * Math.sin(p.phase));
+            xtCtx.globalAlpha = fadeOut * (0.4 + 0.55 * Math.sin(p.phase));
             xtCtx.beginPath();
             xtCtx.arc(curveX, curveY, p.r, 0, Math.PI * 2);
             xtCtx.fillStyle = p.color;
@@ -3299,26 +3388,30 @@
         });
       }
 
-      const treeGrowP = Math.max(0, Math.min(1, (cycleSec - 3.4) / 4.1));
-      const haloP = Math.max(0, Math.min(1, (cycleSec - 7.4) / 1.1));
-      const starP = Math.max(0, Math.min(1, (cycleSec - 7.5) / 0.8));
-      const auroraP = Math.max(0, Math.min(1, (cycleSec - 8.3) / 1.9));
-      const greetingP = Math.max(0, Math.min(1, (cycleSec - 10.2) / 2.1));
+      // 2. 聖誕樹粒子生長、燈串、光球、飾品、樹幹（2.6s ~ 7.6s）
+      const treeGrowP = Math.max(0, Math.min(1, (cycleSec - 2.6) / 4.6));
+      // 3. 樹頂星星與光暈（7.2s ~ 8.8s）
+      const haloP = Math.max(0, Math.min(1, (cycleSec - 7.2) / 1.2));
+      const starP = Math.max(0, Math.min(1, (cycleSec - 7.4) / 0.9));
+      // 4. 極光喚醒（8.2s ~ 10.5s）
+      const auroraP = Math.max(0, Math.min(1, (cycleSec - 8.2) / 2.2));
+      // 5. 連筆手寫 Merry Christmas（10.2s ~ 13.0s，之後保持亮起）
+      const greetingP = Math.max(0, Math.min(1, (cycleSec - 10.2) / 2.6));
 
       drawAuroraWaves(xtCtx, elapsedSec, auroraP, theme);
 
-      if (treeGrowP > 0.35) {
-        const trunkAlpha = Math.min(1, (treeGrowP - 0.35) / 0.35);
+      if (treeGrowP > 0.45) {
+        const trunkAlpha = Math.min(1, (treeGrowP - 0.45) / 0.35);
         xtCtx.save();
         xtCtx.globalAlpha = trunkAlpha;
         xtCtx.fillStyle = theme.trunkColor;
-        xtCtx.fillRect(treeCx - 6, treeBottom - 2, 12, 16);
+        xtCtx.fillRect(treeCx - 5.5, treeBottom - 1, 11, 16);
         xtCtx.restore();
       }
 
       xtTreeNodes.forEach((n) => {
         if (treeGrowP >= n.hRatio) {
-          n.twinkle += 0.055;
+          n.twinkle += 0.05;
           const pulse = 0.72 + 0.28 * Math.sin(n.twinkle);
           xtCtx.save();
           xtCtx.globalAlpha = n.alpha * pulse;
@@ -3332,15 +3425,31 @@
 
       xtGarlandNodes.forEach((g) => {
         if (treeGrowP >= g.t) {
-          g.phase += 0.075;
-          const glow = 0.55 + 0.45 * Math.sin(g.phase);
+          g.phase += 0.07;
+          const glow = 0.52 + 0.48 * Math.sin(g.phase);
           xtCtx.save();
           xtCtx.globalAlpha = glow;
           xtCtx.beginPath();
           xtCtx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
           xtCtx.fillStyle = g.color;
           xtCtx.shadowColor = g.color;
-          xtCtx.shadowBlur = 6;
+          xtCtx.shadowBlur = 7;
+          xtCtx.fill();
+          xtCtx.restore();
+        }
+      });
+
+      xtOrbs.forEach((b) => {
+        if (treeGrowP >= b.t) {
+          b.phase += 0.055;
+          const glow = 0.55 + 0.45 * Math.sin(b.phase);
+          xtCtx.save();
+          xtCtx.globalAlpha = glow;
+          xtCtx.beginPath();
+          xtCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          xtCtx.fillStyle = b.color;
+          xtCtx.shadowColor = b.glow;
+          xtCtx.shadowBlur = 11;
           xtCtx.fill();
           xtCtx.restore();
         }
@@ -3365,14 +3474,14 @@
       drawApexHalo(xtCtx, treeCx, treeTop - 10, haloP, theme);
       if (starP > 0) {
         const scale = 0.35 + 0.65 * Math.min(1, starP);
-        const gentleSpin = Math.sin(elapsedSec * 1.4) * 0.08;
+        const gentleSpin = Math.sin(elapsedSec * 1.2) * 0.06;
         drawStarShape(
           xtCtx,
           treeCx,
           treeTop - 10,
           5,
-          12 * scale,
-          5.2 * scale,
+          13 * scale,
+          5.5 * scale,
           theme.starColor,
           starP,
           gentleSpin
