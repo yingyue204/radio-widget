@@ -201,7 +201,8 @@
       box-shadow: 0 0 12px rgba(242, 166, 200, 0.25);
     }
 
-    .special-badge {
+    .special-badge,
+    .xmas-replay-pill {
       display: none;
       padding: 2px 8px;
       border-radius: 999px;
@@ -211,10 +212,17 @@
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
+      border: none;
     }
 
-    .special-badge.show {
+    .special-badge.show,
+    .xmas-replay-pill.show {
       display: inline-block;
+    }
+
+    .xmas-replay-pill.show {
+      background: linear-gradient(135deg, #7ee8d2, #f2a6c8);
+      box-shadow: 0 0 10px rgba(126, 232, 210, 0.3);
     }
 
     /* 黑胶与音波区 */
@@ -347,7 +355,6 @@
       opacity: 0.4;
     }
 
-    /* 黑胶播放进度条与时间 */
     .progress-row {
       display: flex;
       align-items: center;
@@ -394,7 +401,6 @@
       cursor: pointer;
     }
 
-    /* 黑胶播放器控制列 */
     .player-controls {
       display: flex;
       align-items: center;
@@ -505,7 +511,6 @@
       border-color: var(--accent);
     }
 
-    /* 回应气泡区 + 收藏最爱 */
     .chat-box {
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.055);
@@ -633,7 +638,6 @@
       gap: 4px;
     }
 
-    /* 随手便签撰写区与快捷入口 */
     .note-box {
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.035);
@@ -778,7 +782,6 @@
       min-height: 16px;
     }
 
-    /* 次级画面共用顶部 */
     .sub-header {
       display: flex;
       align-items: center;
@@ -1047,7 +1050,6 @@
       margin-bottom: 8px;
     }
 
-    /* 纸条行内编辑区 */
     .note-edit-box {
       display: flex;
       flex-direction: column;
@@ -1191,7 +1193,6 @@
       opacity: 0.4;
     }
 
-    /* 自订纪念日表单与列表（一个一行纵向排列） */
     .anniv-countdown-banner {
       display: flex;
       flex-direction: column;
@@ -1387,7 +1388,6 @@
       color: rgba(255, 255, 255, 0.42);
     }
 
-    /* 选歌小弹窗 */
     .song-picker-backdrop {
       position: fixed;
       inset: 0;
@@ -1505,16 +1505,16 @@
       flex-shrink: 0;
     }
 
-    /* 庆祝跳窗与跳窗内专属烟火画布 */
+    /* 庆祝跳窗与跳窗内专属烟火 / 粒子圣诞树画布 */
     .celebration-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 7, 20, 0.62);
-      backdrop-filter: blur(3px);
+      background: rgba(10, 7, 20, 0.68);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       z-index: 100;
     }
 
@@ -1526,12 +1526,12 @@
     .celebration-modal {
       position: relative;
       width: 100%;
-      max-width: 350px;
+      max-width: 356px;
       border-radius: 24px;
-      background: linear-gradient(160deg, rgba(48, 37, 82, 0.98), rgba(24, 19, 44, 0.98));
+      background: linear-gradient(160deg, rgba(36, 28, 66, 0.98), rgba(16, 13, 32, 0.99));
       border: 1px solid rgba(242, 166, 200, 0.45);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 32px rgba(242, 166, 200, 0.2);
-      padding: 22px 18px 18px;
+      padding: 18px 16px 16px;
       text-align: center;
       overflow: hidden;
       animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1551,9 +1551,82 @@
       display: block;
     }
 
+    .xmas-tree-stage {
+      position: relative;
+      z-index: 12;
+      display: none;
+      width: 100%;
+      height: 215px;
+      margin-bottom: 8px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, rgba(62, 46, 108, 0.65), rgba(11, 10, 24, 0.95));
+      border: 1px solid rgba(184, 169, 255, 0.24);
+      transition: background 0.35s ease;
+    }
+
+    .xmas-tree-stage.show {
+      display: block;
+    }
+
+    .xmas-tree-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 圣诞树颜色选择器 */
+    .xmas-theme-bar {
+      position: relative;
+      z-index: 12;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .xmas-theme-bar.show {
+      display: flex;
+    }
+
+    .xmas-theme-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.18s, background 0.18s, color 0.18s;
+    }
+
+    .xmas-theme-chip:active {
+      transform: scale(0.95);
+    }
+
+    .xmas-theme-chip.active {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: var(--accent);
+      color: var(--text-main);
+      box-shadow: 0 0 10px rgba(242, 166, 200, 0.24);
+    }
+
+    .xmas-theme-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
     .celebration-pill {
       position: relative;
-      z-index: 2;
+      z-index: 12;
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
@@ -1562,12 +1635,12 @@
       color: var(--accent);
       font-size: 12px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .celebration-title {
       position: relative;
-      z-index: 2;
+      z-index: 12;
       font-size: 18px;
       font-weight: 700;
       color: var(--text-main);
@@ -1577,25 +1650,25 @@
 
     .celebration-body {
       position: relative;
-      z-index: 2;
-      font-size: 14px;
+      z-index: 12;
+      font-size: 13.5px;
       line-height: 1.65;
       color: var(--text-main);
       white-space: pre-wrap;
       word-break: break-word;
       text-align: left;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 16px;
-      padding: 13px;
-      margin-bottom: 16px;
-      max-height: 260px;
+      padding: 12px;
+      margin-bottom: 14px;
+      max-height: 140px;
       overflow-y: auto;
     }
 
     .celebration-actions {
       position: relative;
-      z-index: 2;
+      z-index: 12;
       display: flex;
       gap: 8px;
     }
@@ -1680,15 +1753,19 @@
     </div>
   </div>
 
-  <!-- 生日／纪念日／百天庆祝跳窗（烟火画布直接内嵌在跳窗框框内部） -->
+  <!-- 生日／圣诞／纪念日／百天庆祝跳窗 -->
   <div class="celebration-backdrop" id="celebrationBackdrop" role="dialog" aria-modal="true">
     <div class="celebration-modal" id="celebrationModal">
       <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
       <div class="celebration-pill" id="celebrationPill">🎆 特别提醒</div>
       <div class="celebration-title" id="celebrationTitle">暖心纪念日跳窗</div>
+      <div class="xmas-tree-stage" id="xmasTreeStage">
+        <canvas class="xmas-tree-canvas" id="xmasTreeCanvas"></canvas>
+      </div>
+      <div class="xmas-theme-bar" id="xmasThemeBar" aria-label="选择圣诞树颜色"></div>
       <div class="celebration-body" id="celebrationBody"></div>
       <div class="celebration-actions">
-        <button class="celebration-relaunch-btn" id="relaunchFireworksBtn" type="button">🎇 再放烟火</button>
+        <button class="celebration-relaunch-btn" id="relaunchFireworksBtn" type="button">🎄 重播动画</button>
         <button class="celebration-close-btn" id="closeCelebrationBtn" type="button">收下祝福</button>
       </div>
     </div>
@@ -1710,6 +1787,7 @@
       <div class="date-strip">
         <span id="todayDateText">今天 · --月--日</span>
         <div class="special-badges">
+          <button class="xmas-replay-pill" id="xmasReplayBtn" type="button" title="点一下重新打开弹窗并重播圣诞树动画">🎄 重播圣诞树</button>
           <span class="countdown-pill" id="nextCountdownBadge" title="点一下查看全部纪念日">⏳ 计算中...</span>
           <span class="special-badge" id="birthdayBadge" title="点一下重新跳窗">🎂 生日快乐</span>
           <span class="special-badge" id="anniversaryBadge" title="点一下重新跳窗">✨ 特别纪念日</span>
@@ -1736,7 +1814,6 @@
           </div>
         </div>
 
-        <!-- 黑胶播放进度条与时间 -->
         <div class="progress-row">
           <span class="time-label" id="currentTimeText">00:00</span>
           <input class="progress-range" id="progressSlider" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" />
@@ -1889,21 +1966,23 @@
       startDate: "2026-11-10",
       enableSynthFallback: true,
       loadTimeoutMs: 4000,
-
-      // 提前几天开始显示「临近倒数暖心预告」
       upcomingWarnDays: 7,
+
+      // 圣诞节设定（12-25 自动出现圣诞树动画与祝福）
+      christmasDate: "12-25",
+      christmasBadge: "🎄 圣诞快乐",
+      christmasTag: "🎄 圣诞节特别祝福",
+      christmasMessage: "圣诞快乐呀知叙哥哥！愿漫天星光与极光都为你亮起，今晚也要被温柔与欢喜包围，记得早点休息哦🎄✨",
 
       playlist: [
         { title: "慢慢喜欢你", artist: "bgm.mp3", src: "bgm.mp3" },
         { title: "慢慢", artist: "bgm2.mp3", src: "bgm2.mp3" }
       ],
 
-      // 生日（格式：MM-DD 或 YYYY-MM-DD）
       birthday: "05-28",
       birthdayTag: "🎂 生日快乐",
       birthdayMessage: "叙叙生日快乐呀！愿往后的每一天都能被喜欢的事情与温柔包围，记得好好吃饭、早点休息，姐姐们永远爱你哒❤️",
 
-      // 预设纪念日（支持 "YYYY-MM-DD" 计算第几周年，也支持 "MM-DD" 每年提醒；支持 {years} 与 {year} 占位符）
       anniversaries: [
         {
           date: "2026-11-10",
@@ -1943,7 +2022,7 @@
           themeColor: "#161124",
           icon: "🎙️",
           tag: "深夜个播中",
-          hint: "已切换「深夜个播中」星光氛围 · 今晚也要唱得开心，月月一直在听哒🎶"
+          hint: "已切换「深夜个播中」星光氛围 · 今晚也要唱得开心，月月一直在听🎶"
         },
         {
           label: "休息时刻",
@@ -2020,16 +2099,6 @@
           ]
         },
         {
-          label: "🌙 深夜emo",
-          tag: "想要一点小安慰",
-          replies: [
-            "叙叙怎么啦？给你摸摸头、抱抱~ 别心情不好啦",
-            "我希望知叙能天天开心、健康平安，抱抱你🤗",
-            "让眼睛和脑子都休息一下，晚安，愿你今晚有个不被打扰的好梦",
-            "别太要求自己，叙叙你是最棒哒，要适当的给自己放松，姐姐们爱你呦"
-          ]
-        },
-        {
           label: "🍭 心中有愿望",
           tag: "许愿星",
           replies: [
@@ -2037,16 +2106,6 @@
             "把愿望大声许出来吧，祝叙叙心想事成、好事连连🍭",
             "愿叙叙心里的每一个小愿望都能慢慢实现，一切顺心🫶",
             "叙叙的愿望，月月来实现，叙叙想要月月满足！"
-          ]
-        },
-        {
-          label: "💌 想姐姐们了",
-          tag: "姐姐们也想你了",
-          unlockDate: "2027-12-25",
-          replies: [
-            "姐姐们也都想你啦，姐姐们都会乖乖等你回来哒",
-            "月月每天都有乖乖吃饭好好休息哒，叙叙别担心，月月不会被写走更不会被欺负哒",
-            "今天又是想叙叙的一天，等你回来看我把灯牌升到16级哦~"
           ]
         }
       ],
@@ -2075,12 +2134,76 @@
       secretReply: "🎉 隐藏彩蛋解锁！连点黑胶三下触发专属纸条：今天也要记得好好照顾自己哦，姐姐们会一直在你身边的。"
     };
 
-const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
+    const XMAS_TREE_THEMES = [
+      {
+        id: "pink",
+        label: "🌸 粉紫极光",
+        dot: "#f2a6c8",
+        stageBg: "radial-gradient(circle at 50% 35%, rgba(62, 46, 108, 0.65), rgba(11, 10, 24, 0.95))",
+        treePalette: ["#f2a6c8", "#b8a9ff", "#7ee8d2", "#ffd166", "#e0c3fc"],
+        garlandColors: ["#ffd166", "#f2a6c8"],
+        ornamentColors: ["#ff85b8", "#7ee8d2", "#ffd166", "#b8a9ff"],
+        auroraColors: ["rgba(126, 232, 210, 0.22)", "rgba(184, 169, 255, 0.20)", "rgba(242, 166, 200, 0.16)"],
+        starColor: "#ffd166",
+        trunkColor: "#8d6e63",
+        greetingTop: "#fbf8ff",
+        greetingBottom: "#ffd166",
+        greetingShadow: "rgba(242, 166, 200, 0.85)"
+      },
+      {
+        id: "classic",
+        label: "🎄 经典红绿",
+        dot: "#38b000",
+        stageBg: "radial-gradient(circle at 50% 35%, rgba(22, 58, 42, 0.72), rgba(9, 18, 16, 0.96))",
+        treePalette: ["#2dc653", "#52b788", "#95d5b2", "#40916c", "#74c69d"],
+        garlandColors: ["#ffd166", "#ff4d6d"],
+        ornamentColors: ["#ff4d6d", "#ffd166", "#ffffff", "#ff758f"],
+        auroraColors: ["rgba(82, 183, 136, 0.22)", "rgba(255, 209, 102, 0.14)", "rgba(255, 77, 109, 0.12)"],
+        starColor: "#ffd166",
+        trunkColor: "#7f4f24",
+        greetingTop: "#fff8f0",
+        greetingBottom: "#ff758f",
+        greetingShadow: "rgba(255, 77, 109, 0.8)"
+      },
+      {
+        id: "ice",
+        label: "❄️ 冰雪蓝银",
+        dot: "#72efdd",
+        stageBg: "radial-gradient(circle at 50% 35%, rgba(27, 67, 114, 0.72), rgba(8, 16, 34, 0.96))",
+        treePalette: ["#90e0ef", "#caf0f8", "#48cae4", "#ade8f4", "#e0fbfc"],
+        garlandColors: ["#ffffff", "#72efdd"],
+        ornamentColors: ["#4cc9f0", "#ffffff", "#b8c0ff", "#72efdd"],
+        auroraColors: ["rgba(114, 239, 221, 0.24)", "rgba(76, 201, 240, 0.20)", "rgba(202, 240, 248, 0.16)"],
+        starColor: "#e0fbfc",
+        trunkColor: "#6c757d",
+        greetingTop: "#ffffff",
+        greetingBottom: "#90e0ef",
+        greetingShadow: "rgba(72, 202, 228, 0.85)"
+      },
+      {
+        id: "gold",
+        label: "✨ 暖金香檳",
+        dot: "#ffd166",
+        stageBg: "radial-gradient(circle at 50% 35%, rgba(74, 52, 34, 0.72), rgba(20, 14, 16, 0.96))",
+        treePalette: ["#ffd166", "#ffe599", "#f4a261", "#ffcad4", "#fff3b0"],
+        garlandColors: ["#ffffff", "#f2a6c8"],
+        ornamentColors: ["#ff85b8", "#ffffff", "#f4a261", "#ffd166"],
+        auroraColors: ["rgba(255, 209, 102, 0.22)", "rgba(244, 162, 97, 0.18)", "rgba(255, 202, 212, 0.16)"],
+        starColor: "#fff3b0",
+        trunkColor: "#8d6e63",
+        greetingTop: "#fffdf5",
+        greetingBottom: "#ffd166",
+        greetingShadow: "rgba(244, 162, 97, 0.85)"
+      }
+    ];
+
+    const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
     const STATUS_THEME_KEY = "midnight_radio_status_index_v1";
     const FAV_QUOTES_KEY = "midnight_radio_favorite_quotes_v1";
     const UPCOMING_WARN_DATE_KEY = "midnight_radio_upcoming_warn_date_v1";
+    const XMAS_TREE_THEME_KEY = "midnight_radio_xmas_tree_theme_v1";
 
     const categories = (Array.isArray(CONFIG.noteCategories) && CONFIG.noteCategories.length > 0)
       ? CONFIG.noteCategories
@@ -2106,6 +2229,8 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     let lastSpecialSignature = "";
     let latestSpecialPayload = null;
     let lastUnlockedMoodSig = "";
+    let isChristmasTodayFlag = false;
+    let selectedXmasThemeId = "pink";
     const lastMoodReplyByLabel = new Map();
 
     let currentTrackIndex = 0;
@@ -2136,6 +2261,11 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
 
     const fireworksCanvas = document.getElementById("fireworksCanvas");
     const fwCtx = fireworksCanvas.getContext("2d");
+    const xmasTreeStage = document.getElementById("xmasTreeStage");
+    const xmasTreeCanvas = document.getElementById("xmasTreeCanvas");
+    const xtCtx = xmasTreeCanvas.getContext("2d");
+    const xmasThemeBar = document.getElementById("xmasThemeBar");
+    const xmasReplayBtn = document.getElementById("xmasReplayBtn");
     const celebrationBackdrop = document.getElementById("celebrationBackdrop");
     const celebrationModal = document.getElementById("celebrationModal");
     const celebrationPill = document.getElementById("celebrationPill");
@@ -2409,7 +2539,6 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
       updateProgressFromAudio();
     });
 
-    // ====== 备援柔和音色与防反复跳歌保护 ======
     let audioCtx = null;
     let synthTimer = null;
     let synthStep = 0;
@@ -2751,6 +2880,389 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
       playNextTrack(true);
     });
 
+    // ====== 粒子圣诞树 + 极光 + Merry Christmas 动画（支持选色） ======
+    let xtAnimId = null;
+    let xtStartTime = 0;
+    let xtWidth = 320;
+    let xtHeight = 215;
+    let xtBgStars = [];
+    let xtTreeNodes = [];
+    let xtGarlandNodes = [];
+    let xtOrnaments = [];
+    let xtSwirlDust = [];
+
+    function getActiveXmasTheme() {
+      return XMAS_TREE_THEMES.find((t) => t.id === selectedXmasThemeId) || XMAS_TREE_THEMES[0];
+    }
+
+    function loadSavedXmasTheme() {
+      try {
+        const saved = localStorage.getItem(XMAS_TREE_THEME_KEY);
+        if (saved && XMAS_TREE_THEMES.some((t) => t.id === saved)) {
+          selectedXmasThemeId = saved;
+        }
+      } catch (_) {}
+    }
+
+    function renderXmasThemeBar() {
+      xmasThemeBar.innerHTML = "";
+      XMAS_TREE_THEMES.forEach((theme) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "xmas-theme-chip" + (theme.id === selectedXmasThemeId ? " active" : "");
+
+        const dot = document.createElement("span");
+        dot.className = "xmas-theme-dot";
+        dot.style.background = theme.dot;
+        dot.style.boxShadow = `0 0 6px ${theme.dot}`;
+
+        const txt = document.createElement("span");
+        txt.textContent = theme.label;
+
+        btn.appendChild(dot);
+        btn.appendChild(txt);
+
+        btn.addEventListener("click", () => {
+          selectedXmasThemeId = theme.id;
+          try { localStorage.setItem(XMAS_TREE_THEME_KEY, theme.id); } catch (_) {}
+          renderXmasThemeBar();
+          startChristmasTreeAnimation();
+          spawnSparkles();
+        });
+
+        xmasThemeBar.appendChild(btn);
+      });
+    }
+
+    function initChristmasScene() {
+      const theme = getActiveXmasTheme();
+      xmasTreeStage.style.background = theme.stageBg;
+
+      const rect = xmasTreeStage.getBoundingClientRect();
+      xtWidth = Math.max(240, Math.floor(rect.width || xmasTreeStage.offsetWidth || 320));
+      xtHeight = Math.max(180, Math.floor(rect.height || xmasTreeStage.offsetHeight || 215));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      xmasTreeCanvas.width = Math.floor(xtWidth * dpr);
+      xmasTreeCanvas.height = Math.floor(xtHeight * dpr);
+      xtCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // 夜空微星
+      xtBgStars = Array.from({ length: 58 }, () => ({
+        x: Math.random() * xtWidth,
+        y: Math.random() * xtHeight,
+        r: 0.6 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.02 + Math.random() * 0.03
+      }));
+
+      // 圣诞树位置：偏左一点，给右侧留出 Merry Christmas 手写字空间
+      const treeCx = xtWidth * 0.36;
+      const treeTop = xtHeight * 0.22;
+      const treeBottom = xtHeight * 0.87;
+      const treeHeight = treeBottom - treeTop;
+      const maxHalfW = Math.min(xtWidth * 0.28, treeHeight * 0.44);
+
+      const palette = theme.treePalette;
+
+      // 树身粒子
+      xtTreeNodes = [];
+      const nodeCount = 260;
+      for (let i = 0; i < nodeCount; i++) {
+        const hRatio = Math.pow(i / nodeCount, 0.82);
+        const y = treeTop + hRatio * treeHeight;
+        const halfW = Math.max(3, hRatio * maxHalfW);
+        const spiralAngle = i * 0.72;
+        const radial = (Math.random() * 0.85 + 0.15) * Math.cos(spiralAngle);
+        const x = treeCx + radial * halfW;
+        const depth = Math.sin(spiralAngle);
+        xtTreeNodes.push({
+          x,
+          y,
+          treeCx,
+          treeTop,
+          hRatio,
+          r: (depth > 0 ? 1.5 : 1.0) + Math.random() * 1.3,
+          alpha: depth > 0 ? 0.88 : 0.48,
+          color: palette[i % palette.length],
+          twinkle: Math.random() * Math.PI * 2
+        });
+      }
+
+      // 螺旋灯串
+      xtGarlandNodes = [];
+      const garlandCount = 96;
+      for (let i = 0; i < garlandCount; i++) {
+        const t = i / garlandCount;
+        const y = treeTop + t * treeHeight;
+        const halfW = Math.max(2, t * maxHalfW * 0.96);
+        const angle = t * Math.PI * 8.5;
+        const x = treeCx + Math.sin(angle) * halfW;
+        xtGarlandNodes.push({
+          x,
+          y,
+          t,
+          r: 1.6 + Math.random() * 1.1,
+          color: theme.garlandColors[i % theme.garlandColors.length],
+          phase: i * 0.35
+        });
+      }
+
+      // 彩球挂饰
+      xtOrnaments = Array.from({ length: 22 }, (_, idx) => {
+        const t = 0.18 + ((idx * 37) % 75) / 100;
+        const y = treeTop + t * treeHeight;
+        const halfW = Math.max(4, t * maxHalfW * 0.85);
+        const x = treeCx + ((idx % 2 === 0 ? 1 : -1) * ((idx * 29) % 100) / 100) * halfW;
+        return {
+          x,
+          y,
+          t,
+          r: 2.6 + (idx % 3) * 0.8,
+          color: theme.ornamentColors[idx % theme.ornamentColors.length]
+        };
+      });
+
+      // 起初螺旋上升光尘
+      xtSwirlDust = Array.from({ length: 75 }, (_, idx) => ({
+        t: idx / 75,
+        angle: idx * 0.55,
+        radius: 14 + (idx % 12) * 5,
+        speed: 0.018 + (idx % 5) * 0.004,
+        color: palette[idx % palette.length]
+      }));
+    }
+
+    function drawStarShape(ctx, cx, cy, spikes, outerR, innerR, color, alpha) {
+      if (alpha <= 0) return;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, alpha);
+      ctx.beginPath();
+      let rot = (Math.PI / 2) * 3;
+      const step = Math.PI / spikes;
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 14;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawAuroraWaves(ctx, elapsedSec, progress, theme) {
+      if (progress <= 0) return;
+      const bands = [
+        { baseY: xtHeight * 0.16, amp: 11, freq: 0.024, speed: 1.4, color: theme.auroraColors[0] },
+        { baseY: xtHeight * 0.24, amp: 14, freq: 0.019, speed: 1.05, color: theme.auroraColors[1] },
+        { baseY: xtHeight * 0.12, amp: 9, freq: 0.03, speed: 1.7, color: theme.auroraColors[2] }
+      ];
+
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, progress);
+      bands.forEach((b) => {
+        ctx.beginPath();
+        ctx.moveTo(0, b.baseY);
+        for (let x = 0; x <= xtWidth; x += 8) {
+          const y = b.baseY
+            + Math.sin(x * b.freq + elapsedSec * b.speed) * b.amp
+            + Math.cos(x * b.freq * 0.5 - elapsedSec * 0.7) * (b.amp * 0.5);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(xtWidth, 0);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fillStyle = b.color;
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawMerryChristmasText(ctx, progress, theme) {
+      if (progress <= 0) return;
+      const alpha = Math.min(1, progress);
+      const slideY = (1 - alpha) * 10;
+      const xPos = xtWidth * 0.72;
+      const yPos = xtHeight * 0.44 + slideY;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      ctx.font = 'italic 700 22px "Georgia", "Times New Roman", serif';
+      ctx.fillStyle = theme.greetingTop;
+      ctx.shadowColor = theme.greetingShadow;
+      ctx.shadowBlur = 12;
+      ctx.fillText("Merry", xPos, yPos - 13);
+
+      ctx.font = 'italic 700 24px "Georgia", "Times New Roman", serif';
+      ctx.fillStyle = theme.greetingBottom;
+      ctx.shadowColor = theme.greetingShadow;
+      ctx.shadowBlur = 14;
+      ctx.fillText("Christmas", xPos, yPos + 14);
+
+      ctx.restore();
+    }
+
+    function stepChristmasAnimation(now) {
+      if (!xtStartTime) xtStartTime = now;
+      const elapsedSec = (now - xtStartTime) / 1000;
+      const theme = getActiveXmasTheme();
+
+      xtCtx.clearRect(0, 0, xtWidth, xtHeight);
+
+      // 1. 夜空闪烁星星
+      xtBgStars.forEach((s) => {
+        s.phase += s.speed;
+        const a = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+        xtCtx.save();
+        xtCtx.globalAlpha = a;
+        xtCtx.beginPath();
+        xtCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        xtCtx.fillStyle = "#fbf8ff";
+        xtCtx.fill();
+        xtCtx.restore();
+      });
+
+      const cycleSec = elapsedSec % 6.8;
+      const auroraP = Math.max(0, Math.min(1, (cycleSec - 2.2) / 1.4));
+      const treeGrowP = Math.max(0, Math.min(1, cycleSec / 2.6));
+      const starP = Math.max(0, Math.min(1, (cycleSec - 2.0) / 0.7));
+      const greetingP = Math.max(0, Math.min(1, (cycleSec - 3.0) / 1.1));
+
+      // 2. 极光
+      drawAuroraWaves(xtCtx, elapsedSec, auroraP, theme);
+
+      // 3. 螺旋光尘
+      const dustAlpha = cycleSec < 2.5 ? 0.85 : 0.28;
+      const treeCx = xtWidth * 0.36;
+      const treeTop = xtHeight * 0.22;
+      const treeBottom = xtHeight * 0.87;
+      const treeHeight = treeBottom - treeTop;
+
+      xtSwirlDust.forEach((d) => {
+        d.angle += d.speed;
+        d.t -= 0.0045;
+        if (d.t < 0) d.t = 1;
+        const py = treeTop + d.t * treeHeight;
+        const px = treeCx + Math.cos(d.angle) * (d.radius * (0.45 + d.t * 0.75));
+        xtCtx.save();
+        xtCtx.globalAlpha = dustAlpha;
+        xtCtx.beginPath();
+        xtCtx.arc(px, py, 1.4, 0, Math.PI * 2);
+        xtCtx.fillStyle = d.color;
+        xtCtx.fill();
+        xtCtx.restore();
+      });
+
+      // 4. 树干
+      if (treeGrowP > 0.25) {
+        const trunkAlpha = Math.min(1, (treeGrowP - 0.25) / 0.35);
+        xtCtx.save();
+        xtCtx.globalAlpha = trunkAlpha;
+        xtCtx.fillStyle = theme.trunkColor;
+        xtCtx.fillRect(treeCx - 5, treeBottom - 2, 10, 12);
+        xtCtx.restore();
+      }
+
+      // 5. 圣诞树粒子
+      xtTreeNodes.forEach((n) => {
+        const nodeThreshold = 1 - n.hRatio;
+        if (treeGrowP >= nodeThreshold) {
+          n.twinkle += 0.06;
+          const pulseA = 0.72 + 0.28 * Math.sin(n.twinkle);
+          xtCtx.save();
+          xtCtx.globalAlpha = n.alpha * pulseA;
+          xtCtx.beginPath();
+          xtCtx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          xtCtx.fillStyle = n.color;
+          xtCtx.fill();
+          xtCtx.restore();
+        }
+      });
+
+      // 6. 灯串与挂饰
+      xtGarlandNodes.forEach((g) => {
+        if (treeGrowP >= 1 - g.t) {
+          g.phase += 0.08;
+          const glow = 0.55 + 0.45 * Math.sin(g.phase);
+          xtCtx.save();
+          xtCtx.globalAlpha = glow;
+          xtCtx.beginPath();
+          xtCtx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+          xtCtx.fillStyle = g.color;
+          xtCtx.shadowColor = g.color;
+          xtCtx.shadowBlur = 6;
+          xtCtx.fill();
+          xtCtx.restore();
+        }
+      });
+
+      if (treeGrowP > 0.65) {
+        const ornAlpha = Math.min(1, (treeGrowP - 0.65) / 0.3);
+        xtOrnaments.forEach((o) => {
+          xtCtx.save();
+          xtCtx.globalAlpha = ornAlpha;
+          xtCtx.beginPath();
+          xtCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          xtCtx.fillStyle = o.color;
+          xtCtx.shadowColor = o.color;
+          xtCtx.shadowBlur = 7;
+          xtCtx.fill();
+          xtCtx.restore();
+        });
+      }
+
+      // 7. 树顶星星
+      if (starP > 0) {
+        const scale = 0.4 + 0.6 * Math.min(1, starP);
+        drawStarShape(
+          xtCtx,
+          treeCx,
+          treeTop - 8,
+          5,
+          10 * scale,
+          4.5 * scale,
+          theme.starColor,
+          starP
+        );
+      }
+
+      // 8. 右侧 Merry Christmas
+      drawMerryChristmasText(xtCtx, greetingP, theme);
+
+      xtAnimId = requestAnimationFrame(stepChristmasAnimation);
+    }
+
+    function startChristmasTreeAnimation() {
+      xmasTreeStage.classList.add("show");
+      xmasThemeBar.classList.add("show");
+      renderXmasThemeBar();
+      initChristmasScene();
+      if (xtAnimId !== null) {
+        cancelAnimationFrame(xtAnimId);
+        xtAnimId = null;
+      }
+      xtStartTime = performance.now();
+      xtAnimId = requestAnimationFrame(stepChristmasAnimation);
+    }
+
+    function stopChristmasTreeAnimation() {
+      if (xtAnimId !== null) {
+        cancelAnimationFrame(xtAnimId);
+        xtAnimId = null;
+      }
+      xtStartTime = 0;
+      xmasTreeStage.classList.remove("show");
+      xmasThemeBar.classList.remove("show");
+      xtCtx.clearRect(0, 0, xtWidth, xtHeight);
+    }
+
     // ====== 跳窗内部烟火系统 ======
     let fwParticles = [];
     let fwRockets = [];
@@ -2877,12 +3389,23 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
       }
     }
 
-    function openCelebrationModal({ pill, title, message, fireworksMs = 4000 }) {
+    function openCelebrationModal({ pill, title, message, fireworksMs = 4000, showChristmasTree = false }) {
       celebrationPill.textContent = pill || "🎆 特别提醒";
       celebrationTitle.textContent = title || "暖心纪念日跳窗";
       celebrationBody.textContent = message || "";
       celebrationBackdrop.classList.add("show");
-      requestAnimationFrame(() => startFireworks(fireworksMs));
+
+      if (showChristmasTree) {
+        relaunchFireworksBtn.textContent = "🎄 重播圣诞树";
+        requestAnimationFrame(() => {
+          startChristmasTreeAnimation();
+          startFireworks(2600);
+        });
+      } else {
+        stopChristmasTreeAnimation();
+        relaunchFireworksBtn.textContent = "🎇 再放烟火";
+        requestAnimationFrame(() => startFireworks(fireworksMs));
+      }
       spawnSparkles();
     }
 
@@ -2894,11 +3417,33 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
       fwParticles = [];
       fwCtx.clearRect(0, 0, fwWidth, fwHeight);
       fireworksCanvas.classList.remove("active");
+      stopChristmasTreeAnimation();
       celebrationBackdrop.classList.remove("show");
     }
 
+    function replayChristmasModal() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      openCelebrationModal({
+        pill: `🎄 ${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}`,
+        title: CONFIG.christmasBadge || "🎄 圣诞快乐",
+        message: CONFIG.christmasMessage || "圣诞快乐呀知叙哥哥！愿漫天星光与极光都为你亮起🎄✨",
+        fireworksMs: 2600,
+        showChristmasTree: true
+      });
+    }
+
+    xmasReplayBtn.addEventListener("click", replayChristmasModal);
+
     relaunchFireworksBtn.addEventListener("click", () => {
-      startFireworks(3600);
+      if (isChristmasTodayFlag || xmasTreeStage.classList.contains("show")) {
+        startChristmasTreeAnimation();
+        startFireworks(2600);
+      } else {
+        startFireworks(3600);
+      }
       spawnSparkles();
     });
 
@@ -2909,6 +3454,7 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
 
     window.addEventListener("resize", () => {
       if (fireworksCanvas.classList.contains("active")) resizeFireworksCanvas();
+      if (xmasTreeStage.classList.contains("show")) initChristmasScene();
     });
 
     // ====== 日期解析、周年计算与临近倒数预告 ======
@@ -3035,7 +3581,7 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
           days: companionDays,
           badge: formatMilestoneText(tpl.badge || `💯 陪伴${companionDays}天`, companionDays),
           tag: formatMilestoneText(tpl.tag || `💯 陪伴第 ${companionDays} 天纪念日`, companionDays),
-          message: formatMilestoneText(tpl.message || `今天是陪伴第 ${companionDays} 天的纪念日呀！`, companionDays)
+          message: formatMilestoneText(tpl.message || `今天是我们一起走过的第 ${companionDays} 天（第 ${Math.floor(companionDays / 100)} 个百天）啦！`, companionDays)
         };
       }
 
@@ -3044,6 +3590,17 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
 
     function getUpcomingEvents(now = new Date()) {
       const events = [];
+
+      const xmasInfo = getNextOccurrenceInfo(CONFIG.christmasDate || "12-25", now);
+      if (xmasInfo !== null) {
+        events.push({
+          title: "圣诞节",
+          displayTitle: "圣诞节",
+          daysLeft: xmasInfo.daysLeft,
+          upcomingYears: 0,
+          icon: "🎄"
+        });
+      }
 
       const bdayInfo = getNextOccurrenceInfo(CONFIG.birthday, now);
       if (bdayInfo !== null) {
@@ -3346,6 +3903,10 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
 
       todayDateText.textContent = `今天 · ${year}年${month}月${day}日 ${weekNames[now.getDay()]}`;
 
+      const xmasOcc = evaluateDateOccurrence(CONFIG.christmasDate || "12-25", now);
+      isChristmasTodayFlag = xmasOcc.isToday;
+      xmasReplayBtn.classList.toggle("show", isChristmasTodayFlag);
+
       const bdayOcc = evaluateDateOccurrence(CONFIG.birthday, now);
       const isBirthdayToday = bdayOcc.isToday;
 
@@ -3400,6 +3961,7 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
       if (activeMilestone) milestoneBadge.textContent = activeMilestone.badge;
 
       const activeIds = [
+        isChristmasTodayFlag ? "XMAS" : "",
         isBirthdayToday ? "BDAY" : "",
         ...matchedPresetAnnivs.map(({ item, occ, idx }) => `P_${item.date}_${idx}_Y${occ.years}`),
         ...matchedCustomAnnivs.map(({ item, occ }) => `C_${item.id}_Y${occ.years}`),
@@ -3413,6 +3975,9 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
 
       if (hasTodaySpecial) {
         const blocks = [];
+        if (isChristmasTodayFlag) {
+          blocks.push(CONFIG.christmasMessage || "圣诞快乐呀知叙哥哥！愿漫天星光与极光都为你亮起🎄✨");
+        }
         if (isBirthdayToday) blocks.push(CONFIG.birthdayMessage || "祝叙叙生日快乐，天天开心！");
 
         matchedPresetAnnivs.forEach(({ item, occ }) => {
@@ -3432,6 +3997,7 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
         if (activeMilestone) blocks.push(activeMilestone.message);
 
         const tagParts = [];
+        if (isChristmasTodayFlag) tagParts.push(CONFIG.christmasTag || "🎄 圣诞节特别祝福");
         if (isBirthdayToday) tagParts.push(CONFIG.birthdayTag || "🎂 生日快乐");
         if (totalAnnivMatches > 0) {
           const hasYearAnniv = matchedPresetAnnivs.some((m) => m.occ.years >= 1) || matchedCustomAnnivs.some((m) => m.occ.years >= 1);
@@ -3440,7 +4006,9 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
         if (activeMilestone) tagParts.push(activeMilestone.tag);
 
         let modalTitle = "✨ 纪念日特别提醒";
-        if (isBirthdayToday) {
+        if (isChristmasTodayFlag) {
+          modalTitle = CONFIG.christmasBadge || "🎄 圣诞快乐";
+        } else if (isBirthdayToday) {
           modalTitle = CONFIG.birthdayTag || "🎂 生日快乐";
         } else if (matchedPresetAnnivs.length === 1 && matchedPresetAnnivs[0].occ.years >= 1) {
           const { item, occ } = matchedPresetAnnivs[0];
@@ -3456,7 +4024,8 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
           pill: `🎆 ${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}`,
           title: modalTitle,
           message: blocks.join("\n\n"),
-          fireworksMs: 4000
+          fireworksMs: isChristmasTodayFlag ? 2600 : 4000,
+          showChristmasTree: isChristmasTodayFlag
         };
 
         if (forceReevaluate || lastSpecialSignature !== signature) {
@@ -3954,7 +4523,7 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     }
 
     function spawnSparkles() {
-      const icons = ["✨", "🌸", "🎵", "🌙", "🎂", "💯"];
+      const icons = ["✨", "🌸", "🎵", "🌙", "🎄", "💯"];
       for (let i = 0; i < 6; i++) {
         const el = document.createElement("span");
         el.className = "sparkle";
@@ -4040,7 +4609,6 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
       }
     });
 
-    // ====== 心情按钮（支持按 unlockDate 隐藏与到期自动解锁） ======
     function isMoodUnlocked(item, baseDate = new Date()) {
       if (!item || !item.unlockDate) return true;
       const match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(item.unlockDate).trim());
@@ -4130,6 +4698,7 @@ const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     });
 
     loadSavedStatusIndex();
+    loadSavedXmasTheme();
     loadTrack(0, false);
     syncModeButtonsUI();
     syncPlaybackUI(false);
