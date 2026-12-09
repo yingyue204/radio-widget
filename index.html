@@ -202,7 +202,8 @@
     }
 
     .special-badge,
-    .xmas-replay-pill {
+    .xmas-replay-pill,
+    .ny-fireworks-pill {
       display: none;
       padding: 2px 8px;
       border-radius: 999px;
@@ -216,13 +217,19 @@
     }
 
     .special-badge.show,
-    .xmas-replay-pill.show {
+    .xmas-replay-pill.show,
+    .ny-fireworks-pill.show {
       display: inline-block;
     }
 
     .xmas-replay-pill.show {
       background: linear-gradient(135deg, #7ee8d2, #f2a6c8);
       box-shadow: 0 0 10px rgba(126, 232, 210, 0.3);
+    }
+
+    .ny-fireworks-pill.show {
+      background: linear-gradient(135deg, #ffd166, #ff85b8);
+      box-shadow: 0 0 10px rgba(255, 209, 102, 0.32);
     }
 
     /* 黑胶与音波区 */
@@ -1551,8 +1558,8 @@
       display: block;
     }
 
-    /* 全螢幕圣诞树舞台 */
-    .xmas-fullscreen-overlay {
+    /* 全屏特效舞台（圣诞树 & 跨年烟花共用全屏布局） */
+    .fullscreen-fx-overlay {
       position: fixed;
       inset: 0;
       width: 100vw;
@@ -1567,12 +1574,12 @@
       transition: background 0.35s ease;
     }
 
-    .xmas-fullscreen-overlay.show {
+    .fullscreen-fx-overlay.show {
       display: flex;
       animation: fadeIn 0.25s ease-out;
     }
 
-    .xmas-tree-canvas {
+    .fullscreen-fx-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -1581,7 +1588,7 @@
       z-index: 1;
     }
 
-    .xmas-fs-top {
+    .fs-top {
       position: relative;
       z-index: 5;
       display: flex;
@@ -1592,7 +1599,7 @@
       pointer-events: auto;
     }
 
-    .xmas-fs-badge {
+    .fs-badge {
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
@@ -1604,7 +1611,7 @@
       backdrop-filter: blur(6px);
     }
 
-    .xmas-theme-bar {
+    .fs-theme-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1613,7 +1620,7 @@
       max-width: 460px;
     }
 
-    .xmas-theme-chip {
+    .fs-theme-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -1629,25 +1636,25 @@
       transition: transform 0.12s, border-color 0.18s, background 0.18s, color 0.18s;
     }
 
-    .xmas-theme-chip:active {
+    .fs-theme-chip:active {
       transform: scale(0.95);
     }
 
-    .xmas-theme-chip.active {
+    .fs-theme-chip.active {
       background: rgba(255, 255, 255, 0.18);
       border-color: var(--accent);
       color: var(--text-main);
       box-shadow: 0 0 12px rgba(242, 166, 200, 0.25);
     }
 
-    .xmas-theme-dot {
+    .fs-theme-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .xmas-fs-bottom {
+    .fs-bottom {
       position: relative;
       z-index: 5;
       display: flex;
@@ -1660,7 +1667,7 @@
       pointer-events: auto;
     }
 
-    .xmas-fs-caption {
+    .fs-caption {
       width: 100%;
       padding: 10px 14px;
       border-radius: 16px;
@@ -1675,7 +1682,7 @@
       word-break: break-word;
     }
 
-    .xmas-fs-actions {
+    .fs-actions {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1813,20 +1820,38 @@
     </div>
   </div>
 
-  <!-- 全螢幕圣诞树特效层 -->
-  <div class="xmas-fullscreen-overlay" id="xmasFullscreenOverlay" role="dialog" aria-modal="true" aria-label="全屏圣诞树祝福">
-    <canvas class="xmas-tree-canvas" id="xmasTreeCanvas"></canvas>
+  <!-- 全屏圣诞树特效层 -->
+  <div class="fullscreen-fx-overlay" id="xmasFullscreenOverlay" role="dialog" aria-modal="true" aria-label="全屏圣诞树祝福">
+    <canvas class="fullscreen-fx-canvas" id="xmasTreeCanvas"></canvas>
 
-    <div class="xmas-fs-top">
-      <div class="xmas-fs-badge" id="xmasFsBadge">🎄 12/25 圣诞快乐</div>
-      <div class="xmas-theme-bar" id="xmasThemeBar" aria-label="选择圣诞树颜色"></div>
+    <div class="fs-top">
+      <div class="fs-badge" id="xmasFsBadge">🎄 12/25 圣诞快乐</div>
+      <div class="fs-theme-bar" id="xmasThemeBar" aria-label="选择圣诞树颜色"></div>
     </div>
 
-    <div class="xmas-fs-bottom">
-      <div class="xmas-fs-caption" id="xmasFsCaption"></div>
-      <div class="xmas-fs-actions">
+    <div class="fs-bottom">
+      <div class="fs-caption" id="xmasFsCaption"></div>
+      <div class="fs-actions">
         <button class="celebration-relaunch-btn" id="replayXmasTreeBtn" type="button">🎄 重播动画</button>
         <button class="celebration-close-btn" id="closeXmasFullscreenBtn" type="button">退出全屏</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全屏跨年烟花特效层（还原影片多点星芒、漩涡光束与深空代码感） -->
+  <div class="fullscreen-fx-overlay" id="nyFireworksOverlay" role="dialog" aria-modal="true" aria-label="全屏跨年烟花">
+    <canvas class="fullscreen-fx-canvas" id="nyFireworksCanvas"></canvas>
+
+    <div class="fs-top">
+      <div class="fs-badge" id="nyFsBadge">🎆 新年快乐 · 跨年烟花</div>
+      <div class="fs-theme-bar" id="nyThemeBar" aria-label="选择跨年烟花主题"></div>
+    </div>
+
+    <div class="fs-bottom">
+      <div class="fs-caption" id="nyFsCaption"></div>
+      <div class="fs-actions">
+        <button class="celebration-relaunch-btn" id="replayNyFireworksBtn" type="button">🎆 重播烟花</button>
+        <button class="celebration-close-btn" id="closeNyFireworksBtn" type="button">退出全屏</button>
       </div>
     </div>
   </div>
@@ -1861,6 +1886,7 @@
       <div class="date-strip">
         <span id="todayDateText">今天 · --月--日</span>
         <div class="special-badges">
+          <button class="ny-fireworks-pill show" id="nyFireworksReplayBtn" type="button" title="点一下全屏重播跨年烟花">🎆 重播跨年烟花</button>
           <button class="xmas-replay-pill" id="xmasReplayBtn" type="button" title="点一下全屏重播圣诞树动画">🎄 重播圣诞树</button>
           <span class="countdown-pill" id="nextCountdownBadge" title="点一下查看全部纪念日">⏳ 计算中...</span>
           <span class="special-badge" id="birthdayBadge" title="点一下重新跳窗">🎂 生日快乐</span>
@@ -2041,6 +2067,10 @@
       enableSynthFallback: true,
       loadTimeoutMs: 4000,
       upcomingWarnDays: 7,
+
+      newYearDate: "01-01",
+      newYearBadge: "🎆 新年快乐 · 跨年烟花",
+      newYearMessage: "跨年快乐呀知叙哥哥！愿新的一年星河璀璨、万事顺意，每一首喜欢的歌都能唱得尽兴，今晚也要早点休息哦🎆✨",
 
       christmasDate: "12-25",
       christmasBadge: "🎄 圣诞快乐",
@@ -2274,6 +2304,30 @@
       }
     ];
 
+    const NY_FIREWORKS_THEMES = [
+      {
+        id: "starburst",
+        label: "🎆 星芒锦簇",
+        dot: "#f5d0fe",
+        stageBg: "radial-gradient(circle at 50% 42%, rgba(28, 16, 48, 0.65), rgba(3, 4, 10, 0.99))",
+        palette: ["#ffffff", "#f5d0fe", "#fbcfe8", "#fde047", "#93c5fd", "#c4b5fd"]
+      },
+      {
+        id: "goldenSilk",
+        label: "✨ 鎏金流光",
+        dot: "#fbbf24",
+        stageBg: "radial-gradient(circle at 50% 42%, rgba(48, 28, 14, 0.65), rgba(6, 5, 10, 0.99))",
+        palette: ["#fef08a", "#fbbf24", "#fb7185", "#fed7aa", "#ffffff", "#f9a8d4"]
+      },
+      {
+        id: "nebulaPulse",
+        label: "🌌 星云脉冲",
+        dot: "#7dd3fc",
+        stageBg: "radial-gradient(circle at 50% 42%, rgba(16, 32, 62, 0.65), rgba(3, 6, 16, 0.99))",
+        palette: ["#7dd3fc", "#c084fc", "#f472b6", "#6ee7b7", "#ffffff", "#fde68a"]
+      }
+    ];
+
     const NOTE_LIST_KEY = "midnight_radio_personal_notes_v2";
     const LEGACY_NOTE_KEY = "midnight_radio_personal_note_v1";
     const CUSTOM_ANNIV_KEY = "midnight_radio_custom_anniversaries_v1";
@@ -2281,6 +2335,7 @@
     const FAV_QUOTES_KEY = "midnight_radio_favorite_quotes_v1";
     const UPCOMING_WARN_DATE_KEY = "midnight_radio_upcoming_warn_date_v1";
     const XMAS_TREE_THEME_KEY = "midnight_radio_xmas_tree_theme_v1";
+    const NY_FIREWORKS_THEME_KEY = "midnight_radio_ny_fireworks_theme_v1";
 
     const categories = (Array.isArray(CONFIG.noteCategories) && CONFIG.noteCategories.length > 0)
       ? CONFIG.noteCategories
@@ -2307,7 +2362,9 @@
     let latestSpecialPayload = null;
     let lastUnlockedMoodSig = "";
     let isChristmasTodayFlag = false;
+    let isNewYearTodayFlag = false;
     let selectedXmasThemeId = "violetRose";
+    let selectedNyThemeId = "starburst";
     const lastMoodReplyByLabel = new Map();
 
     let currentTrackIndex = 0;
@@ -2348,6 +2405,16 @@
     const replayXmasTreeBtn = document.getElementById("replayXmasTreeBtn");
     const closeXmasFullscreenBtn = document.getElementById("closeXmasFullscreenBtn");
     const xmasReplayBtn = document.getElementById("xmasReplayBtn");
+
+    const nyFireworksOverlay = document.getElementById("nyFireworksOverlay");
+    const nyFireworksCanvas = document.getElementById("nyFireworksCanvas");
+    const nyCtx = nyFireworksCanvas.getContext("2d");
+    const nyFsBadge = document.getElementById("nyFsBadge");
+    const nyThemeBar = document.getElementById("nyThemeBar");
+    const nyFsCaption = document.getElementById("nyFsCaption");
+    const replayNyFireworksBtn = document.getElementById("replayNyFireworksBtn");
+    const closeNyFireworksBtn = document.getElementById("closeNyFireworksBtn");
+    const nyFireworksReplayBtn = document.getElementById("nyFireworksReplayBtn");
 
     const celebrationBackdrop = document.getElementById("celebrationBackdrop");
     const celebrationModal = document.getElementById("celebrationModal");
@@ -2963,7 +3030,7 @@
       playNextTrack(true);
     });
 
-    // ====== 全螢幕粒子圣诞树（还原影片节奏与画面构图） ======
+    // ====== 全屏粒子圣诞树 ======
     let xtAnimId = null;
     let xtStartTime = 0;
     let xtWidth = 360;
@@ -3011,10 +3078,10 @@
       XMAS_TREE_THEMES.forEach((theme) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "xmas-theme-chip" + (theme.id === selectedXmasThemeId ? " active" : "");
+        btn.className = "fs-theme-chip" + (theme.id === selectedXmasThemeId ? " active" : "");
 
         const dot = document.createElement("span");
-        dot.className = "xmas-theme-dot";
+        dot.className = "fs-theme-dot";
         dot.style.background = theme.dot;
         dot.style.boxShadow = `0 0 6px ${theme.dot}`;
 
@@ -3057,7 +3124,6 @@
       xmasTreeCanvas.height = Math.floor(xtHeight * dpr);
       xtCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // 细碎夜空星点
       xtBgStars = Array.from({ length: 180 }, () => ({
         x: Math.random() * xtWidth,
         y: Math.random() * xtHeight,
@@ -3066,7 +3132,6 @@
         speed: 0.015 + Math.random() * 0.035
       }));
 
-      // 風吹星塵流（先在左下/中下盤旋上升並匯聚成樹）
       xtWindParticles = Array.from({ length: 240 }, (_, i) => {
         const u = i / 240;
         return {
@@ -3081,7 +3146,6 @@
 
       const { treeCx, treeTop, treeHeight, maxHalfW } = getTreeGeometry();
 
-      // 樹身粒子群（分層枝葉感，從樹頂往下生長或由星塵聚攏）
       xtTreeNodes = [];
       const nodeCount = 620;
       const tierCount = 9;
@@ -3091,7 +3155,7 @@
         const skirtBoost = 0.84 + 0.24 * Math.pow(tierPos, 1.4);
         const y = treeTop + hRatio * treeHeight;
         const halfW = Math.max(2.5, hRatio * maxHalfW * skirtBoost);
-        const angle = i * 2.39996; // 黃金角均勻分布
+        const angle = i * 2.39996;
         const radial = Math.sqrt(Math.random()) * Math.cos(angle);
         const x = treeCx + radial * halfW;
         const frontBias = (Math.sin(angle) + 1) * 0.5;
@@ -3106,7 +3170,6 @@
         });
       }
 
-      // 玫瑰金／暖色螺旋燈串（weaveGarland）
       xtGarlandNodes = [];
       const garlandCount = 190;
       for (let i = 0; i < garlandCount; i++) {
@@ -3125,7 +3188,6 @@
         });
       }
 
-      // 珍珠光球（lightOrbs）
       xtOrbs = Array.from({ length: 28 }, (_, idx) => {
         const t = 0.16 + ((idx * 37) % 78) / 100;
         const y = treeTop + t * treeHeight;
@@ -3143,7 +3205,6 @@
         };
       });
 
-      // 懸掛彩球飾品（hangOrnaments）
       xtOrnaments = Array.from({ length: 34 }, (_, idx) => {
         const t = 0.2 + ((idx * 43) % 75) / 100;
         const y = treeTop + t * treeHeight;
@@ -3162,24 +3223,24 @@
       });
     }
 
-    function drawSubtleCodeOverlay(ctx, elapsedSec) {
-      if (xtWidth < 420) return;
-      const startX = Math.max(18, xtWidth * 0.035);
-      const startY = Math.max(104, xtHeight * 0.22);
+    function drawSubtleCodeOverlay(ctx, elapsedSec, width, height, lines) {
+      if (width < 420) return;
+      const startX = Math.max(18, width * 0.035);
+      const startY = Math.max(104, height * 0.22);
       const lineH = 17;
       const visibleCount = Math.min(
-        VIDEO_CODE_LINES.length,
-        Math.floor(Math.max(0, elapsedSec - 0.4) / 0.65) + 2
+        lines.length,
+        Math.floor(Math.max(0, elapsedSec - 0.3) / 0.55) + 3
       );
 
       ctx.save();
       ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
       ctx.textAlign = "left";
       ctx.textBaseline = "top";
-      ctx.fillStyle = "rgba(180, 174, 212, 0.26)";
+      ctx.fillStyle = "rgba(180, 174, 212, 0.24)";
 
       for (let i = 0; i < visibleCount; i++) {
-        ctx.fillText(VIDEO_CODE_LINES[i], startX, startY + i * lineH);
+        ctx.fillText(lines[i], startX, startY + i * lineH);
       }
       ctx.restore();
     }
@@ -3191,7 +3252,6 @@
       ctx.rotate(rotAngle);
       ctx.globalAlpha = Math.min(1, alpha);
 
-      // 柔和星芒光暈
       const radGrad = ctx.createRadialGradient(0, 0, 1, 0, 0, outerR * 2.4);
       radGrad.addColorStop(0, color);
       radGrad.addColorStop(1, "rgba(255,255,255,0)");
@@ -3313,11 +3373,9 @@
       const tipY = yPos + Math.sin(clampedP * Math.PI * 5 + elapsedSec * 6) * (fontSize * 0.22);
 
       ctx.save();
-      // 淡淡底稿
       ctx.globalAlpha = Math.min(0.18, clampedP * 0.2);
       ctx.drawImage(scriptOffscreen, 0, 0, xtWidth, xtHeight);
 
-      // 由左向右手寫顯現
       ctx.beginPath();
       ctx.rect(boxLeft, boxTop, Math.max(0, sweepX - boxLeft), boxHeight);
       ctx.clip();
@@ -3326,7 +3384,6 @@
       ctx.drawImage(scriptOffscreen, 0, 0, xtWidth, xtHeight);
       ctx.restore();
 
-      // 手寫光點（moth）
       if (clampedP < 1) {
         ctx.save();
         ctx.globalAlpha = 0.95;
@@ -3347,7 +3404,6 @@
 
       xtCtx.clearRect(0, 0, xtWidth, xtHeight);
 
-      // 背景星海
       xtBgStars.forEach((s) => {
         s.phase += s.speed;
         const a = 0.18 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
@@ -3360,13 +3416,11 @@
         xtCtx.restore();
       });
 
-      drawSubtleCodeOverlay(xtCtx, elapsedSec);
+      drawSubtleCodeOverlay(xtCtx, elapsedSec, xtWidth, xtHeight, VIDEO_CODE_LINES);
 
-      // 完整演出循環約 19.5 秒（與影片節奏一致）
       const cycleSec = elapsedSec % 19.5;
       const { treeCx, treeTop, treeBottom, treeHeight } = getTreeGeometry();
 
-      // 1. 風起星塵盤旋上升（0.6s ~ 4.2s）
       const windP = Math.max(0, Math.min(1, (cycleSec - 0.6) / 3.2));
       if (windP > 0 && cycleSec < 5.0) {
         const fadeOut = cycleSec > 3.8 ? Math.max(0, 1 - (cycleSec - 3.8) / 1.2) : 1;
@@ -3388,14 +3442,10 @@
         });
       }
 
-      // 2. 聖誕樹粒子生長、燈串、光球、飾品、樹幹（2.6s ~ 7.6s）
       const treeGrowP = Math.max(0, Math.min(1, (cycleSec - 2.6) / 4.6));
-      // 3. 樹頂星星與光暈（7.2s ~ 8.8s）
       const haloP = Math.max(0, Math.min(1, (cycleSec - 7.2) / 1.2));
       const starP = Math.max(0, Math.min(1, (cycleSec - 7.4) / 0.9));
-      // 4. 極光喚醒（8.2s ~ 10.5s）
       const auroraP = Math.max(0, Math.min(1, (cycleSec - 8.2) / 2.2));
-      // 5. 連筆手寫 Merry Christmas（10.2s ~ 13.0s，之後保持亮起）
       const greetingP = Math.max(0, Math.min(1, (cycleSec - 10.2) / 2.6));
 
       drawAuroraWaves(xtCtx, elapsedSec, auroraP, theme);
@@ -3494,6 +3544,7 @@
     }
 
     function startFullscreenChristmasTree() {
+      stopFullscreenNewYearFireworks();
       xmasFullscreenOverlay.classList.add("show");
       renderXmasThemeBar();
       initFullscreenChristmasScene();
@@ -3519,6 +3570,361 @@
       xmasFsBadge.textContent = badgeText || CONFIG.christmasBadge || "🎄 圣诞快乐";
       xmasFsCaption.textContent = message || CONFIG.christmasMessage || "圣诞快乐呀知叙哥哥！愿漫天星光与极光都为你亮起🎄✨";
       startFullscreenChristmasTree();
+      spawnSparkles();
+    }
+
+    // ====== 全屏跨年烟花（还原影片放射星芒、螺旋光点与深空代码感） ======
+    let nyAnimId = null;
+    let nyStartTime = 0;
+    let nyLastFrameTime = 0;
+    let nyWidth = 360;
+    let nyHeight = 640;
+    let nyStars = [];
+    let nyRockets = [];
+    let nySparks = [];
+    let nyScheduledBursts = [];
+
+    const NY_CODE_LINES = [
+      "newyear.py —",
+      "",
+      "N_STAR = 5500",
+      "N_SEG = 3000",
+      "N_SWIRL = 1500",
+      "N_ENERGY = 1000",
+      "def draw_frame(t, dt):",
+      "  cx, cy = WIDTH * 0.5, HEIGHT * 0.45",
+      "  trail_surf.blit(BLOW_STARS, ...)",
+      "  pygame.draw(..., BLEND_RGB_ADD)"
+    ];
+
+    function getActiveNyTheme() {
+      return NY_FIREWORKS_THEMES.find((t) => t.id === selectedNyThemeId) || NY_FIREWORKS_THEMES[0];
+    }
+
+    function loadSavedNyTheme() {
+      try {
+        const saved = localStorage.getItem(NY_FIREWORKS_THEME_KEY);
+        if (saved && NY_FIREWORKS_THEMES.some((t) => t.id === saved)) {
+          selectedNyThemeId = saved;
+        }
+      } catch (_) {}
+    }
+
+    function renderNyThemeBar() {
+      nyThemeBar.innerHTML = "";
+      NY_FIREWORKS_THEMES.forEach((theme) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fs-theme-chip" + (theme.id === selectedNyThemeId ? " active" : "");
+
+        const dot = document.createElement("span");
+        dot.className = "fs-theme-dot";
+        dot.style.background = theme.dot;
+        dot.style.boxShadow = `0 0 6px ${theme.dot}`;
+
+        const txt = document.createElement("span");
+        txt.textContent = theme.label;
+
+        btn.appendChild(dot);
+        btn.appendChild(txt);
+
+        btn.addEventListener("click", () => {
+          selectedNyThemeId = theme.id;
+          try { localStorage.setItem(NY_FIREWORKS_THEME_KEY, theme.id); } catch (_) {}
+          renderNyThemeBar();
+          startFullscreenNewYearFireworks();
+          spawnSparkles();
+        });
+
+        nyThemeBar.appendChild(btn);
+      });
+    }
+
+    function buildNyTimelineSchedule() {
+      // 对应影片前 13 秒的高潮演出节奏：先单发璀璨星芒，再多点绽放与斜向升空拖尾
+      return [
+        { at: 0.25, xRatio: 0.54, yRatio: 0.40, rays: 150, speedScale: 1.05, swirl: false, kind: "starburst" },
+        { at: 1.55, xRatio: 0.36, yRatio: 0.34, rays: 95, speedScale: 0.85, swirl: true, kind: "swirl" },
+        { at: 2.15, xRatio: 0.72, yRatio: 0.32, rays: 105, speedScale: 0.9, swirl: false, kind: "starburst" },
+        { at: 3.10, xRatio: 0.50, yRatio: 0.27, rays: 120, speedScale: 1.0, swirl: true, kind: "swirl" },
+        { at: 4.15, xRatio: 0.28, yRatio: 0.44, rays: 85, speedScale: 0.8, swirl: false, kind: "starburst" },
+        { at: 5.00, xRatio: 0.66, yRatio: 0.38, rays: 115, speedScale: 0.95, swirl: true, kind: "swirl" },
+        { at: 6.10, xRatio: 0.44, yRatio: 0.31, rays: 130, speedScale: 1.0, swirl: false, kind: "starburst" },
+        { at: 7.20, xRatio: 0.76, yRatio: 0.29, rays: 90, speedScale: 0.85, swirl: true, kind: "swirl" },
+        { at: 8.30, xRatio: 0.34, yRatio: 0.38, rays: 110, speedScale: 0.92, swirl: false, kind: "starburst" },
+        { at: 9.40, xRatio: 0.58, yRatio: 0.26, rays: 125, speedScale: 1.0, swirl: true, kind: "swirl" },
+        { at: 10.60, xRatio: 0.48, yRatio: 0.35, rays: 140, speedScale: 1.05, swirl: false, kind: "starburst" }
+      ];
+    }
+
+    function spawnNyBurstAt(bx, by, opts = {}) {
+      const theme = getActiveNyTheme();
+      const rays = opts.rays || 110;
+      const speedScale = opts.speedScale || 1;
+      const swirl = Boolean(opts.swirl);
+
+      // 中心强光闪耀核心
+      nySparks.push({
+        type: "core",
+        x: bx,
+        y: by,
+        vx: 0,
+        vy: 0,
+        r: 16 * speedScale,
+        alpha: 0.95,
+        decay: 0.055,
+        color: "#ffffff",
+        glow: theme.palette[1]
+      });
+
+      for (let i = 0; i < rays; i++) {
+        const baseAngle = (Math.PI * 2 * i) / rays + (Math.random() - 0.5) * 0.045;
+        const speed = (1.6 + Math.random() * 4.4) * speedScale;
+        const color = theme.palette[i % theme.palette.length];
+        const curve = swirl ? 0.016 * (i % 2 === 0 ? 1 : -1) : 0;
+
+        nySparks.push({
+          type: "streak",
+          x: bx,
+          y: by,
+          prevX: bx,
+          prevY: by,
+          vx: Math.cos(baseAngle) * speed,
+          vy: Math.sin(baseAngle) * speed,
+          curve,
+          gravity: 0.032 + Math.random() * 0.022,
+          drag: 0.984,
+          alpha: 0.85 + Math.random() * 0.15,
+          decay: 0.0085 + Math.random() * 0.0075,
+          width: 0.9 + Math.random() * 1.4,
+          color
+        });
+
+        if (i % 3 === 0) {
+          nySparks.push({
+            type: "glitter",
+            x: bx + Math.cos(baseAngle) * speed * 8,
+            y: by + Math.sin(baseAngle) * speed * 8,
+            vx: Math.cos(baseAngle) * speed * 0.55,
+            vy: Math.sin(baseAngle) * speed * 0.55,
+            r: 0.9 + Math.random() * 1.5,
+            alpha: 0.9,
+            decay: 0.014 + Math.random() * 0.01,
+            color: "#ffffff"
+          });
+        }
+      }
+    }
+
+    function launchNyRocket(targetX, targetY, burstOpts) {
+      const theme = getActiveNyTheme();
+      const startX = targetX + (Math.random() - 0.5) * 44;
+      const startY = nyHeight + 12;
+      const flightSec = 0.58;
+      nyRockets.push({
+        x: startX,
+        y: startY,
+        prevX: startX,
+        prevY: startY,
+        vx: (targetX - startX) / (flightSec * 60),
+        vy: (targetY - startY) / (flightSec * 60),
+        targetY,
+        color: theme.palette[Math.floor(Math.random() * theme.palette.length)],
+        burstOpts
+      });
+    }
+
+    function initFullscreenNewYearScene() {
+      const theme = getActiveNyTheme();
+      nyFireworksOverlay.style.background = theme.stageBg;
+
+      nyWidth = Math.max(300, Math.floor(window.innerWidth || document.documentElement.clientWidth || 360));
+      nyHeight = Math.max(460, Math.floor(window.innerHeight || document.documentElement.clientHeight || 640));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      nyFireworksCanvas.width = Math.floor(nyWidth * dpr);
+      nyFireworksCanvas.height = Math.floor(nyHeight * dpr);
+      nyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      nyStars = Array.from({ length: 240 }, () => ({
+        x: Math.random() * nyWidth,
+        y: Math.random() * nyHeight,
+        r: 0.4 + Math.random() * 1.25,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.02 + Math.random() * 0.04
+      }));
+
+      nyRockets = [];
+      nySparks = [];
+      nyScheduledBursts = buildNyTimelineSchedule().map((item) => ({ ...item, triggered: false }));
+    }
+
+    function stepFullscreenNewYearAnimation(now) {
+      if (!nyStartTime) {
+        nyStartTime = now;
+        nyLastFrameTime = now;
+      }
+      const dt = Math.min(0.05, Math.max(0.001, (now - nyLastFrameTime) / 1000));
+      nyLastFrameTime = now;
+      const elapsedSec = (now - nyStartTime) / 1000;
+      const theme = getActiveNyTheme();
+
+      // 轻微拖尾残影，保留尾迹而不糊成一片
+      nyCtx.fillStyle = "rgba(4, 5, 12, 0.24)";
+      nyCtx.fillRect(0, 0, nyWidth, nyHeight);
+
+      // 背景星尘
+      nyStars.forEach((s) => {
+        s.phase += s.speed;
+        const a = 0.16 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+        nyCtx.save();
+        nyCtx.globalAlpha = a;
+        nyCtx.beginPath();
+        nyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        nyCtx.fillStyle = "#f8fafc";
+        nyCtx.fill();
+        nyCtx.restore();
+      });
+
+      drawSubtleCodeOverlay(nyCtx, elapsedSec, nyWidth, nyHeight, NY_CODE_LINES);
+
+      // 每 13 秒循环一轮完整烟花秀
+      const cycleSec = elapsedSec % 13.0;
+      if (cycleSec < dt * 1.5) {
+        nyScheduledBursts.forEach((b) => { b.triggered = false; });
+      }
+
+      nyScheduledBursts.forEach((b) => {
+        if (!b.triggered && cycleSec >= b.at) {
+          b.triggered = true;
+          const bx = nyWidth * b.xRatio;
+          const by = nyHeight * b.yRatio;
+          if (b.at < 0.5) {
+            spawnNyBurstAt(bx, by, b);
+          } else {
+            launchNyRocket(bx, by, b);
+          }
+        }
+      });
+
+      // 升空烟花尾跡
+      for (let i = nyRockets.length - 1; i >= 0; i--) {
+        const r = nyRockets[i];
+        r.prevX = r.x;
+        r.prevY = r.y;
+        r.x += r.vx * dt * 60;
+        r.y += r.vy * dt * 60;
+
+        nyCtx.save();
+        nyCtx.strokeStyle = r.color;
+        nyCtx.lineWidth = 2;
+        nyCtx.shadowColor = r.color;
+        nyCtx.shadowBlur = 10;
+        nyCtx.beginPath();
+        nyCtx.moveTo(r.prevX, r.prevY);
+        nyCtx.lineTo(r.x, r.y);
+        nyCtx.stroke();
+        nyCtx.restore();
+
+        if (r.y <= r.targetY) {
+          spawnNyBurstAt(r.x, r.y, r.burstOpts);
+          nyRockets.splice(i, 1);
+        }
+      }
+
+      // 绽放星芒与光点
+      for (let i = nySparks.length - 1; i >= 0; i--) {
+        const p = nySparks[i];
+        p.alpha -= p.decay * (dt * 60);
+        if (p.alpha <= 0) {
+          nySparks.splice(i, 1);
+          continue;
+        }
+
+        if (p.type === "core") {
+          nyCtx.save();
+          nyCtx.globalAlpha = Math.max(0, p.alpha);
+          const grad = nyCtx.createRadialGradient(p.x, p.y, 1, p.x, p.y, p.r * 2.5);
+          grad.addColorStop(0, "#ffffff");
+          grad.addColorStop(0.45, p.glow);
+          grad.addColorStop(1, "rgba(255,255,255,0)");
+          nyCtx.fillStyle = grad;
+          nyCtx.beginPath();
+          nyCtx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+          nyCtx.fill();
+          nyCtx.restore();
+        } else if (p.type === "streak") {
+          if (p.curve) {
+            const nextVx = p.vx * Math.cos(p.curve) - p.vy * Math.sin(p.curve);
+            const nextVy = p.vx * Math.sin(p.curve) + p.vy * Math.cos(p.curve);
+            p.vx = nextVx;
+            p.vy = nextVy;
+          }
+          p.vx *= Math.pow(p.drag, dt * 60);
+          p.vy = p.vy * Math.pow(p.drag, dt * 60) + p.gravity * (dt * 60);
+          p.prevX = p.x;
+          p.prevY = p.y;
+          p.x += p.vx * dt * 60;
+          p.y += p.vy * dt * 60;
+
+          nyCtx.save();
+          nyCtx.globalAlpha = Math.max(0, p.alpha);
+          nyCtx.strokeStyle = p.color;
+          nyCtx.lineWidth = p.width;
+          nyCtx.shadowColor = p.color;
+          nyCtx.shadowBlur = 8;
+          nyCtx.beginPath();
+          nyCtx.moveTo(p.prevX, p.prevY);
+          nyCtx.lineTo(p.x, p.y);
+          nyCtx.stroke();
+          nyCtx.restore();
+        } else {
+          p.x += p.vx * dt * 60;
+          p.y += p.vy * dt * 60;
+          nyCtx.save();
+          nyCtx.globalAlpha = Math.max(0, p.alpha * (0.6 + 0.4 * Math.sin(elapsedSec * 14 + i)));
+          nyCtx.fillStyle = p.color;
+          nyCtx.beginPath();
+          nyCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          nyCtx.fill();
+          nyCtx.restore();
+        }
+      }
+
+      nyAnimId = requestAnimationFrame(stepFullscreenNewYearAnimation);
+    }
+
+    function startFullscreenNewYearFireworks() {
+      stopFullscreenChristmasTree();
+      nyFireworksOverlay.classList.add("show");
+      renderNyThemeBar();
+      initFullscreenNewYearScene();
+      if (nyAnimId !== null) {
+        cancelAnimationFrame(nyAnimId);
+        nyAnimId = null;
+      }
+      nyStartTime = performance.now();
+      nyLastFrameTime = nyStartTime;
+      nyAnimId = requestAnimationFrame(stepFullscreenNewYearAnimation);
+    }
+
+    function stopFullscreenNewYearFireworks() {
+      if (nyAnimId !== null) {
+        cancelAnimationFrame(nyAnimId);
+        nyAnimId = null;
+      }
+      nyStartTime = 0;
+      nyFireworksOverlay.classList.remove("show");
+      nyCtx.clearRect(0, 0, nyWidth, nyHeight);
+    }
+
+    function openNewYearFullscreen({ badgeText, message } = {}) {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      nyFsBadge.textContent = badgeText || `${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")} · ${CONFIG.newYearBadge || "🎆 新年快乐 · 跨年烟花"}`;
+      nyFsCaption.textContent = message || CONFIG.newYearMessage || "跨年快乐呀知叙哥哥！愿新的一年星河璀璨、万事顺意🎆✨";
+      startFullscreenNewYearFireworks();
       spawnSparkles();
     }
 
@@ -3648,7 +4054,7 @@
       }
     }
 
-    function openCelebrationModal({ pill, title, message, fireworksMs = 4000, openFullscreenXmas = false }) {
+    function openCelebrationModal({ pill, title, message, fireworksMs = 4000, openFullscreenXmas = false, openFullscreenNy = false }) {
       celebrationPill.textContent = pill || "🎆 特别提醒";
       celebrationTitle.textContent = title || "暖心纪念日跳窗";
       celebrationBody.textContent = message || "";
@@ -3656,7 +4062,14 @@
       requestAnimationFrame(() => startFireworks(fireworksMs));
       spawnSparkles();
 
-      if (openFullscreenXmas) {
+      if (openFullscreenNy) {
+        setTimeout(() => {
+          openNewYearFullscreen({
+            badgeText: `${pill || "🎆"} · ${title || CONFIG.newYearBadge || "新年快乐"}`,
+            message: CONFIG.newYearMessage || message
+          });
+        }, 260);
+      } else if (openFullscreenXmas) {
         setTimeout(() => {
           openChristmasFullscreen({
             badgeText: `${pill || "🎄"} · ${title || CONFIG.christmasBadge || "圣诞快乐"}`,
@@ -3688,6 +4101,13 @@
       });
     }
 
+    nyFireworksReplayBtn.addEventListener("click", () => openNewYearFullscreen());
+    replayNyFireworksBtn.addEventListener("click", () => {
+      startFullscreenNewYearFireworks();
+      spawnSparkles();
+    });
+    closeNyFireworksBtn.addEventListener("click", stopFullscreenNewYearFireworks);
+
     xmasReplayBtn.addEventListener("click", replayChristmasModal);
     replayXmasTreeBtn.addEventListener("click", () => {
       startFullscreenChristmasTree();
@@ -3696,7 +4116,9 @@
     closeXmasFullscreenBtn.addEventListener("click", stopFullscreenChristmasTree);
 
     relaunchFireworksBtn.addEventListener("click", () => {
-      if (isChristmasTodayFlag) {
+      if (isNewYearTodayFlag) {
+        openNewYearFullscreen();
+      } else if (isChristmasTodayFlag) {
         replayChristmasModal();
       } else {
         startFireworks(3600);
@@ -3712,6 +4134,7 @@
     window.addEventListener("resize", () => {
       if (fireworksCanvas.classList.contains("active")) resizeFireworksCanvas();
       if (xmasFullscreenOverlay.classList.contains("show")) initFullscreenChristmasScene();
+      if (nyFireworksOverlay.classList.contains("show")) initFullscreenNewYearScene();
     });
 
     // ====== 日期解析、周年计算与临近倒数预告 ======
@@ -3847,6 +4270,17 @@
 
     function getUpcomingEvents(now = new Date()) {
       const events = [];
+
+      const nyInfo = getNextOccurrenceInfo(CONFIG.newYearDate || "01-01", now);
+      if (nyInfo !== null) {
+        events.push({
+          title: "元旦跨年",
+          displayTitle: "元旦跨年",
+          daysLeft: nyInfo.daysLeft,
+          upcomingYears: 0,
+          icon: "🎆"
+        });
+      }
 
       const xmasInfo = getNextOccurrenceInfo(CONFIG.christmasDate || "12-25", now);
       if (xmasInfo !== null) {
@@ -4160,6 +4594,10 @@
 
       todayDateText.textContent = `今天 · ${year}年${month}月${day}日 ${weekNames[now.getDay()]}`;
 
+      const nyOcc = evaluateDateOccurrence(CONFIG.newYearDate || "01-01", now);
+      isNewYearTodayFlag = nyOcc.isToday;
+      nyFireworksReplayBtn.classList.add("show");
+
       const xmasOcc = evaluateDateOccurrence(CONFIG.christmasDate || "12-25", now);
       isChristmasTodayFlag = xmasOcc.isToday;
       xmasReplayBtn.classList.toggle("show", isChristmasTodayFlag);
@@ -4218,6 +4656,7 @@
       if (activeMilestone) milestoneBadge.textContent = activeMilestone.badge;
 
       const activeIds = [
+        isNewYearTodayFlag ? "NEWYEAR" : "",
         isChristmasTodayFlag ? "XMAS" : "",
         isBirthdayToday ? "BDAY" : "",
         ...matchedPresetAnnivs.map(({ item, occ, idx }) => `P_${item.date}_${idx}_Y${occ.years}`),
@@ -4232,6 +4671,9 @@
 
       if (hasTodaySpecial) {
         const blocks = [];
+        if (isNewYearTodayFlag) {
+          blocks.push(CONFIG.newYearMessage || "跨年快乐呀知叙哥哥！愿新的一年星河璀璨、万事顺意🎆✨");
+        }
         if (isChristmasTodayFlag) {
           blocks.push(CONFIG.christmasMessage || "圣诞快乐呀知叙哥哥！愿漫天星光与极光都为你亮起🎄✨");
         }
@@ -4254,6 +4696,7 @@
         if (activeMilestone) blocks.push(activeMilestone.message);
 
         const tagParts = [];
+        if (isNewYearTodayFlag) tagParts.push(CONFIG.newYearBadge || "🎆 新年快乐 · 跨年烟花");
         if (isChristmasTodayFlag) tagParts.push(CONFIG.christmasTag || "🎄 圣诞节特别祝福");
         if (isBirthdayToday) tagParts.push(CONFIG.birthdayTag || "🎂 生日快乐");
         if (totalAnnivMatches > 0) {
@@ -4263,7 +4706,9 @@
         if (activeMilestone) tagParts.push(activeMilestone.tag);
 
         let modalTitle = "✨ 纪念日特别提醒";
-        if (isChristmasTodayFlag) {
+        if (isNewYearTodayFlag) {
+          modalTitle = CONFIG.newYearBadge || "🎆 新年快乐 · 跨年烟花";
+        } else if (isChristmasTodayFlag) {
           modalTitle = CONFIG.christmasBadge || "🎄 圣诞快乐";
         } else if (isBirthdayToday) {
           modalTitle = CONFIG.birthdayTag || "🎂 生日快乐";
@@ -4281,8 +4726,9 @@
           pill: `🎆 ${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}`,
           title: modalTitle,
           message: blocks.join("\n\n"),
-          fireworksMs: isChristmasTodayFlag ? 2400 : 4000,
-          openFullscreenXmas: isChristmasTodayFlag
+          fireworksMs: (isNewYearTodayFlag || isChristmasTodayFlag) ? 2400 : 4000,
+          openFullscreenNy: isNewYearTodayFlag,
+          openFullscreenXmas: !isNewYearTodayFlag && isChristmasTodayFlag
         };
 
         if (forceReevaluate || lastSpecialSignature !== signature) {
@@ -4780,7 +5226,7 @@
     }
 
     function spawnSparkles() {
-      const icons = ["✨", "🌸", "🎵", "🌙", "🎄", "💯"];
+      const icons = ["✨", "🌸", "🎵", "🌙", "🎆", "🎄"];
       for (let i = 0; i < 6; i++) {
         const el = document.createElement("span");
         el.className = "sparkle";
@@ -4956,6 +5402,7 @@
 
     loadSavedStatusIndex();
     loadSavedXmasTheme();
+    loadSavedNyTheme();
     loadTrack(0, false);
     syncModeButtonsUI();
     syncPlaybackUI(false);
