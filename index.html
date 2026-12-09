@@ -3628,17 +3628,17 @@
 
     function buildNyTimelineSchedule() {
       return [
-        { at: 0.25, xRatio: 0.54, yRatio: 0.40, rays: 150, speedScale: 1.05, swirl: false, kind: "starburst" },
-        { at: 1.55, xRatio: 0.36, yRatio: 0.34, rays: 95, speedScale: 0.85, swirl: true, kind: "swirl" },
-        { at: 2.15, xRatio: 0.72, yRatio: 0.32, rays: 105, speedScale: 0.9, swirl: false, kind: "starburst" },
-        { at: 3.10, xRatio: 0.50, yRatio: 0.27, rays: 120, speedScale: 1.0, swirl: true, kind: "swirl" },
-        { at: 4.15, xRatio: 0.28, yRatio: 0.44, rays: 85, speedScale: 0.8, swirl: false, kind: "starburst" },
-        { at: 5.00, xRatio: 0.66, yRatio: 0.38, rays: 115, speedScale: 0.95, swirl: true, kind: "swirl" },
-        { at: 6.10, xRatio: 0.44, yRatio: 0.31, rays: 130, speedScale: 1.0, swirl: false, kind: "starburst" },
-        { at: 7.20, xRatio: 0.76, yRatio: 0.29, rays: 90, speedScale: 0.85, swirl: true, kind: "swirl" },
-        { at: 8.30, xRatio: 0.34, yRatio: 0.38, rays: 110, speedScale: 0.92, swirl: false, kind: "starburst" },
-        { at: 9.40, xRatio: 0.58, yRatio: 0.26, rays: 125, speedScale: 1.0, swirl: true, kind: "swirl" },
-        { at: 10.60, xRatio: 0.48, yRatio: 0.35, rays: 140, speedScale: 1.05, swirl: false, kind: "starburst" }
+        { at: 0.15, xRatio: 0.54, yRatio: 0.38, rays: 150, speedScale: 1.05, swirl: false, kind: "starburst" },
+        { at: 1.45, xRatio: 0.36, yRatio: 0.34, rays: 95, speedScale: 0.85, swirl: true, kind: "swirl" },
+        { at: 2.05, xRatio: 0.72, yRatio: 0.32, rays: 105, speedScale: 0.9, swirl: false, kind: "starburst" },
+        { at: 3.00, xRatio: 0.50, yRatio: 0.27, rays: 120, speedScale: 1.0, swirl: true, kind: "swirl" },
+        { at: 4.05, xRatio: 0.28, yRatio: 0.44, rays: 85, speedScale: 0.8, swirl: false, kind: "starburst" },
+        { at: 4.90, xRatio: 0.66, yRatio: 0.38, rays: 115, speedScale: 0.95, swirl: true, kind: "swirl" },
+        { at: 6.00, xRatio: 0.44, yRatio: 0.31, rays: 130, speedScale: 1.0, swirl: false, kind: "starburst" },
+        { at: 7.10, xRatio: 0.76, yRatio: 0.29, rays: 90, speedScale: 0.85, swirl: true, kind: "swirl" },
+        { at: 8.20, xRatio: 0.34, yRatio: 0.38, rays: 110, speedScale: 0.92, swirl: false, kind: "starburst" },
+        { at: 9.30, xRatio: 0.58, yRatio: 0.26, rays: 125, speedScale: 1.0, swirl: true, kind: "swirl" },
+        { at: 10.50, xRatio: 0.48, yRatio: 0.35, rays: 140, speedScale: 1.05, swirl: false, kind: "starburst" }
       ];
     }
 
@@ -3740,6 +3740,7 @@
       nyRockets = [];
       nySparks = [];
       nyScheduledBursts = buildNyTimelineSchedule().map((item) => ({ ...item, triggered: false }));
+      spawnNyBurstAt(nyWidth * 0.5, nyHeight * 0.36, { rays: 130, speedScale: 1.0, swirl: false });
     }
 
     function stepFullscreenNewYearAnimation(now) {
@@ -3778,7 +3779,7 @@
           b.triggered = true;
           const bx = nyWidth * b.xRatio;
           const by = nyHeight * b.yRatio;
-          if (b.at < 0.5) {
+          if (b.at < 0.35) {
             spawnNyBurstAt(bx, by, b);
           } else {
             launchNyRocket(bx, by, b);
@@ -4033,28 +4034,28 @@
     }
 
     function openCelebrationModal({ pill, title, message, fireworksMs = 4000, openFullscreenXmas = false, openFullscreenNy = false }) {
+      if (openFullscreenNy && isNewYearTodayFlag) {
+        openNewYearFullscreen({
+          badgeText: `${pill || "🎆"} · ${title || CONFIG.newYearBadge || "新年快乐"}`,
+          message: CONFIG.newYearMessage || message
+        });
+        return;
+      }
+
+      if (openFullscreenXmas) {
+        openChristmasFullscreen({
+          badgeText: `${pill || "🎄"} · ${title || CONFIG.christmasBadge || "圣诞快乐"}`,
+          message: CONFIG.christmasMessage || message
+        });
+        return;
+      }
+
       celebrationPill.textContent = pill || "🎆 特别提醒";
       celebrationTitle.textContent = title || "暖心纪念日跳窗";
       celebrationBody.textContent = message || "";
       celebrationBackdrop.classList.add("show");
       requestAnimationFrame(() => startFireworks(fireworksMs));
       spawnSparkles();
-
-      if (openFullscreenNy && isNewYearTodayFlag) {
-        setTimeout(() => {
-          openNewYearFullscreen({
-            badgeText: `${pill || "🎆"} · ${title || CONFIG.newYearBadge || "新年快乐"}`,
-            message: CONFIG.newYearMessage || message
-          });
-        }, 260);
-      } else if (openFullscreenXmas) {
-        setTimeout(() => {
-          openChristmasFullscreen({
-            badgeText: `${pill || "🎄"} · ${title || CONFIG.christmasBadge || "圣诞快乐"}`,
-            message: CONFIG.christmasMessage || message
-          });
-        }, 260);
-      }
     }
 
     function closeCelebrationModal() {
@@ -4727,7 +4728,7 @@
           const isNewEvent = lastSpecialSignature !== signature;
           lastSpecialSignature = signature;
           setChatMessage(tagParts.join(" · "), latestSpecialPayload.message, true, "");
-          if (isNewEvent) openCelebrationModal(latestSpecialPayload);
+          if (isNewEvent || forceReevaluate) openCelebrationModal(latestSpecialPayload);
         }
       } else {
         lastSpecialSignature = "";
