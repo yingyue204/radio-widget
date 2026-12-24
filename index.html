@@ -2063,6 +2063,10 @@
       newYearBadge: "🎆 新年快乐 · 跨年烟花",
       newYearMessage: "跨年快乐呀知叙哥哥！愿新的一年星河璀璨、万事顺意，每一首喜欢的歌都能唱得尽兴，今晚也要早点休息哦🎆✨",
 
+      christmasDates: ["12-24", "12-25"],
+      christmasEveBadge: "🎄 圣诞夜快乐",
+      christmasEveTag: "🎄 圣诞夜特别祝福",
+      christmasEveMessage: "圣诞夜快乐呀知叙哥哥！愿漫天星光与极光都为你亮起，今晚也要被温柔与欢喜包围，记得早点休息哦🎄✨",
       christmasDate: "12-25",
       christmasBadge: "🎄 圣诞快乐",
       christmasTag: "🎄 圣诞节特别祝福",
@@ -2072,14 +2076,9 @@
         { title: "那栋楼", src: "bgm.mp3" },
         { title: "慢慢喜欢你", src: "bgm2.mp3" },
         { title: "慢慢", src: "bgm3.mp3" },
-        { title: "安河桥", src: "bgm4.mp3" },
-        { title: "水星记", src: "bgm5.mp3" },
-        { title: "mos", src: "bgm6.mp3" },
-        { title: "1230", src: "bgm7.mp3" },
-        { title: "邀请函", src: "bgm8.mp3" },
-        { title: "南山南", src: "bgm9.mp3" },
-        { title: "指纹", src: "bgm10.mp3" },
-        { title: "瞬", src: "bgm11.mp3" }
+        { title: "mos", src: "beat.mp3" },
+        { title: "1230", src: "beat2.mp3" },
+        { title: "邀请函", src: "beat3.mp3" }
       ],
 
       birthday: "05-28",
@@ -3563,8 +3562,9 @@
     }
 
     function openChristmasFullscreen({ badgeText, message }) {
-      xmasFsBadge.textContent = badgeText || CONFIG.christmasBadge || "🎄 圣诞快乐";
-      xmasFsCaption.textContent = message || CONFIG.christmasMessage || "圣诞快乐呀知叙哥哥！愿漫天星光与极光都为你亮起🎄✨";
+      const xmasContent = getChristmasContent(new Date());
+      xmasFsBadge.textContent = badgeText || xmasContent.badge;
+      xmasFsCaption.textContent = message || xmasContent.message;
       startFullscreenChristmasTree();
       spawnSparkles();
     }
@@ -4052,9 +4052,10 @@
       }
 
       if (openFullscreenXmas) {
+        const xmasContent = getChristmasContent(new Date());
         openChristmasFullscreen({
-          badgeText: `${pill || "🎄"} · ${title || CONFIG.christmasBadge || "圣诞快乐"}`,
-          message: CONFIG.christmasMessage || message
+          badgeText: `${pill || "🎄"} · ${title || xmasContent.badge}`,
+          message: xmasContent.message || message
         });
         return;
       }
@@ -4083,9 +4084,10 @@
       const year = now.getFullYear();
       const month = now.getMonth() + 1;
       const day = now.getDate();
+      const xmasContent = getChristmasContent(now);
       openChristmasFullscreen({
-        badgeText: `🎄 ${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")} · ${CONFIG.christmasBadge || "圣诞快乐"}`,
-        message: CONFIG.christmasMessage || "圣诞快乐呀知叙哥哥！愿漫天星光与极光都为你亮起🎄✨"
+        badgeText: `🎄 ${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")} · ${xmasContent.badge}`,
+        message: xmasContent.message
       });
     }
 
@@ -4239,6 +4241,26 @@
       };
     }
 
+    function getChristmasDateRules() {
+      return Array.isArray(CONFIG.christmasDates) && CONFIG.christmasDates.length > 0
+        ? CONFIG.christmasDates
+        : [CONFIG.christmasDate || "12-25"];
+    }
+
+    function isChristmasEveDate(date = new Date()) {
+      return date.getMonth() + 1 === 12 && date.getDate() === 24;
+    }
+
+    function getChristmasContent(date = new Date()) {
+      const isEve = isChristmasEveDate(date);
+      return {
+        isEve,
+        badge: isEve ? (CONFIG.christmasEveBadge || "🎄 圣诞夜快乐") : (CONFIG.christmasBadge || "🎄 圣诞快乐"),
+        tag: isEve ? (CONFIG.christmasEveTag || "🎄 圣诞夜特别祝福") : (CONFIG.christmasTag || "🎄 圣诞节特别祝福"),
+        message: isEve ? (CONFIG.christmasEveMessage || CONFIG.christmasMessage) : CONFIG.christmasMessage
+      };
+    }
+
     function getActiveMilestone(companionDays) {
       if (companionDays === null || companionDays <= 0) return null;
 
@@ -4281,11 +4303,17 @@
         });
       }
 
-      const xmasInfo = getNextOccurrenceInfo(CONFIG.christmasDate || "12-25", now);
+      const xmasRules = getChristmasDateRules();
+      let xmasInfo = null;
+      xmasRules.forEach((rule) => {
+        const info = getNextOccurrenceInfo(rule, now);
+        if (info && (!xmasInfo || info.daysLeft < xmasInfo.daysLeft)) xmasInfo = info;
+      });
       if (xmasInfo !== null) {
+        const xmasTitle = xmasInfo.daysLeft === 0 && isChristmasEveDate(now) ? "圣诞夜" : "圣诞节";
         events.push({
-          title: "圣诞节",
-          displayTitle: "圣诞节",
+          title: xmasTitle,
+          displayTitle: xmasTitle,
           daysLeft: xmasInfo.daysLeft,
           upcomingYears: 0,
           icon: "🎄"
@@ -4600,8 +4628,9 @@
         stopFullscreenNewYearFireworks();
       }
 
-      const xmasOcc = evaluateDateOccurrence(CONFIG.christmasDate || "12-25", now);
-      isChristmasTodayFlag = xmasOcc.isToday;
+      const xmasContent = getChristmasContent(now);
+      isChristmasTodayFlag = getChristmasDateRules().some((r) => evaluateDateOccurrence(r, now).isToday);
+      xmasReplayBtn.textContent = xmasContent.isEve ? "🎄 重播圣诞夜树" : "🎄 重播圣诞树";
       xmasReplayBtn.classList.toggle("show", isChristmasTodayFlag);
 
       const bdayOcc = evaluateDateOccurrence(CONFIG.birthday, now);
@@ -4659,7 +4688,7 @@
 
       const activeIds = [
         isNewYearTodayFlag ? "NEWYEAR" : "",
-        isChristmasTodayFlag ? "XMAS" : "",
+        isChristmasTodayFlag ? `XMAS_${month}_${day}` : "",
         isBirthdayToday ? "BDAY" : "",
         ...matchedPresetAnnivs.map(({ item, occ, idx }) => `P_${item.date}_${idx}_Y${occ.years}`),
         ...matchedCustomAnnivs.map(({ item, occ }) => `C_${item.id}_Y${occ.years}`),
@@ -4677,7 +4706,7 @@
           blocks.push(CONFIG.newYearMessage || "跨年快乐呀知叙哥哥！愿新的一年星河璀璨、万事顺意🎆✨");
         }
         if (isChristmasTodayFlag) {
-          blocks.push(CONFIG.christmasMessage || "圣诞快乐呀知叙哥哥！愿漫天星光与极光都为你亮起🎄✨");
+          blocks.push(xmasContent.message);
         }
         if (isBirthdayToday) blocks.push(CONFIG.birthdayMessage || "祝叙叙生日快乐，天天开心！");
 
@@ -4699,7 +4728,7 @@
 
         const tagParts = [];
         if (isNewYearTodayFlag) tagParts.push(CONFIG.newYearBadge || "🎆 新年快乐 · 跨年烟花");
-        if (isChristmasTodayFlag) tagParts.push(CONFIG.christmasTag || "🎄 圣诞节特别祝福");
+        if (isChristmasTodayFlag) tagParts.push(xmasContent.tag);
         if (isBirthdayToday) tagParts.push(CONFIG.birthdayTag || "🎂 生日快乐");
         if (totalAnnivMatches > 0) {
           const hasYearAnniv = matchedPresetAnnivs.some((m) => m.occ.years >= 1) || matchedCustomAnnivs.some((m) => m.occ.years >= 1);
@@ -4711,7 +4740,7 @@
         if (isNewYearTodayFlag) {
           modalTitle = CONFIG.newYearBadge || "🎆 新年快乐 · 跨年烟花";
         } else if (isChristmasTodayFlag) {
-          modalTitle = CONFIG.christmasBadge || "🎄 圣诞快乐";
+          modalTitle = xmasContent.badge;
         } else if (isBirthdayToday) {
           modalTitle = CONFIG.birthdayTag || "🎂 生日快乐";
         } else if (matchedPresetAnnivs.length === 1 && matchedPresetAnnivs[0].occ.years >= 1) {
